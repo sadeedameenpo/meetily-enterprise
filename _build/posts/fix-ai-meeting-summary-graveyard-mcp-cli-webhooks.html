@@ -1,0 +1,112 @@
+<!--meta
+{
+  "slug": "fix-ai-meeting-summary-graveyard-mcp-cli-webhooks",
+  "post_no": 4,
+  "title": "How to Send Meeting Notes to Notion, Obsidian and Claude, Kept Local",
+  "seo_title": "Send Meeting Notes to Notion, Obsidian and Claude Locally",
+  "description": "How to send meeting notes to Notion automatically, export Markdown to an Obsidian vault and let Claude read them via MCP, with transcripts kept local.",
+  "dek": "Summaries get read when they land where work already happens. Here are three ways to get them there without a cloud note taker.",
+  "cover_title": "Get meeting notes out of the graveyard",
+  "cover_sub": "Notion via n8n, Markdown vaults and Claude via MCP",
+  "cover_motif": "network",
+  "category": "Architecture",
+  "primary_keyword": "send meeting notes to notion",
+  "secondary_keywords": ["meeting notes to obsidian", "meeting summary webhook", "n8n notion meeting notes", "claude meeting notes", "meetily cli", "meeting notes automation"],
+  "takeaways": [
+    "Meeting summaries go unread when they stay in the note taker's own dashboard, so the fix is to deliver them into the tool your team already checks.",
+    "With Meetily Pro, a signed summary.completed webhook can trigger n8n running on the same computer, which fetches the notes locally and creates a Notion page; this is the path the Meetily team has tested end to end.",
+    "The meetily-pro command-line tool exports any meeting as Markdown, text or JSON, so a one-line script can drop notes into an Obsidian vault or any notes folder.",
+    "Meetily's webhooks carry only the event name, a meeting ID and a timestamp, so the notes themselves never travel in the webhook and a cloud service cannot fetch them.",
+    "All of these integrations are off by default, and whatever you send to Notion or an AI assistant is then stored or processed under that service's terms."
+  ],
+  "faq": [
+    {"q": "Does Meetily have a built-in Notion integration?", "a": "No, Meetily has no built-in connectors for Notion, Slack, Jira or a CRM, but it can still send notes to Notion with a short automation. A signed webhook tells n8n or your own script on the same computer when a summary is ready, and that workflow creates the Notion page. The n8n to Notion route is the one the Meetily team has tested."},
+    {"q": "Can I use Zapier, Make or n8n Cloud to receive Meetily webhooks?", "a": "Not in a useful way: Meetily's workflows page says a cloud service would not get far. Webhook payloads carry meeting IDs, not the notes, and the API that serves the notes listens only on your own computer by default. Run n8n or your script on the same computer as Meetily."},
+    {"q": "Do I need Meetily Pro to export meeting notes to Obsidian?", "a": "Not for manual exports. The free Community Edition exports meetings as Markdown, which you can save into your vault yourself. Automatic export with the meetily-pro command-line tool and webhooks is part of Meetily Pro and Enterprise."},
+    {"q": "Do imported recordings trigger the same automation?", "a": "Yes. When Meetily finishes the summary for an imported audio or video file, the summary.completed webhook fires the same way it does for a live recording, so the Notion or vault workflow runs for imports too."},
+    {"q": "Does Meetily need to stay open for the automation to run?", "a": "Yes. Webhooks come from the running app and scripts read meetings through its local API, so Meetily must be open with Integrations turned on. Quit Meetily and the API stops serving."}
+  ],
+  "sources": [
+    {"id": 1, "title": "Meetily Workflows: Send Meeting Notes Where Your Team Works", "publisher": "Meetily", "url": "https://meetily.ai/workflows", "date": "2026-09-25", "accessed": "2026-12-10", "competitor": false},
+    {"id": 2, "title": "Meetily CLI: Meeting Notes From the Command Line", "publisher": "Meetily", "url": "https://meetily.ai/cli", "date": "2026-09-25", "accessed": "2026-12-10", "competitor": false},
+    {"id": 3, "title": "Meetily MCP Server, CLI and API", "publisher": "Meetily", "url": "https://meetily.ai/mcp", "date": "2026-09-25", "accessed": "2026-12-10", "competitor": false},
+    {"id": 4, "title": "Webhooks & SSE", "publisher": "Meetily Docs", "url": "https://docs.meetily.ai/developers/webhooks-and-sse", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 5, "title": "Event catalog", "publisher": "Meetily Docs", "url": "https://docs.meetily.ai/developers/events", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 6, "title": "Meetily APIs", "publisher": "Meetily Docs", "url": "https://docs.meetily.ai/developers/api-reference", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 7, "title": "MCP server", "publisher": "Meetily Docs", "url": "https://docs.meetily.ai/developers/mcp", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 8, "title": "Meetily Pro 1.11.0: Connect Meetily to the Tools You Use", "publisher": "Meetily", "url": "https://meetily.ai/releases/pro/1.11.0", "date": "2026-09-24", "accessed": "2026-12-10", "competitor": false},
+    {"id": 9, "title": "Compare editions", "publisher": "n8n Docs", "url": "https://docs.n8n.io/hosting/community-edition-features/", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 10, "title": "Notion node", "publisher": "n8n Docs", "url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.notion/", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 11, "title": "Connect Claude to Your Meeting Notes", "publisher": "Meetily", "url": "https://meetily.ai/mcp/claude", "date": "2026-09-25", "accessed": "2026-12-10", "competitor": false}
+  ],
+  "related": ["mcp-server-meeting-notes-granola-zoom-meetily", "local-bot-free-ai-meeting-notetakers-compared-2026", "local-ai-transcription-hardware-whisper-gpu-cost-math"],
+  "published": "2026-12-10",
+  "updated": "2026-12-10"
+}
+-->
+<p class="lede">To stop AI meeting summaries piling up unread, send them to the tools your team already checks. With Meetily Pro, a signed webhook tells n8n on the same computer that a summary is ready, and n8n creates the Notion page. A one-line command exports Markdown into an Obsidian vault, and an MCP connection lets Claude search past meetings. The recording and transcript stay on your computer, and only what your workflow sends goes anywhere else.</p>
+
+<h2>Why AI meeting summaries end up in a graveyard</h2>
+<p>AI meeting summaries go unread because they stay in the note taker's own dashboard, which most of the team never opens. That's fine for the person who recorded the call. Everyone else has to remember the dashboard exists, log in and go looking. Most don't, so the action items are never seen.</p>
+<p>A better summary won't fix that on its own. Notes get used when they land where people already look: the team's Notion database, a project's notes folder, or the AI assistant someone uses every day. So ask two things of any note taker. Can it push notes into those places? And what leaves your computer when it does?</p>
+
+<h2>Three ways to get notes out, and which one to pick</h2>
+<p>Pick the route by where your team reads notes: Notion for a shared database, Markdown files for a vault, or MCP for an AI assistant. Meetily Pro 1.11.0 added four building blocks: signed webhooks, the <code>meetily-pro</code> command-line tool, a local API and an MCP server for AI assistants<a class="ref" href="#src-8">[8]</a>. Meetily has no built-in connectors for Notion, Jira, Slack or CRMs, so your script, n8n or assistant does the last step<a class="ref" href="#src-1">[1]</a>.</p>
+<div class="table-wrap"><table>
+<caption>Ways to move Meetily notes into other tools. Based on Meetily's workflows, CLI and MCP pages, checked December 2026.</caption>
+<thead><tr><th scope="col">Route</th><th scope="col">Best for</th><th scope="col">Code needed?</th><th scope="col">What leaves your computer</th></tr></thead>
+<tbody>
+<tr><th scope="row">Webhook to n8n to Notion</th><td>A shared Notion meetings database that fills itself</td><td>No code; you build an n8n workflow</td><td>The summary you send to Notion</td></tr>
+<tr><th scope="row">CLI export to Markdown</th><td>An Obsidian vault or any notes folder</td><td>A short shell script</td><td>Nothing, unless your folder syncs to a cloud</td></tr>
+<tr><th scope="row">MCP for AI assistants</th><td>Asking Claude, Cursor or Codex about past meetings</td><td>No; one-click connect</td><td>Whatever the assistant reads, sent to its AI provider</td></tr>
+</tbody></table></div>
+
+<h2>How to send meeting notes to Notion automatically</h2>
+<p>To send meeting notes to Notion automatically, run n8n on the same computer as Meetily and let a webhook trigger a workflow that creates the page. The Meetily team has built and tested this route end to end, on n8n's free Community edition and Notion's Free plan. n8n is a workflow tool you can run yourself; its Community edition is free and needs no license key<a class="ref" href="#src-9">[9]</a>. The next section explains why it must run on the same computer.</p>
+<ol class="steps">
+<li><strong>Turn on Integrations in Meetily.</strong> Open Settings &gt; PRO and switch on Integrations. In the new Integrations tab, under Apps &amp; scripts, create a key for n8n with only the Read permission<a class="ref" href="#src-2">[2]</a>.</li>
+<li><strong>Allow outgoing webhooks to n8n.</strong> Under Integrations &gt; Advanced, turn on Outgoing (webhooks) and add n8n's local address (for example <code>127.0.0.1:5678</code>) as a local target<a class="ref" href="#src-4">[4]</a>.</li>
+<li><strong>Start the n8n workflow with a Webhook node.</strong> Copy its production URL. Then subscribe it to the summary event: <code>meetily-pro webhooks add --url http://127.0.0.1:5678/webhook/meetily --events summary.completed</code><a class="ref" href="#src-2">[2]</a>.</li>
+<li><strong>Approve the destination.</strong> A new webhook stays pending and delivers nothing until you approve it in Meetily under Integrations &gt; Advanced &gt; Destinations. Store the signing secret when it is shown; Meetily shows it once<a class="ref" href="#src-4">[4]</a>.</li>
+<li><strong>Fetch the notes locally.</strong> Add an HTTP Request node that takes the meeting ID from the webhook and reads that meeting's summary from Meetily's local API at <code>http://127.0.0.1:8420</code>, sending your Read key as a Bearer token<a class="ref" href="#src-6">[6]</a>.</li>
+<li><strong>Create the Notion page.</strong> Add n8n's Notion node with the Page &gt; Create operation, pointed at your meetings database, and append the summary as blocks<a class="ref" href="#src-10">[10]</a>. In the team's build, appending blocks one at a time avoided conflict errors from Notion.</li>
+</ol>
+<p>Turn on Auto Summary in Meetily's Summary settings, or the event never fires<a class="ref" href="#src-1">[1]</a>. Imported audio and video files go through the same pipeline, so the Notion page appears for imports too. If you'd rather not run n8n, Meetily's workflows page shows the same pattern as a small script calling Notion's API, or you can ask an assistant connected to both Meetily and Notion to copy a summary across<a class="ref" href="#src-1">[1]</a>.</p>
+
+<h3>Why n8n has to run on the same computer</h3>
+<p>n8n has to run on the same computer because the webhook carries no notes, and the notes are only served locally. Each delivery carries the event name, a meeting ID and a timestamp, signed with HMAC-SHA256 in the <code>X-Meetily-Signature</code> header<a class="ref" href="#src-2">[2]</a>. There's no transcript or summary text in it<a class="ref" href="#src-4">[4]</a>. To get the notes, the receiver has to call Meetily's API, and that API listens only on <code>127.0.0.1</code> by default<a class="ref" href="#src-6">[6]</a>. A cloud automation service would receive a meeting ID and have nowhere to fetch the notes from. This is by design: an intercepted webhook reveals a meeting ID and a time, not what was said.</p>
+
+<h2>How to save meeting notes to an Obsidian vault</h2>
+<p>Obsidian stores notes as plain Markdown files in a folder, so all it needs from a note taker is a Markdown file in the right place. The <code>meetily-pro</code> tool exports any meeting as Markdown with its title, summary and timestamped transcript<a class="ref" href="#src-2">[2]</a>:</p>
+<p><code>meetily-pro meetings export &lt;meeting-id&gt; --format md &gt; ~/Obsidian/Meetings/weekly-sync.md</code></p>
+<p>To make it automatic, subscribe a small local script to <code>summary.completed</code> and run that export for the meeting ID it receives. Meetily's workflows page has the exact recipe<a class="ref" href="#src-1">[1]</a>. The same command works for any folder-based notes app, a Git repo of meeting notes, or a backup job. Allowing the CLI in the app gives it read-only access, which is all an export needs<a class="ref" href="#src-2">[2]</a>.</p>
+<p>On the free Community Edition you can still export a meeting as Markdown by hand and save it into your vault. What Pro adds is the automation: the CLI, the webhook and the local API.</p>
+
+<h2>How to let Claude read your meetings through MCP</h2>
+<p>Connect Claude to Meetily's MCP server, and Claude can search and answer questions about your past meetings. MCP (Model Context Protocol) is a standard way for AI assistants to connect to other apps. Meetily's MCP server runs on your computer, and Claude Desktop, Claude Code, Codex, Cursor and Windsurf connect to it in one click from the Integrations tab<a class="ref" href="#src-3">[3]</a>. You can then ask "what did we decide about the pricing page last week?" and the assistant searches every transcript to answer.</p>
+<p>New connections start read-only. Recording control and summary editing are separate switches, and no assistant can delete meetings through the server<a class="ref" href="#src-7">[7]</a>. An assistant that also has access to Jira, Linear or GitHub can file the action items from a sprint call as issues<a class="ref" href="#src-3">[3]</a>. Our <a href="/blog/mcp-server-meeting-notes-granola-zoom-meetily/">comparison of meeting-notes MCP servers</a> covers setup and how Granola, Zoom and others handle the same thing.</p>
+
+<aside class="inline-cta"><p>Recipes for Notion, Obsidian, Jira, Slack and CRMs, with the exact commands: <a href="https://meetily.ai/workflows" rel="noopener" target="_blank">Meetily workflow recipes</a></p></aside>
+
+<h2>What do signed webhooks protect against?</h2>
+<p>A signed webhook proves that a delivery came from your Meetily app and wasn't altered. Your receiver recomputes the HMAC-SHA256 signature with the shared secret and rejects anything that doesn't match<a class="ref" href="#src-2">[2]</a>. Meetily adds a few guardrails of its own:</p>
+<ul>
+<li><strong>Approval first.</strong> Every new destination, even a local one, starts pending and delivers nothing until you approve it in the app<a class="ref" href="#src-4">[4]</a>.</li>
+<li><strong>Blocked addresses.</strong> Link-local and cloud-metadata addresses such as <code>169.254.169.254</code> can never be added as targets<a class="ref" href="#src-4">[4]</a>.</li>
+<li><strong>Bounded retries.</strong> The default at-least-once mode makes up to 6 attempts, backing off from 1 to 16 seconds, while Meetily keeps running<a class="ref" href="#src-4">[4]</a>.</li>
+<li><strong>17 events.</strong> Besides <code>summary.completed</code>, you can subscribe to recording, job and transcript events. A <code>recording.stopped</code> event can arrive before the meeting is saved, so wait for <code>summary.completed</code> when you need finished notes<a class="ref" href="#src-5">[5]</a>.</li>
+</ul>
+
+<h2>What leaves your computer, and what stays</h2>
+<p>The recording and transcript stay on your computer; only what each workflow or assistant reads goes elsewhere. All of these integrations are off by default. Nothing connects until you turn on Integrations in Settings &gt; PRO, and one switch turns every assistant and key off again<a class="ref" href="#src-3">[3]</a>. Once they are on, check each step:</p>
+<ul>
+<li><strong>Recording and transcription</strong> run locally by default. Webhooks and the CLI don't change that.</li>
+<li><strong>Notion</strong> stores whatever your workflow sends it, under Notion's terms. Send the summary only, if the full transcript is more than the team needs.</li>
+<li><strong>A Markdown vault</strong> stays on your disk, unless the folder syncs to a cloud service.</li>
+<li><strong>Claude or another cloud assistant</strong> sends what it reads to its own AI provider. Meetily's Claude guide says so directly<a class="ref" href="#src-11">[11]</a>.</li>
+</ul>
+<p>For regulated teams, this gives a data flow you can review. The archive stays on company laptops. Each export runs through a workflow you built and a webhook destination you approved. Our guide on <a href="/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">local transcription hardware and data flow</a> explains which settings send audio or text off the device.</p>
+
+<h2>When this isn't the right setup</h2>
+<p>This approach suits teams that can build a short n8n workflow or script and want the transcript to stay on their own machines. If you need native CRM sync with no setup at all, a cloud note taker with built-in connectors is easier, and Meetily's own CRM recipe says as much<a class="ref" href="#src-1">[1]</a>. The webhook route also needs Meetily open on the computer that recorded the meeting. The CLI, webhooks, local API and MCP server are part of Meetily Pro, at $10/user/month billed annually (an early-bird price; the regular price is $25/month), with a 14-day trial.</p>
+<p>To try it, start with the <a href="https://meetily.ai/mcp" rel="noopener" target="_blank">Meetily MCP server, CLI &amp; API</a> overview, then the developer docs. For a wider view of tools that keep meetings local, see our <a href="/blog/local-bot-free-ai-meeting-notetakers-compared-2026/">comparison of local, bot-free note takers</a>.</p>

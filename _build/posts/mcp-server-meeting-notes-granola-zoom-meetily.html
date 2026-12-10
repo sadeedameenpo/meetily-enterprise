@@ -1,0 +1,139 @@
+<!--meta
+{
+  "slug": "mcp-server-meeting-notes-granola-zoom-meetily",
+  "post_no": 17,
+  "title": "MCP Servers for Meeting Notes Compared: Granola, Zoom and Meetily",
+  "seo_title": "Meeting Notes MCP Servers Compared: Granola, Zoom, Meetily",
+  "description": "MCP servers for meeting notes compared from vendor docs: Granola, Zoom, Fireflies, Fathom and Meetily. Where data lives, what AI reads, which plans.",
+  "dek": "Which meeting tools let Claude or ChatGPT read your meetings, where those meetings are stored, and which plans include it.",
+  "cover_title": "MCP servers for meeting notes, compared",
+  "cover_sub": "Granola, Zoom, Fireflies, Fathom and Meetily, from their own docs",
+  "cover_motif": "plug",
+  "category": "Comparisons",
+  "primary_keyword": "mcp server for meeting notes",
+  "secondary_keywords": ["granola mcp", "zoom mcp server", "claude meeting notes", "meetily mcp", "fireflies mcp", "fathom mcp"],
+  "takeaways": [
+    "An MCP server lets an AI assistant such as Claude, ChatGPT or Cursor search and read your meetings directly, so you stop pasting transcripts into chat.",
+    "Granola, Zoom, Fireflies, Fathom, Otter and Read AI serve MCP from meetings they already store in their own cloud.",
+    "Meetily Pro's MCP server runs on your own computer, listens only on that machine by default, starts read-only and stays off until you turn on Integrations.",
+    "Wherever the server runs, a cloud AI client such as Claude Desktop sends the meeting text it reads to its own AI provider.",
+    "Plans matter: Granola's free Basic plan limits MCP to the last 30 days and has no transcript tools, and Zoom requires a paid Workplace plan with Meeting summary or Smart Recording turned on."
+  ],
+  "faq": [
+    {"q": "Is Granola MCP free?", "a": "Partly. According to Granola's MCP documentation, the free Basic plan can read personal and public notes from the last 30 days, while transcript tools and tools that edit notes or folders need a paid plan. Business plans get full note access, and Enterprise admins choose which scopes members get (checked December 2026)."},
+    {"q": "Does the Zoom MCP server work on a free Zoom account?", "a": "No. Zoom's MCP FAQ says its integrations need a licensed user on a Zoom Workplace Pro, Pro Plus, Business, Business Plus, Enterprise, Enterprise Plus or Enterprise Bundle account, with Meeting summary or Smart Recording turned on for the meetings you want to search. The Ask tool also needs a ZoomMate license."},
+    {"q": "Can Claude on the web read my Meetily meetings?", "a": "No. Meetily's MCP server runs on your own computer, so it works with assistants installed on that machine, such as Claude Desktop, Claude Code, Codex, Cursor and Windsurf. Claude in a browser cannot reach it."},
+    {"q": "Can an AI assistant delete my meetings through MCP?", "a": "It depends on the vendor. Meetily's MCP server has no tool for deleting meetings, whatever permissions you grant. Granola, Fireflies and Zoom document write tools such as editing summaries, sharing notes or creating meetings, so check each vendor's tool list and admin controls before you connect an assistant."},
+    {"q": "Do I need to write code to connect an MCP server?", "a": "Usually not. Granola, Zoom and Fathom offer connectors you add from inside Claude or ChatGPT, and Meetily Pro connects Claude Desktop, Claude Code, Codex, Cursor and Windsurf from a Connect button in its Integrations tab. Code is only needed for custom clients."}
+  ],
+  "sources": [
+    {"id": 1, "title": "What is the Model Context Protocol (MCP)?", "publisher": "Model Context Protocol", "url": "https://modelcontextprotocol.io/docs/getting-started/intro", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 2, "title": "Introducing the Model Context Protocol", "publisher": "Anthropic", "url": "https://www.anthropic.com/news/model-context-protocol", "date": "2024-11-25", "accessed": "2026-12-10", "competitor": true},
+    {"id": 3, "title": "Granola MCP", "publisher": "Granola Docs & Help Center", "url": "https://docs.granola.ai/help-center/sharing/integrations/mcp", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 4, "title": "Granola security and privacy", "publisher": "Granola", "url": "https://www.granola.ai/security", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 5, "title": "Getting started with Zoom MCP", "publisher": "Zoom Developer Docs", "url": "https://developers.zoom.us/docs/mcp/", "date": "November 2026", "accessed": "2026-12-10", "competitor": true},
+    {"id": 6, "title": "Zoom MCP frequently asked questions", "publisher": "Zoom Developer Docs", "url": "https://developers.zoom.us/docs/mcp/faqs/", "date": "November 2026", "accessed": "2026-12-10", "competitor": true},
+    {"id": 7, "title": "Zoom integrations for AI assistants", "publisher": "Zoom Developer Docs", "url": "https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 8, "title": "MCP Server Configuration", "publisher": "Fireflies.ai API Documentation", "url": "https://docs.fireflies.ai/getting-started/mcp-configuration", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 9, "title": "MCP Tools", "publisher": "Fireflies.ai API Documentation", "url": "https://docs.fireflies.ai/mcp-tools/overview", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 10, "title": "What you can do with MCP", "publisher": "Fathom", "url": "https://www.fathom.ai/features/mcp-server", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 11, "title": "Pricing", "publisher": "Otter.ai", "url": "https://otter.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 12, "title": "Otter for Enterprise: Connect AI Tools via MCP", "publisher": "Otter.ai", "url": "https://otter.ai/blog/otter-for-enterprise-connect-ai-to-ai-with-otters-mcp", "date": "2025-10-10", "accessed": "2026-12-10", "competitor": true},
+    {"id": 13, "title": "Privacy & Security", "publisher": "Otter.ai", "url": "https://otter.ai/privacy-security", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 14, "title": "Read AI MCP: Your Meetings Just Became Your Most Powerful Dev Tool", "publisher": "Read AI", "url": "https://www.read.ai/post/read-ai-mcp-your-meetings-just-became-your-most-powerful-dev-tool", "date": "2026-02-25", "accessed": "2026-12-10", "competitor": true},
+    {"id": 15, "title": "Plaud MCP", "publisher": "Plaud Docs", "url": "https://docs.plaud.ai/documentation/plaud_app/mcp", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 16, "title": "Trust & Security", "publisher": "Plaud", "url": "https://www.plaud.ai/pages/trust", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 17, "title": "Meetily MCP Server, CLI and API", "publisher": "Meetily", "url": "https://meetily.ai/mcp", "date": "2026-09-25", "accessed": "2026-12-10", "competitor": false},
+    {"id": 18, "title": "MCP server", "publisher": "Meetily Docs", "url": "https://docs.meetily.ai/developers/mcp", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 19, "title": "Connect Claude to Your Meeting Notes", "publisher": "Meetily", "url": "https://meetily.ai/mcp/claude", "date": "2026-09-25", "accessed": "2026-12-10", "competitor": false},
+    {"id": 20, "title": "Meetily Pro 1.11.0: Connect Meetily to the Tools You Use", "publisher": "Meetily", "url": "https://meetily.ai/releases/pro/1.11.0", "date": "2026-09-24", "accessed": "2026-12-10", "competitor": false},
+    {"id": 21, "title": "Meetily Pricing", "publisher": "Meetily", "url": "https://meetily.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": false}
+  ],
+  "related": ["fix-ai-meeting-summary-graveyard-mcp-cli-webhooks", "which-ai-meeting-tools-train-on-your-data", "local-bot-free-ai-meeting-notetakers-compared-2026"],
+  "published": "2026-12-10",
+  "updated": "2026-12-10"
+}
+-->
+<p class="lede">An MCP server for meeting notes lets an AI assistant such as Claude, ChatGPT or Cursor search your past meetings and read their transcripts and summaries. Granola, Zoom, Fireflies, Fathom, Otter and Read AI serve it from the meetings they already store in their own cloud. Meetily Pro runs it on your own computer. The table below compares them from each vendor's own documentation, checked December 2026.</p>
+
+<h2>What is an MCP server, in plain terms?</h2>
+<p>The Model Context Protocol (MCP) is an open standard for connecting AI applications to outside data and tools<a class="ref" href="#src-1">[1]</a>. Anthropic introduced it in November 2024<a class="ref" href="#src-2">[2]</a>, and Claude, ChatGPT, Cursor and VS Code all support it now.</p>
+<p>A meeting tool's MCP server is the piece that answers the assistant's questions. When you ask Claude "what did we decide about pricing last week?", Claude calls tools like <code>search_transcripts</code> or <code>get_summary</code> on that server and reads the results. So two questions matter more than the feature list: where the server runs, and where the meetings it reads are stored.</p>
+
+<h2>Meeting notes MCP servers compared</h2>
+<p>Seven cloud meeting tools and Meetily Pro offer MCP servers. They differ most in where your meetings are stored and what the assistant is allowed to change.</p>
+<div class="table-wrap"><table>
+<caption>MCP servers from meeting note tools, from each vendor's own docs and pricing pages. Checked December 2026. "Not stated" means we could not find it on the vendor's pages.</caption>
+<thead><tr><th scope="col">Tool</th><th scope="col">Where meetings are stored</th><th scope="col">Where the MCP server runs</th><th scope="col">What the assistant can do</th><th scope="col">Plans that include MCP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Granola</th><td>Notes and transcripts on US-hosted AWS; audio is not kept<a class="ref" href="#src-4">[4]</a></td><td>Granola's cloud, <code>mcp.granola.ai/mcp</code>, OAuth sign-in<a class="ref" href="#src-3">[3]</a></td><td>Search and read notes; read transcripts and edit notes or folders on paid plans<a class="ref" href="#src-3">[3]</a></td><td>All plans; Basic (free) limited to the last 30 days, no transcript tools<a class="ref" href="#src-3">[3]</a></td></tr>
+<tr><th scope="row">Zoom</th><td>Zoom's cloud; needs Meeting summary or Smart Recording on<a class="ref" href="#src-6">[6]</a></td><td>Zoom's cloud, with regional gateways including the EU<a class="ref" href="#src-5">[5]</a></td><td>Search meetings, transcripts, AI summaries and recordings; create docs and create, update or cancel meetings<a class="ref" href="#src-7">[7]</a></td><td>Paid Zoom Workplace plans (Pro and up); Ask tool needs a ZoomMate license<a class="ref" href="#src-6">[6]</a></td></tr>
+<tr><th scope="row">Fireflies.ai</th><td>Fireflies' cloud</td><td>Fireflies' cloud, <code>api.fireflies.ai/mcp</code>, OAuth<a class="ref" href="#src-8">[8]</a></td><td>Read transcripts, summaries, channels and soundbites; share meetings, change details, create clips, import recordings<a class="ref" href="#src-9">[9]</a></td><td>An active account; tools vary by plan<a class="ref" href="#src-9">[9]</a></td></tr>
+<tr><th scope="row">Fathom</th><td>Fathom's cloud</td><td>Fathom's endpoint, <code>api.fathom.ai/mcp</code><a class="ref" href="#src-10">[10]</a></td><td>Meetings you can already view in Fathom; write tools not stated<a class="ref" href="#src-10">[10]</a></td><td>Every plan, including Free<a class="ref" href="#src-10">[10]</a></td></tr>
+<tr><th scope="row">Otter.ai</th><td>AWS S3<a class="ref" href="#src-13">[13]</a></td><td>Not stated</td><td>Search and analyze meeting transcripts<a class="ref" href="#src-12">[12]</a></td><td>Listed on the free Basic plan<a class="ref" href="#src-11">[11]</a></td></tr>
+<tr><th scope="row">Read AI</th><td>Read AI's cloud</td><td>Read AI's cloud, <code>api.read.ai/mcp/</code><a class="ref" href="#src-14">[14]</a></td><td>At launch: list sessions and read transcripts, with more data types to follow<a class="ref" href="#src-14">[14]</a></td><td>Not stated</td></tr>
+<tr><th scope="row">Plaud</th><td>Processed in Plaud's cloud (AWS US, EU, Japan, Singapore); kept there only with Cloud Sync on<a class="ref" href="#src-16">[16]</a></td><td>A hosted server (US) for Claude, ChatGPT and Perplexity, or a local npm package<a class="ref" href="#src-15">[15]</a></td><td>List recordings, read notes and transcripts with speaker labels; no write tools listed<a class="ref" href="#src-15">[15]</a></td><td>Not stated</td></tr>
+<tr><th scope="row">Meetily Pro</th><td>On your own Windows or Mac computer<a class="ref" href="#src-17">[17]</a></td><td>On your computer, next to the assistant; API on 127.0.0.1 only by default<a class="ref" href="#src-18">[18]</a></td><td>Search, read and export meetings; recording and summary editing only if you allow them; no delete tool<a class="ref" href="#src-18">[18]</a></td><td>Meetily Pro; $10/user/month billed annually (early-bird), 14-day trial<a class="ref" href="#src-21">[21]</a></td></tr>
+</tbody></table></div>
+<p>Otter's and Read AI's help-center articles on MCP blocked our automated check, so those rows rely on their pricing page and blog posts. Treat the "Not stated" cells as gaps to ask the vendor about, not as missing features.</p>
+
+<h2>How does Granola MCP work?</h2>
+<p>Granola MCP is a remote server at <code>https://mcp.granola.ai/mcp</code>. You connect it from Claude's connector directory, ChatGPT, Gemini, Microsoft 365 Copilot, Cursor or Claude Code, and sign in with OAuth. It returns notes from your active workspace only<a class="ref" href="#src-3">[3]</a>.</p>
+<p>The plan limits are the part people miss. On the free Basic plan, MCP sees personal and public notes from the last 30 days, and transcript tools such as <code>search_transcripts</code> and <code>get_meeting_transcript</code> need a paid plan. On paid plans the assistant can also edit summaries, rename meetings and organize folders. Enterprise admins choose whether members get personal notes, public notes, both or neither<a class="ref" href="#src-3">[3]</a>.</p>
+<p>Granola's security page says notes and transcripts are stored in a US-hosted AWS Virtual Private Cloud, and desktop audio is transcribed in real time and not stored<a class="ref" href="#src-4">[4]</a>. Granola suits teams that already keep their notes there and want the smoothest connector setup. It is a cloud service, so the meetings your assistant reads are already on Granola's servers.</p>
+
+<h2>What does Zoom's MCP server do?</h2>
+<p>Zoom runs remote MCP servers that let assistants work with Zoom meetings, recordings, transcripts, notes, chat and docs<a class="ref" href="#src-5">[5]</a>. Zoom builds the integrations for Claude, ChatGPT and Codex, Slackbot and Microsoft 365 Copilot itself. Other clients, such as Cursor or VS Code, connect to <code>https://mcp.zoom.us/mcp/zoom/streamable</code> with a Zoom app you create and OAuth 2.1<a class="ref" href="#src-6">[6]</a>.</p>
+<p>Zoom's server reads more than most. It can bring in the transcript, AI summary, next steps and cloud recording, and it can create a Canvas doc or create, update and cancel meetings. Zoom says the assistant asks before write actions unless you or your admin allow them<a class="ref" href="#src-7">[7]</a>. Regional gateways cover Australia, Canada, the EU, India, Saudi Arabia, Singapore and the US<a class="ref" href="#src-5">[5]</a>.</p>
+<p>The catch is the plan. You need a licensed user on a paid Zoom Workplace plan, with Meeting summary or Smart Recording turned on for the meetings you want to search<a class="ref" href="#src-6">[6]</a>. If your company already lives in Zoom and records to Zoom's cloud, this is the shortest path. If you don't record to Zoom's cloud, there is nothing for it to read.</p>
+
+<h2>Fireflies, Fathom, Otter, Read AI and Plaud</h2>
+<p>These five tools also serve MCP from meetings stored in their own cloud, with different tool lists and plan rules.</p>
+<ul>
+<li><strong>Fireflies.ai</strong> has the widest documented tool list. Its server can read transcripts, summaries, channels and soundbites, and write tools can share meetings, change access, create clips and import recordings. Fireflies says write tools act as the signed-in user and should be confirmed first<a class="ref" href="#src-9">[9]</a>.</li>
+<li><strong>Fathom</strong> says its MCP server is available on every plan, including Free, and that your assistant can only reach meetings you can already view in Fathom<a class="ref" href="#src-10">[10]</a>.</li>
+<li><strong>Otter.ai</strong> lists "Otter MCP server" on its free Basic plan<a class="ref" href="#src-11">[11]</a>. Its October 2025 announcement describes OAuth sign-in and access only to meetings you authorize<a class="ref" href="#src-12">[12]</a>.</li>
+<li><strong>Read AI</strong> announced its server in February 2026, using Streamable HTTP, with listing sessions and reading transcripts as the launch tools<a class="ref" href="#src-14">[14]</a>.</li>
+<li><strong>Plaud</strong>, the wearable recorder maker, offers both a hosted server and a local package. Plaud says data passing through its hosted MCP server is not stored after the request completes<a class="ref" href="#src-15">[15]</a>.</li>
+</ul>
+
+<h2>How Meetily's MCP server is different</h2>
+<p>Meetily records and transcribes on your own computer with no meeting bot, and its MCP server ships inside Meetily Pro 1.11.0, released September 24, 2026<a class="ref" href="#src-20">[20]</a>. The server is a local process (<code>meetily-pro mcp</code>) that talks to the running app on <code>127.0.0.1:8420</code>. The app must be open, and the API stops the moment you quit<a class="ref" href="#src-18">[18]</a>.</p>
+<p>Three defaults set it apart from the cloud servers above:</p>
+<ul>
+<li><strong>Off until you turn it on.</strong> Nothing is connected until you switch on Integrations in Settings &gt; PRO<a class="ref" href="#src-17">[17]</a>.</li>
+<li><strong>Read-only by default.</strong> A new connection gets Read. Record and Write are separate switches per assistant, and deleting meetings is never available as an MCP tool<a class="ref" href="#src-18">[18]</a>.</li>
+<li><strong>Local listener.</strong> The API listens only on your computer by default, and the MCP server runs there too<a class="ref" href="#src-17">[17]</a>.</li>
+</ul>
+<p>The docs list 33 tools in total, including <code>search_transcripts</code>, <code>get_summary</code> and <code>export_meeting</code>, plus two built-in prompts, <code>summarize_meeting</code> and <code>extract_action_items</code><a class="ref" href="#src-18">[18]</a>. The trade-off is reach. Claude on the web can't connect, only assistants installed on the same machine can, and there are no ready-made connectors to other apps<a class="ref" href="#src-17">[17]</a>. If you want Claude to read your meetings from your phone's browser, a cloud tool fits better.</p>
+
+<aside class="inline-cta"><p>Full tool list, permissions and setup for the local server: <a href="https://meetily.ai/mcp" rel="noopener" target="_blank">Meetily MCP server, CLI and API</a></p></aside>
+
+<h2>How to connect Meetily to Claude Desktop</h2>
+<p>These steps follow Meetily's own guide<a class="ref" href="#src-19">[19]</a>. You need Meetily Pro 1.11.0 or later; the 14-day trial works.</p>
+<ol class="steps">
+<li><strong>Update Meetily.</strong> Check your version under About and update to Pro 1.11.0 or later.</li>
+<li><strong>Turn on Integrations.</strong> Open Settings &gt; PRO and switch on Integrations. An Integrations tab appears with the Automation API switch.</li>
+<li><strong>Connect Claude Desktop.</strong> In the Integrations tab, click Connect next to Claude Desktop. Leave it read-only unless you want Claude to start recordings (Record) or edit summaries (Write).</li>
+<li><strong>Allow it.</strong> Turn on Claude Desktop's Allow switch.</li>
+<li><strong>Restart Claude Desktop.</strong> Claude loads the Meetily tools when it starts. Then ask something like "List my action items from yesterday's meetings."</li>
+</ol>
+<p>If Claude doesn't see the tools, check that the Automation API switch and Claude's Allow switch are both on, restart Claude, and run <code>meetily-pro mcp doctor</code> in a terminal to confirm Meetily is reachable and your license is active<a class="ref" href="#src-19">[19]</a>. Claude Code works the same way. Meetily detects the <code>claude</code> command-line tool and gives it its own Connect button. For scripts rather than assistants, the <a href="https://meetily.ai/cli" rel="noopener" target="_blank">meetily-pro command-line tool</a> uses the same local API.</p>
+
+<h2>The privacy question: where does the text go after the assistant reads it?</h2>
+<p>A local MCP server keeps your archive on your machine. It doesn't change what the assistant does with what it reads. Meetily's own Claude guide says it plainly: Meetily serves meetings on your computer, but Claude then sends what it reads to Anthropic, the same as anything else you ask it<a class="ref" href="#src-19">[19]</a>. The same is true for ChatGPT, Cursor or any other cloud assistant connected to any of the servers above.</p>
+<p>So there are two hops to review, not one:</p>
+<ol>
+<li><strong>Where the meetings are stored.</strong> On the vendor's cloud for Granola, Zoom, Fireflies, Fathom, Otter and Read AI. On your computer for Meetily.</li>
+<li><strong>Where the assistant sends what it reads.</strong> To the assistant's AI provider, under that provider's terms, whichever server you use.</li>
+</ol>
+<p>In practice: connect only assistants you'd already trust with meeting notes, keep sensitive meetings out of the conversation, and check <a href="https://meetily.ai/llm-privacy/anthropic" rel="noopener" target="_blank">how Anthropic handles your data</a> before you connect Claude. Our guide to <a href="/blog/which-ai-meeting-tools-train-on-your-data/">which AI meeting tools train on your data</a> covers the training side.</p>
+
+<h2>Which MCP server should you use?</h2>
+<p>Pick the server that reads from where your meetings already live, then check what leaves your control.</p>
+<ul>
+<li><strong>Already on Zoom with cloud recording turned on:</strong> Zoom's own server reads the most, including recordings, chat and docs, and has EU gateways.</li>
+<li><strong>Already using Granola, Fireflies or Fathom:</strong> use their server. Check the plan limits first, especially Granola's 30-day window and missing transcript tools on Basic.</li>
+<li><strong>Meetings that should not sit on a vendor's cloud:</strong> Meetily Pro keeps recording, transcription and the MCP server on your computer, read-only by default. You still decide per meeting what the assistant reads.</li>
+</ul>
+<p>If you want to go further than asking questions, such as sending every summary to Notion or a Markdown vault, see <a href="/blog/fix-ai-meeting-summary-graveyard-mcp-cli-webhooks/">how to send local meeting notes to Notion, Markdown and Claude</a>. For the wider picture of tools that record without a bot, read our <a href="/blog/local-bot-free-ai-meeting-notetakers-compared-2026/">comparison of local, bot-free note takers</a>.</p>

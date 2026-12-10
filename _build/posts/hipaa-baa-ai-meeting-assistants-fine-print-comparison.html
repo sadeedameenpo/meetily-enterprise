@@ -1,0 +1,158 @@
+<!--meta
+{
+  "slug": "hipaa-baa-ai-meeting-assistants-fine-print-comparison",
+  "post_no": 5,
+  "title": "HIPAA Compliant AI Note Taker? The BAA Fine Print, Vendor by Vendor",
+  "seo_title": "HIPAA Compliant AI Note Taker: BAA Fine Print (2026)",
+  "description": "Looking for a HIPAA compliant AI note taker? See which vendors sign a BAA, on which plan, and with what limits: Otter, Fireflies, Read AI and Granola.",
+  "dek": "A BAA badge tells you very little. The plan, the device, the storage setup and your own safeguards decide whether PHI is protected.",
+  "cover_title": "HIPAA compliant AI note takers: read the BAA",
+  "cover_sub": "Plan gates, device limits and what 45 CFR 164.308 and .312 still ask",
+  "cover_motif": "shield",
+  "category": "Compliance & Legal",
+  "primary_keyword": "hipaa compliant ai note taker",
+  "secondary_keywords": ["hipaa compliant ai meeting assistant", "ai note taker baa", "hipaa compliant meeting transcription", "self-hosted hipaa speech to text", "fathom alternative with baa"],
+  "takeaways": [
+    "No AI note taker is HIPAA compliant on its own; a signed BAA plus your own Security Rule safeguards is what makes a deployment defensible.",
+    "As of December 2026, Otter, Fireflies, Read AI and Granola offer a BAA only on their top business tiers, and some attach extra conditions such as private storage or desktop-only scope.",
+    "Fireflies documents that a plan downgrade or storage change immediately disables HIPAA compliance, so the BAA can lapse without anyone touching the contract.",
+    "HHS says a cloud provider that stores ePHI is a business associate even if it cannot read the data, which is why the vendor's whole subprocessor chain matters.",
+    "Processing audio on your own devices or servers removes the outside vendor from the transcription step, but risk analysis, access control, audit logs and consent remain your job."
+  ],
+  "faq": [
+    {"q": "Is Otter.ai HIPAA compliant?", "a": "Otter says HIPAA support is available only on Enterprise plans with a signed Business Associate Agreement, and that Basic, Pro and Business plans are not covered. Its pricing page lists HIPAA compliance as an Enterprise add-on (checked December 2026). Talk to Otter before any PHI goes into the service."},
+    {"q": "Do I need a BAA if the AI note taker runs entirely on our own computers?", "a": "HIPAA requires a BAA with an outside party that creates, receives, maintains or transmits PHI on your behalf. If audio and transcripts never leave devices or servers you control, there is no outside party in that step. If you later send transcript text to a cloud AI provider for summaries, that provider receives PHI and you need to check whether it will sign a BAA."},
+    {"q": "Is Microsoft Teams Copilot covered by Microsoft's HIPAA BAA?", "a": "Microsoft's HIPAA page lists Microsoft Teams, Microsoft Copilot and Microsoft Copilot Chat among in-scope Office 365 commercial services, and says the BAA is offered by default through its Data Protection Addendum. Microsoft also states that the BAA alone does not make your organization compliant. Confirm the feature list against your own agreement."},
+    {"q": "Can a HIPAA BAA cover mobile apps for AI meeting notes?", "a": "Not always. Granola's help center says its BAA currently covers the desktop and laptop apps only. Ask every vendor which apps, devices and integrations the BAA names, and block the ones it does not."},
+    {"q": "Does a SOC 2 report mean a note taker is HIPAA compliant?", "a": "No. SOC 2 is an audit report on a vendor's controls. HIPAA requires a signed BAA when a vendor handles PHI for you, plus your own risk analysis and safeguards. As Microsoft's HIPAA page notes, there is no HHS-approved certification standard for HIPAA compliance."}
+  ],
+  "sources": [
+    {"id": 1, "title": "Transcription for Sensitive Conversations (HIPAA)", "publisher": "Otter.ai", "url": "https://otter.ai/hipaa-compliant-transcription", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 2, "title": "Otter.ai Pricing", "publisher": "Otter.ai", "url": "https://otter.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 3, "title": "Set up HIPAA compliance for your workspace", "publisher": "Fireflies.ai", "url": "https://guide.fireflies.ai/articles/3704059205-set-up-hipaa-compliance-for-your-workspace", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 4, "title": "Read AI Pricing", "publisher": "Read AI", "url": "https://www.read.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 5, "title": "Security, privacy and data FAQs", "publisher": "Granola", "url": "https://docs.granola.ai/help-center/consent-security-privacy/security-privacy-data-faqs", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 6, "title": "Is Fathom HIPAA-compliant?", "publisher": "Fathom", "url": "https://help.fathom.video/en/articles/5291265", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 7, "title": "Fathom Pricing", "publisher": "Fathom", "url": "https://fathom.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 8, "title": "Data governance and privacy (Zoom AI)", "publisher": "Zoom", "url": "https://library.zoom.com/zoom-workplace/artificial-intelligence/data-governance-and-privacy", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 9, "title": "Health Insurance Portability and Accountability Act (HIPAA) & HITECH Act", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-hipaa-hitech", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 10, "title": "HIPAA Compliance with Google Workspace and Cloud Identity", "publisher": "Google Workspace Admin Help", "url": "https://knowledge.workspace.google.com/admin/compliance/hipaa-compliance-with-google-workspace-and-cloud-identity", "date": "2026-12-03", "accessed": "2026-12-10", "competitor": false},
+    {"id": 11, "title": "HIPAA compliance on Google Cloud and Google Workspace", "publisher": "Google Cloud", "url": "https://docs.cloud.google.com/docs/security/compliance/hipaa", "date": "2026-10-28", "accessed": "2026-12-10", "competitor": false},
+    {"id": 12, "title": "Claude Meetings (beta)", "publisher": "Anthropic", "url": "https://claude.com/changelog/claude-meetings-beta", "date": "2026-11-12", "accessed": "2026-12-10", "competitor": true},
+    {"id": 13, "title": "45 CFR § 164.308 Administrative safeguards", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/45/164.308", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 14, "title": "45 CFR § 164.312 Technical safeguards", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/45/164.312", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 15, "title": "Guidance on HIPAA & Cloud Computing", "publisher": "U.S. Department of Health and Human Services", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 16, "title": "Meetily Enterprise", "publisher": "Zackriya Solutions", "url": "https://meetily.ai/enterprise", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 17, "title": "Generative AI in Google Workspace Privacy Hub", "publisher": "Google Workspace Admin Help", "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub", "date": "2026-12-07", "accessed": "2026-12-10", "competitor": false}
+  ],
+  "related": ["attorney-client-privilege-cloud-ai-notetakers-law-firms", "gdpr-compliant-ai-meeting-assistant-eu", "30-day-enterprise-ai-notetaker-security-review-checklist"],
+  "published": "2026-12-10",
+  "updated": "2026-12-10"
+}
+-->
+<p class="lede">No AI note taker is HIPAA compliant on its own. You need a vendor that signs a Business Associate Agreement (BAA) for your plan, devices and storage setup, and you still have to meet the HIPAA Security Rule yourself. As of December 2026, most well-known note takers gate the BAA behind their top tier and attach conditions that are easy to miss.</p>
+
+<h2>What a BAA is, and what it is not</h2>
+<p>A Business Associate Agreement is the contract HIPAA requires between a covered entity (a provider, health plan or clearinghouse) and any outside party that creates, receives, maintains or transmits protected health information (PHI) on its behalf. Under 45 CFR 164.308(b), a covered entity may let a business associate handle ePHI only after getting written assurances that the business associate will safeguard it<a class="ref" href="#src-13">[13]</a>.</p>
+<p>HHS spells out two points that matter for meeting tools. A cloud provider that stores ePHI is a business associate even if it holds only encrypted data and has no key. And the covered entity has to understand the vendor's environment well enough to run its own risk analysis<a class="ref" href="#src-15">[15]</a>. Microsoft says the same thing from the vendor side: having its BAA "doesn't on its own achieve HIPAA compliance"<a class="ref" href="#src-9">[9]</a>.</p>
+<p>So a BAA moves some legal duties onto the vendor. It does not set up your workspace or decide who gets the meeting recap.</p>
+
+<h2>Which vendors offer a HIPAA compliant AI note taker setup, and on what terms?</h2>
+<p>As of December 2026, Otter, Fireflies, Read AI and Granola offer a BAA only on their top business tier, while Fathom lists one from its Team plan. We read each vendor's own HIPAA, help center and pricing pages on 10 December 2026. This site has not tested these products; the table reports what each vendor documents. Prices and plan gates change, so confirm before you sign.</p>
+
+<div class="table-wrap"><table>
+<caption>BAA availability and documented limits for AI meeting note takers. Vendor documentation, checked December 2026.</caption>
+<thead><tr><th scope="col">Vendor</th><th scope="col">Plan with HIPAA / BAA</th><th scope="col">Documented conditions and limits</th></tr></thead>
+<tbody>
+<tr><th scope="row">Otter.ai</th><td>Enterprise only, listed as a "HIPAA compliance (add-on)"<a class="ref" href="#src-2">[2]</a></td><td>Requires a signed BAA. Otter states Basic, Pro and Business plans are not covered<a class="ref" href="#src-1">[1]</a>. Otter's SSO needs a 100-user minimum<a class="ref" href="#src-2">[2]</a>.</td></tr>
+<tr><th scope="row">Fireflies.ai</th><td>Enterprise only<a class="ref" href="#src-3">[3]</a></td><td>Requires both Private Storage and a signed BAA before any PHI is added. "Plan downgrades or storage changes will immediately disable HIPAA compliance"<a class="ref" href="#src-3">[3]</a>.</td></tr>
+<tr><th scope="row">Read AI</th><td>Enterprise+ only, $29.75 per user per month billed annually<a class="ref" href="#src-4">[4]</a></td><td>Pricing lists HIPAA support, SAML/SCIM, domain capture and EU/CA hosting only on Enterprise+, which is sold through sales. The Enterprise tier lists a 5+ license minimum<a class="ref" href="#src-4">[4]</a>.</td></tr>
+<tr><th scope="row">Granola</th><td>Enterprise only<a class="ref" href="#src-5">[5]</a></td><td>"Our BAA currently covers the Granola desktop and laptop apps only." All data is stored on AWS in the US<a class="ref" href="#src-5">[5]</a>.</td></tr>
+<tr><th scope="row">Fathom</th><td>Team and Business list a standard BAA; Enterprise lists custom BAA eligibility<a class="ref" href="#src-7">[7]</a></td><td>Fathom offers a blanket BAA referenced in its terms, or a signed BAA by request to its support address<a class="ref" href="#src-6">[6]</a>. Free and Premium do not list HIPAA<a class="ref" href="#src-7">[7]</a>.</td></tr>
+<tr><th scope="row">Zoom</th><td>Accounts operating under a Zoom BAA<a class="ref" href="#src-8">[8]</a></td><td>Zoom says its AI features are available to accounts under a BAA. Ask which features your BAA names in writing.</td></tr>
+<tr><th scope="row">Microsoft 365</th><td>BAA offered by default through the Data Protection Addendum to covered entities<a class="ref" href="#src-9">[9]</a></td><td>In-scope commercial list includes Microsoft Teams, Microsoft Copilot and Copilot Chat. Microsoft says the BAA alone does not make you compliant<a class="ref" href="#src-9">[9]</a>.</td></tr>
+<tr><th scope="row">Google Workspace</th><td>BAA accepted electronically in the Admin console<a class="ref" href="#src-10">[10]</a></td><td>Google Meet and Gemini in Google Workspace are on the covered list<a class="ref" href="#src-11">[11]</a>. Third-party add-ons are excluded<a class="ref" href="#src-10">[10]</a>.</td></tr>
+<tr><th scope="row">Claude Meetings (beta)</th><td>Not available to orgs with a HIPAA-ready configuration during the beta<a class="ref" href="#src-12">[12]</a></td><td>Joins Google Meet calls as a visible participant; Team and Enterprise plans only<a class="ref" href="#src-12">[12]</a>.</td></tr>
+<tr><th scope="row">Meetily Enterprise</th><td>BAA available on Enterprise on request<a class="ref" href="#src-16">[16]</a></td><td>Self-hosted on-premise or in your own AWS, Azure or GCP account. No HIPAA certification is claimed, and none exists to claim.</td></tr>
+</tbody>
+</table></div>
+
+<p>Several vendors attach a second condition that lives outside the contract: Fireflies ties HIPAA status to storage settings, Granola to the device type, Read AI to the plan that also carries SSO and domain capture. Those are the details a pilot team will not see unless someone reads the help center. For the Fireflies side in more depth, see <a href="/blog/is-fireflies-ai-safe-privacy-lawsuit-2026/">is Fireflies.ai safe? storage, training and the BIPA lawsuit</a>.</p>
+
+<div class="callout warn"><p><strong>Watch the downgrade path.</strong> If finance moves your workspace to a cheaper plan at renewal, some vendors switch HIPAA mode off immediately. Put the plan level in the BAA review checklist, not just the contract file.</p></div>
+
+<h2>The fine print that decides whether PHI is actually covered</h2>
+<p>Five details decide whether PHI is covered: which apps, which features, which subprocessors, who gets the recap, and what happens at exit. Read the vendor BAA and its HIPAA help article together, and check each one.</p>
+<ul>
+<li><strong>Which apps and devices.</strong> A desktop-only BAA means a clinician who opens the mobile app on a ward round is outside it. Block uncovered apps with your device management tool.</li>
+<li><strong>Which features.</strong> AI summaries, chat-with-your-meetings, integrations and APIs are often separate services. Google, for example, lists Gemini in Workspace as covered, but its privacy hub says Gemini Notebook is not covered by the BAA<a class="ref" href="#src-17">[17]</a>.</li>
+<li><strong>Which subprocessors.</strong> Ask for the list of AI model providers that touch transcripts and confirm each sits under the vendor's BAA chain. HHS treats each downstream provider that maintains ePHI as a business associate too<a class="ref" href="#src-15">[15]</a>.</li>
+<li><strong>Who gets the recap.</strong> Many tools email summaries to every attendee by default. If an external guest receives a summary that contains PHI, that is a disclosure question no BAA solves.</li>
+<li><strong>What happens at exit.</strong> HHS notes that agreements should not stop you getting your ePHI back when the service ends<a class="ref" href="#src-15">[15]</a>. Ask how recordings and transcripts are returned and deleted.</li>
+</ul>
+
+<h2>Why a BAA is only step one under 45 CFR 164.308 and 164.312</h2>
+<p>The HIPAA Security Rule puts duties on you that no vendor contract can carry. Here are the ones that bite hardest for meeting audio and transcripts.</p>
+
+<div class="table-wrap"><table>
+<caption>Security Rule requirements most relevant to AI meeting notes. Source: 45 CFR 164.308 and 164.312.</caption>
+<thead><tr><th scope="col">Requirement</th><th scope="col">Citation</th><th scope="col">What it means for a note taker</th></tr></thead>
+<tbody>
+<tr><th scope="row">Risk analysis (required)</th><td>164.308(a)(1)(ii)(A)<a class="ref" href="#src-13">[13]</a></td><td>Document where meeting audio, transcripts and summaries go, who can see them, and what could go wrong.</td></tr>
+<tr><th scope="row">Information system activity review (required)</th><td>164.308(a)(1)(ii)(D)<a class="ref" href="#src-13">[13]</a></td><td>Someone must regularly review logs of who recorded, opened or exported a meeting.</td></tr>
+<tr><th scope="row">Information access management</th><td>164.308(a)(4)<a class="ref" href="#src-13">[13]</a></td><td>Written rules for who may access recordings. Default sharing to all attendees usually fails this.</td></tr>
+<tr><th scope="row">Security awareness and training</th><td>164.308(a)(5)<a class="ref" href="#src-13">[13]</a></td><td>Staff need to know when the note taker is allowed and what not to put in meeting titles.</td></tr>
+<tr><th scope="row">Unique user ID and emergency access (required)</th><td>164.312(a)(2)(i)-(ii)<a class="ref" href="#src-14">[14]</a></td><td>No shared logins to the note-taking workspace.</td></tr>
+<tr><th scope="row">Audit controls</th><td>164.312(b)<a class="ref" href="#src-14">[14]</a></td><td>The tool must record activity in a way you can examine.</td></tr>
+<tr><th scope="row">Encryption (addressable)</th><td>164.312(a)(2)(iv), (e)(2)(ii)<a class="ref" href="#src-14">[14]</a></td><td>Encrypt stored recordings and data in transit, or document why an alternative is reasonable.</td></tr>
+</tbody>
+</table></div>
+
+<p>"Addressable" does not mean optional. It means you implement the measure or document an equivalent and the reasoning. For a laptop that holds recorded patient conversations, full-disk encryption is the obvious control.</p>
+
+<h2>If you need a BAA and no bot in the call</h2>
+<p>A common request from medical groups is a note taker with a BAA that does not put a bot in the participant list. Patients and outside clinicians notice bots, and some IT teams block them outright. The options fall into three groups.</p>
+<ol>
+<li><strong>Built-in platform AI.</strong> Microsoft Teams with Copilot, Zoom's AI features and Gemini in Google Meet run inside a platform you may already have a BAA with<a class="ref" href="#src-9">[9]</a><a class="ref" href="#src-8">[8]</a><a class="ref" href="#src-11">[11]</a>. They only work on that platform's own meetings.</li>
+<li><strong>Bot-free cloud apps.</strong> Granola captures device audio instead of joining as a bot, and offers a BAA on Enterprise for its desktop apps<a class="ref" href="#src-5">[5]</a>. Transcripts and notes are still stored in Granola's US cloud.</li>
+<li><strong>Bot-free local or self-hosted apps.</strong> The audio is captured and transcribed on hardware you control, so the transcription step has no outside vendor at all.</li>
+</ol>
+
+<figure class="diagram"><svg viewBox="0 0 800 300" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg"><title id="d1t">Where PHI travels in cloud versus local note taking</title><desc id="d1d">Top row: meeting audio goes to a vendor cloud, then to AI subprocessors, each needing BAA coverage. Bottom row: meeting audio is transcribed on the clinician's computer or the organization's own server, and only an optional cloud summary step involves an outside party.</desc>
+<rect x="20" y="30" width="170" height="70" rx="12" fill="#f0ecf8" stroke="#6d4ae0"/><text x="105" y="70" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#1f1b3a">Meeting audio</text>
+<rect x="290" y="30" width="200" height="70" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="390" y="62" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#1f1b3a">Vendor cloud</text><text x="390" y="84" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280">BAA needed</text>
+<rect x="590" y="30" width="190" height="70" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="685" y="62" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#1f1b3a">AI subprocessors</text><text x="685" y="84" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280">BAA chain needed</text>
+<line x1="190" y1="65" x2="290" y2="65" stroke="#1f1b3a" stroke-width="2"/><polygon points="290,65 280,59 280,71" fill="#1f1b3a"/>
+<line x1="490" y1="65" x2="590" y2="65" stroke="#1f1b3a" stroke-width="2"/><polygon points="590,65 580,59 580,71" fill="#1f1b3a"/>
+<rect x="20" y="190" width="170" height="70" rx="12" fill="#f0ecf8" stroke="#6d4ae0"/><text x="105" y="230" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#1f1b3a">Meeting audio</text>
+<rect x="290" y="190" width="200" height="70" rx="12" fill="#e5faf3" stroke="#168b70"/><text x="390" y="222" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#1f1b3a">Your device or server</text><text x="390" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280">No outside party</text>
+<rect x="590" y="190" width="190" height="70" rx="12" fill="#fff" stroke="#e8e1f0"/><text x="685" y="222" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#1f1b3a">Optional cloud summary</text><text x="685" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280">Text only, check BAA</text>
+<line x1="190" y1="225" x2="290" y2="225" stroke="#1f1b3a" stroke-width="2"/><polygon points="290,225 280,219 280,231" fill="#1f1b3a"/>
+<line x1="490" y1="225" x2="590" y2="225" stroke="#6b6280" stroke-width="2" stroke-dasharray="6 6"/><polygon points="590,225 580,219 580,231" fill="#6b6280"/>
+<text x="20" y="150" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280">Cloud bot or cloud app (top) vs. local or self-hosted processing (bottom)</text>
+</svg><figcaption>Each box an outside party controls needs BAA coverage. Local processing removes the vendor from the transcription step; a cloud summary provider, if you choose one, brings one back.</figcaption></figure>
+
+<h2>Where Meetily Enterprise fits, and where it does not</h2>
+<p>Meetily, built by Zackriya Solutions, captures the call on the clinician's own computer (system audio plus microphone), so nothing joins the participant list. By default its Whisper or Parakeet models transcribe on that same machine, so the audio does not leave it. Its <a href="https://meetily.ai/enterprise" rel="noopener" target="_blank">Enterprise edition</a> is self-hosted: on-premise, in your own AWS, Azure or GCP account, or air-gapped, with an admin dashboard that covers role-based access control, retention policy configuration and an audit log viewer showing who recorded what, when and on which device<a class="ref" href="#src-16">[16]</a>. That maps directly onto the access-management and activity-review duties above.</p>
+<p>Meetily describes its compliance stance as "GDPR and HIPAA compliant by design," offers a BAA on Enterprise on request, and states that its controls are mapped to ISO 27001 and SOC 2 with no certification held<a class="ref" href="#src-16">[16]</a>. Three limits apply:</p>
+<ul>
+<li>A cloud summary provider that a user sets up with their own API key receives the transcript text, though not the audio. For PHI, either keep summaries on a local model or confirm that provider signs a BAA.</li>
+<li>Pro's optional cloud transcription providers upload audio. Leave them off for PHI; local transcription is the default.</li>
+<li>The free Community Edition comes with no BAA. If your HIPAA program needs a signed agreement with the software vendor, scope the purchase to Enterprise.</li>
+</ul>
+<p>Meetily is not the right fit if you need a cloud product with zero infrastructure work, or a tool that joins calls on platforms where staff cannot install desktop software. For setup detail, the <a href="https://meetily.ai/guides/hipaa-setup" rel="noopener" target="_blank">Meetily HIPAA setup guide</a> walks through risk assessment, workstation encryption and audit logging.</p>
+
+<aside class="inline-cta"><p>Comparing deployment models for a clinic or health system? <a href="https://meetily.ai/hipaa-meeting-assistant" rel="noopener" target="_blank">HIPAA meeting assistant overview</a></p></aside>
+
+<h2>A short buying checklist for healthcare IT</h2>
+<p>Before you sign, run these six checks with your privacy officer.</p>
+<ol class="steps">
+<li><strong>Get the BAA and the HIPAA help article together.</strong> The conditions usually sit in the help article, not the contract.</li>
+<li><strong>List every app and feature in scope.</strong> Desktop, mobile, browser extension, API, MCP server, integrations. Disable the rest.</li>
+<li><strong>Map the data flow.</strong> Where is audio processed, where are transcripts stored, which AI models touch them, in which country.</li>
+<li><strong>Turn off default recap sharing.</strong> Send summaries to the clinician or organizer only, then share deliberately.</li>
+<li><strong>Write it into your risk analysis.</strong> Cite 164.308(a)(1)(ii)(A) and record the controls you chose.</li>
+<li><strong>Set a plan-level alert.</strong> Any downgrade or storage change goes back through compliance review.</li>
+</ol>
+<p>For the wider security review process, see our <a href="/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">30-day AI notetaker security review checklist</a>. If your organization also operates in Europe, the <a href="/blog/gdpr-compliant-ai-meeting-assistant-eu/">GDPR guide for AI meeting assistants</a> covers the parallel processor-contract rules, and the <a href="/blog/attorney-client-privilege-cloud-ai-notetakers-law-firms/">privilege guide for law firms</a> covers the same third-party problem from the legal side.</p>
+<p>This article explains regulatory requirements and vendor documentation. It is not legal advice; confirm your obligations with your privacy officer or counsel.</p>

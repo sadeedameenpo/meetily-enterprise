@@ -1,0 +1,146 @@
+<!--meta
+{
+  "slug": "30-day-enterprise-ai-notetaker-security-review-checklist",
+  "post_no": 10,
+  "title": "30-Day AI Notetaker Security Review: A 12-Point Checklist",
+  "seo_title": "AI Notetaker Security Review Checklist: 12 Checks, 30 Days",
+  "description": "A 12-point AI notetaker security review checklist, a 30-day pilot charter you can copy, and a 5-minute network test with macOS and Windows commands.",
+  "dek": "Twelve checks to put to any AI meeting note taker vendor, a pilot plan with a stop date, and commands to verify what the app actually sends.",
+  "cover_title": "The 30-day AI notetaker security review",
+  "cover_sub": "12 checks, a pilot charter and a 5-minute network test",
+  "cover_motif": "checklist",
+  "category": "IT & Security",
+  "primary_keyword": "ai notetaker security review checklist",
+  "secondary_keywords": ["ai meeting assistant vendor security assessment", "ai notetaker data retention policy enterprise", "ai meeting notes rfp security requirements", "verify app network traffic macos windows", "ai notetaker pilot plan"],
+  "takeaways": [
+    "A security review of an AI notetaker should test twelve things, from how audio is captured to EU AI Act classification, and each check should end with evidence, not a vendor badge.",
+    "Microsoft warns that external note-taking bots may store meeting data in third-party systems outside the organization's compliance boundaries, which is why capture method is check number one.",
+    "A 30-day pilot with 10 to 20 users, written success measures and a hard stop date gives a decision without turning into permanent shadow IT.",
+    "You can verify an on-device note taker's network behavior in about five minutes with lsof and nettop on macOS or Get-NetTCPConnection, netstat and Resource Monitor on Windows.",
+    "Meetily Enterprise passes the self-hosting, capture and admin checks but holds no independent SOC 2 certificate, so buyers assess its code and their own hosting instead of a vendor report."
+  ],
+  "faq": [
+    {"q": "What should an AI notetaker security questionnaire include?", "a": "At minimum: capture method, subprocessors and data regions, model training terms, retention and deletion, sharing and recap defaults, identity and offboarding, audit logs, BAA scope if you handle health data, the DPA and transfer mechanism, consent handling, and EU AI Act classification. The twelve checks in this guide map to those topics."},
+    {"q": "Is a SOC 2 report enough to approve an AI meeting tool?", "a": "No. A SOC 2 report covers the controls the auditor tested at the vendor during a period. It does not tell you whether recaps are emailed to external guests by default, whether your data trains models, or what your users can share. Use it as one input next to the product checks."},
+    {"q": "How do I check that a desktop note taker is not uploading audio?", "a": "Record a test meeting while listing the app's network connections, using lsof or nettop on macOS, or Get-NetTCPConnection, netstat and Resource Monitor on Windows. Then repeat with the network disconnected. If transcription still works offline and the only connections during recording are local, audio is not leaving the machine."},
+    {"q": "Should we block AI meeting bots during the pilot?", "a": "Usually yes for external bots. Microsoft Teams lets admins require approval for detected bots or block them through a meeting policy. Blocking without offering an approved alternative tends to push people to unapproved tools, so run the block and the pilot together."}
+  ],
+  "sources": [
+    {"id": 1, "title": "Manage external bots and their access to meetings hosted in your organization", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/microsoftteams/manage-external-bots", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 2, "title": "Granola pricing", "publisher": "Granola", "url": "https://www.granola.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 3, "title": "Plan for Teams meetings", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/microsoftteams/plan-meetings", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 4, "title": "Teams settings and policies reference", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 5, "title": "45 CFR 164.312, Technical safeguards", "publisher": "eCFR (US Government)", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 6, "title": "Regulation (EU) 2016/679 (General Data Protection Regulation)", "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj", "date": "2016-04-27", "accessed": "2026-12-10", "competitor": false},
+    {"id": 7, "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)", "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", "date": "2024-07-12", "accessed": "2026-12-10", "competitor": false},
+    {"id": 8, "title": "Enterprise deployment guide", "publisher": "Zackriya Solutions", "url": "https://meetily.ai/guides/enterprise-deployment", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 9, "title": "netstat", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/netstat", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 10, "title": "Get-NetTCPConnection", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/powershell/module/nettcpip/get-nettcpconnection", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 11, "title": "Meetily Enterprise", "publisher": "Zackriya Solutions", "url": "https://meetily.ai/enterprise", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 12, "title": "Enabling or disabling meeting summary with AI", "publisher": "Zoom Support", "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057960", "date": "", "accessed": "2026-12-10", "competitor": true}
+  ],
+  "related": ["blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai", "on-premise-ai-meeting-assistant-enterprise", "hipaa-baa-ai-meeting-assistants-fine-print-comparison"],
+  "published": "2026-12-10",
+  "updated": "2026-12-10"
+}
+-->
+<p class="lede">An AI notetaker security review checklist should cover twelve checks, from how audio is captured to EU AI Act classification. Run them inside a 30-day pilot with a stop date, and end with a five-minute network test that shows what the app actually sends.</p>
+
+<p>The checks cover capture, data location, model training, retention, recaps, identity, audit logs, and the HIPAA, GDPR and AI Act paperwork. This guide gives you the checklist, a pilot charter you can copy, the network test commands for macOS and Windows, and a filled-in scorecard for Meetily Enterprise as a worked example, including where it falls short.</p>
+
+<h2>Why a privacy badge is not a security review</h2>
+<p>A privacy badge is a vendor's claim, and a security review checks the evidence behind it. Most AI meeting tools say they are secure and compliant. Microsoft's own guidance on external note-taking bots warns that they may "record or transcribe meetings without participant awareness" and "store meeting data in third-party systems outside of the organization's compliance boundaries"<a class="ref" href="#src-1">[1]</a>. A badge does not answer which of those applies to the tool on your desk.</p>
+<p>Each check below has a question, the evidence to ask for, and what a pass looks like. If a vendor cannot produce the evidence, record that as a finding rather than an assumption.</p>
+
+<h2>The 12-point AI notetaker security checklist</h2>
+<p>Put these twelve questions to every vendor and record the evidence for each one.</p>
+<ol class="steps">
+<li><strong>Capture method: bot or on-device.</strong> Does the tool join as a meeting participant, or capture audio on the user's computer? Evidence: architecture diagram and a test call. Bots trigger lobby and consent issues; on-device capture shifts the question to where audio goes next. If you are blocking bots at the same time, see our guide to <a href="/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">blocking AI meeting bots in Teams and Zoom</a>.</li>
+<li><strong>Subprocessors and data regions.</strong> Which companies touch audio, transcripts and summaries, and in which countries? Evidence: a dated subprocessor list naming transcription and LLM providers separately. Pass: every party and region is named, and you can choose or restrict them.</li>
+<li><strong>AI training default and contractual ban.</strong> Is customer content used to train models by default, and can the contract forbid it? Evidence: the privacy policy plus a contract clause. Pass: off by default, with a written prohibition that covers subprocessors.</li>
+<li><strong>Retention and hard-delete scope.</strong> Can admins set retention, and does deletion cover audio, transcripts, summaries, backups and copies on laptops? Evidence: admin screenshot and a deletion test during the pilot. Board and committee meetings need extra care here; see <a href="/blog/ai-board-meeting-minutes-software-confidentiality/">why a verbatim transcript can outlive the minutes</a>.</li>
+<li><strong>Workspace and link sharing defaults.</strong> Are notes private by default? Can anyone create a public link? Evidence: default sharing settings and an admin control to disable public links.</li>
+<li><strong>Recap email defaults.</strong> Who receives the summary automatically? Zoom, for example, lets admins choose between host only, hosts and co-hosts, internal invitees, or all invitees including external guests<a class="ref" href="#src-12">[12]</a>. In Teams, intelligent recap is open to organizers, co-organizers, presenters and participants after the meeting, and Microsoft's planning table lists no organizer control over that<a class="ref" href="#src-3">[3]</a>. Pass: you can restrict distribution before rollout.</li>
+<li><strong>LDAP/AD, offboarding and seat minimums.</strong> Can accounts be provisioned and removed from your directory, and what happens to a leaver's recordings? Are identity features locked behind a seat minimum? Granola, for example, lists SSO for Enterprise workspaces of 50+ seats<a class="ref" href="#src-2">[2]</a>. Pass: provisioning and deprovisioning run from your directory at your team size.</li>
+<li><strong>Audit log coverage.</strong> Does the log show who recorded, viewed, exported and deleted what, and on which device? How long are logs kept, and can you export them to your SIEM? For health data, HIPAA's technical safeguards require audit controls that record and examine activity in systems containing ePHI<a class="ref" href="#src-5">[5]</a>.</li>
+<li><strong>BAA scope.</strong> If you handle protected health information, is a Business Associate Agreement (BAA, the HIPAA contract that binds a vendor to protect health data) available, on which plan, and does it cover mobile apps, integrations and every AI subprocessor? Our <a href="/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">HIPAA BAA comparison</a> covers the common exclusions.</li>
+<li><strong>DPA and transfer mechanism.</strong> For EU or UK personal data, is there a data processing agreement meeting GDPR Article 28, and what covers transfers outside the EEA, such as Standard Contractual Clauses<a class="ref" href="#src-6">[6]</a>?</li>
+<li><strong>Multinational consent and works-council settings.</strong> Can you require consent before recording and switch features off per country? Teams has a "Require participant agreement for recording and transcription" policy, which is Off by default<a class="ref" href="#src-4">[4]</a>. Many bot-free tools post no in-meeting notice unless someone turns one on, so your consent process carries most of the load.</li>
+<li><strong>EU AI Act risk classification.</strong> Does the tool infer emotion or score engagement? Article 5(1)(f) of the AI Act prohibits inferring emotions in the workplace except for medical or safety reasons, and Annex III lists AI used to monitor or evaluate worker performance and behavior as high-risk<a class="ref" href="#src-7">[7]</a>. Ask the vendor for its own classification in writing and have counsel confirm it.</li>
+</ol>
+
+<h2>A 30-day pilot charter you can copy</h2>
+<p>A pilot works best when it is small and has a written charter with a fixed end date. Meetily's own deployment guide suggests starting with 10 to 20 power users in a single department<a class="ref" href="#src-8">[8]</a>, which is a sensible size for any tool.</p>
+
+<figure class="diagram"><svg viewBox="0 0 800 200" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg"><title id="d1t">30-day pilot timeline</title><desc id="d1d">Week 1: scope, sign charter, configure policies. Week 2: run meetings and the network test. Week 3: deletion, offboarding and audit log tests. Week 4: score the 12 checks and make a go or stop decision on day 30.</desc>
+<rect x="20" y="40" width="175" height="120" rx="12" fill="#f0ecf8" stroke="#6d4ae0"/>
+<text x="107" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">Week 1</text>
+<text x="107" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">Sign charter</text>
+<text x="107" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">Set policies</text>
+<rect x="215" y="40" width="175" height="120" rx="12" fill="#f0ecf8" stroke="#6d4ae0"/>
+<text x="302" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">Week 2</text>
+<text x="302" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">Real meetings</text>
+<text x="302" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">Network test</text>
+<rect x="410" y="40" width="175" height="120" rx="12" fill="#f0ecf8" stroke="#6d4ae0"/>
+<text x="497" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">Week 3</text>
+<text x="497" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">Delete, offboard</text>
+<text x="497" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">Audit log test</text>
+<rect x="605" y="40" width="175" height="120" rx="12" fill="#e5faf3" stroke="#168b70"/>
+<text x="692" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">Week 4</text>
+<text x="692" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">Score 12 checks</text>
+<text x="692" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">Go or stop, day 30</text>
+</svg><figcaption>A four-week pilot with a fixed decision date.</figcaption></figure>
+
+<p>Put these lines in a one-page charter and get it signed by the business owner and security:</p>
+<ul>
+<li><strong>Scope:</strong> 10 to 20 named users in one department, internal meetings first, no meetings involving health data, legal privilege or board matters until the checks pass.</li>
+<li><strong>Stop date:</strong> day 30. If no decision is made, access is removed by default.</li>
+<li><strong>Configuration:</strong> summaries run on a local model or your own LLM server during the pilot, so the only data path you are testing is the one you control.</li>
+<li><strong>Success measures:</strong> written before day 1, for example: notes produced for most pilot meetings, time spent fixing transcripts, and zero unexpected network destinations in the test below.</li>
+<li><strong>Evidence log:</strong> one row per check, with the evidence link and a pass, fail or open status.</li>
+<li><strong>Exit plan:</strong> how recordings are exported or deleted if the answer is stop.</li>
+</ul>
+
+<h2>The 5-minute network verification test</h2>
+<p>For an on-device note taker, the claim to verify is simple: during a recording, audio does not leave the computer. You can check it yourself in about five minutes. Run the test once with the network on, then once with it off.</p>
+<h3>macOS</h3>
+<ol class="steps">
+<li><strong>Find the process.</strong> Start the app and run <code>pgrep -il meetily</code> (replace the name for other tools). Note every process ID, including helpers that run the speech or language model.</li>
+<li><strong>List its network sockets.</strong> Run <code>sudo lsof -nP -i -a -p &lt;PID&gt;</code>. The <code>-a</code> flag limits the list to that process, and <code>-nP</code> shows raw addresses and ports.</li>
+<li><strong>Watch live traffic while you record.</strong> Run <code>nettop -P -p &lt;PID&gt;</code>, start a two-minute test recording, and watch the bytes-out column. A local summary model will show connections to <code>127.0.0.1</code>; Ollama, for example, listens on port 11434 by default.</li>
+<li><strong>Repeat offline.</strong> Turn off Wi-Fi and unplug Ethernet, record again, and confirm transcription still completes.</li>
+</ol>
+<h3>Windows</h3>
+<ol class="steps">
+<li><strong>Find the process.</strong> In PowerShell, run <code>Get-Process | Where-Object Name -like "*meetily*"</code> and note the <code>Id</code> values.</li>
+<li><strong>List its connections.</strong> Run <code>Get-NetTCPConnection -OwningProcess &lt;PID&gt; | Select-Object LocalAddress,LocalPort,RemoteAddress,RemotePort,State</code><a class="ref" href="#src-10">[10]</a>, or from Command Prompt <code>netstat -ano | findstr &lt;PID&gt;</code>, where <code>-o</code> adds the process ID to each connection<a class="ref" href="#src-9">[9]</a>.</li>
+<li><strong>Watch live traffic while you record.</strong> Open Resource Monitor (<code>resmon</code>), go to the Network tab, tick the app's processes, and watch Network Activity and TCP Connections during a two-minute test recording.</li>
+<li><strong>Repeat offline.</strong> Disable the network adapter, record again, and confirm transcription still completes.</li>
+</ol>
+<div class="callout"><p><strong>What a pass looks like.</strong> During recording, the only connections are to <code>127.0.0.1</code> or your own servers, and bytes out stay flat while audio is being transcribed. Expect a model download at first setup and periodic update checks; each remote address you see should map to something the vendor has documented. Anything you cannot explain goes in the evidence log as a finding.</p></div>
+<p>The test only proves what happened in the configuration you tested. If a user later switches summaries to a cloud provider with their own API key, the transcript text goes to that provider, so lock the setting down or repeat the test for each approved configuration.</p>
+
+<h2>Worked example: a transparent scorecard for Meetily Enterprise</h2>
+<p>Here is how Meetily Enterprise scores against the twelve checks, using its public enterprise page<a class="ref" href="#src-11">[11]</a> and the Meetily product facts checked on 10 December 2026. "Check fit" means the answer depends on your requirements or needs evidence from the vendor during the pilot.</p>
+<div class="table-wrap"><table><caption>Meetily Enterprise against the 12-point checklist, from Meetily's public pages. Checked December 2026.</caption><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">1. Capture method</th><td>Pass</td><td>Captures system audio and microphone on the computer; no bot joins. Transcription runs locally by default.</td></tr>
+<tr><th scope="row">2. Subprocessors and regions</th><td>Pass when configured</td><td>Self-hosted on-premise, in your AWS/Azure/GCP account, or an EU data center (Hetzner, OVH, LeaseWeb). A user-chosen cloud summary provider would add a processor; point summaries at your own LLM server to avoid that.</td></tr>
+<tr><th scope="row">3. Training default</th><td>Pass, confirm in contract</td><td>Meetily's deployment guide says that by default meeting data stays inside your infrastructure and none of it goes to Meetily's servers. Put a no-training clause in the contract anyway.</td></tr>
+<tr><th scope="row">4. Retention and delete</th><td>Pass, test scope</td><td>Admin dashboard includes retention policy configuration. Test whether deletion covers copies on laptops.</td></tr>
+<tr><th scope="row">5. Sharing defaults</th><td>Pass</td><td>Desktop app with deliberate export; no built-in public links or connectors.</td></tr>
+<tr><th scope="row">6. Recap emails</th><td>Pass</td><td>Does not email recaps to attendees.</td></tr>
+<tr><th scope="row">7. LDAP/AD, offboarding, seat minimums</th><td>Check fit</td><td>LDAP/Active Directory integration, user provisioning and license assignment; no seat minimum. No SSO, so check fit if your policy requires SAML.</td></tr>
+<tr><th scope="row">8. Audit log</th><td>Pass, ask retention</td><td>Audit log viewer shows who recorded what, when, on which device. Log retention period is not published; ask.</td></tr>
+<tr><th scope="row">9. BAA</th><td>Check fit</td><td>BAA available on Enterprise on request. Review its scope.</td></tr>
+<tr><th scope="row">10. DPA and transfers</th><td>Check fit</td><td>Not described on the public page. With self-hosting, the vendor may process little or no personal data, but support access still needs terms.</td></tr>
+<tr><th scope="row">11. Consent and works council</th><td>Your process</td><td>No in-meeting consent notice is documented, as with many bot-free tools. Your consent and works-agreement process must cover it.</td></tr>
+<tr><th scope="row">12. EU AI Act</th><td>Check fit</td><td>No emotion inference or engagement scoring is documented. Get a written classification.</td></tr>
+<tr><th scope="row">Independent certification</th><td>Gap</td><td>No independent SOC 2 or ISO 27001 certificate. Meetily says it is GDPR and HIPAA compliant by design and maps controls to ISO 27001 and SOC 2 without holding a certificate.</td></tr>
+</tbody></table></div>
+<p>The missing SOC 2 report matters less for a self-hosted tool, but it can still block approval. A SOC 2 report describes controls in a vendor's own environment, such as its cloud, staff access and change management. When Meetily Enterprise is self-hosted, the servers, network, backups and admin access are yours, so they sit inside your own audit scope.</p>
+<p>What you still have to assess is the software itself. Review the release process, scan the build, and confirm in the network test that it makes no connections you did not approve. If your procurement rules require a vendor SOC 2 report regardless of hosting, Meetily Enterprise will not meet that rule today.</p>
+<aside class="inline-cta"><p>Meetily lists its Enterprise deployment options, admin features and compliance wording in one place. <a href="https://meetily.ai/enterprise" rel="noopener" target="_blank">Meetily Enterprise security and FAQ</a></p></aside>
+
+<h2>After day 30: making the call</h2>
+<p>Score each check pass, fail or open. A fail on checks 1 to 6 usually means stop, because those set where data goes and who sees it. Fails on 7 to 12 can often be fixed with configuration or contract terms before a wider rollout.</p>
+<p>For the rollout itself, Meetily's <a href="https://meetily.ai/guides/enterprise-deployment" rel="noopener" target="_blank">enterprise deployment guide</a> lays out the phases after a pilot, and our guide to <a href="/blog/on-premise-ai-meeting-assistant-enterprise/">on-premise AI meeting assistants</a> compares the self-hosted options if the pilot shows you need one. If you are weighing a separate tool against the AI already in Microsoft 365 or Google Workspace, see <a href="/blog/teams-copilot-google-gemini-zoom-ai-vs-meetily-enterprise/">Copilot, Gemini and Zoom AI compared on cost and governance</a>.</p>

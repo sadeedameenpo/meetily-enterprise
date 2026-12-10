@@ -1,0 +1,158 @@
+<!--meta
+{
+  "slug": "blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai",
+  "post_no": 1,
+  "title": "How to Block AI Meeting Bots in Teams and Zoom Without Shadow AI",
+  "seo_title": "Block AI Meeting Bots in Teams and Zoom: Admin Playbook",
+  "description": "An admin playbook to block AI meeting bots in Microsoft Teams and Zoom: Entra consent, Teams app and lobby policies, Zoom Marketplace, and a 30-day pilot.",
+  "dek": "The settings that keep note-taking bots out of Teams and Zoom, why a ban alone backfires, and a 30-day plan to replace it.",
+  "cover_title": "Block AI meeting bots without shadow AI",
+  "cover_sub": "Entra, Teams and Zoom controls plus a 30-day pilot",
+  "cover_motif": "shield",
+  "category": "IT & Security",
+  "primary_keyword": "block ai meeting bots",
+  "secondary_keywords": ["block ai notetakers teams", "teams external bots policy", "block otter ai teams admin", "zoom block bots from joining", "entra admin consent ai apps", "shadow ai meeting notes"],
+  "takeaways": [
+    "Microsoft Teams now has a meeting policy, Manage external bots and their access to meetings, with a Block all detected bots option, but Microsoft says it does not guarantee every bot is caught.",
+    "Most AI notetakers get in through calendar permissions, so the first control is Microsoft Entra user consent plus an admin consent workflow, not the meeting lobby.",
+    "Zoom admins can require Marketplace admin approval for published apps and disable approved apps for the whole account from Marketplace Management.",
+    "Bot blocking does not reach desktop and mobile recorders that capture audio on the device, so a ban without an approved option pushes notes into tools IT can't see.",
+    "A 30-day pilot that pairs the block with an approved note-taking option gives IT an audit trail and gives staff a reason to stop using workarounds."
+  ],
+  "faq": [
+    {"q": "Will blocking bots in Teams also stop Copilot?", "a": "No. The external bots policy is for external note-taking bots joining meetings. Microsoft Copilot and Facilitator are managed through separate Copilot and recap settings in Teams meeting policies."},
+    {"q": "Do existing app consents stay after I turn off user consent?", "a": "Yes. Microsoft says changing user consent settings only affects future consent. Apps that already have permissions keep them until you review and revoke them on each enterprise app's Permissions page."},
+    {"q": "How long do Teams meeting policy changes take to apply?", "a": "Microsoft's lobby documentation says changes can take up to 24 hours to take effect. Plan your pilot timing around that, and test with a small group before rolling out widely."},
+    {"q": "Can external guests still bring a bot into our meetings?", "a": "Yes, if your meeting settings let them in. Entra controls only cover your own users. For meetings your organization hosts, the external bots policy, lobby rules and anonymous join settings decide whether a guest's bot gets admitted."},
+    {"q": "Does a bot-free tool replace our DLP or eDiscovery tools?", "a": "No. A local or self-hosted note taker changes where meeting audio and transcripts are processed and stored. It does not replace Microsoft Purview, data loss prevention or your eDiscovery process, which you still need for the rest of your data."}
+  ],
+  "sources": [
+    {"id": 1, "title": "Manage external bots and their access to meetings hosted in your organization", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/microsoftteams/manage-external-bots", "date": "2026-11-24", "accessed": "2026-12-10", "competitor": false},
+    {"id": 2, "title": "Configure how users consent to applications", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent", "date": "2026-12-07", "accessed": "2026-12-10", "competitor": false},
+    {"id": 3, "title": "Configure the admin consent workflow", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow", "date": "2026-02-19", "accessed": "2026-12-10", "competitor": false},
+    {"id": 4, "title": "Review permissions granted to enterprise applications", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions", "date": "2026-12-07", "accessed": "2026-12-10", "competitor": false},
+    {"id": 5, "title": "Disable user sign-in for application", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal", "date": "2026-12-07", "accessed": "2026-12-10", "competitor": false},
+    {"id": 6, "title": "Manage your apps in the Microsoft Teams admin center", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/microsoftteams/manage-apps", "date": "2026-08-18", "accessed": "2026-12-10", "competitor": false},
+    {"id": 7, "title": "IT Admins - Manage lobby options in Microsoft Teams", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby", "date": "2026-07-09", "accessed": "2026-12-10", "competitor": false},
+    {"id": 8, "title": "Manage anonymous participant access to Teams meetings and events (IT admins)", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/microsoftteams/anonymous-users-in-meetings", "date": "2026-11-07", "accessed": "2026-12-10", "competitor": false},
+    {"id": 9, "title": "Managing permissions for the Zoom Marketplace", "publisher": "Zoom Support", "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0089123", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 10, "title": "Managing app requests and pre-approvals", "publisher": "Zoom Support", "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062300", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 11, "title": "Blocking bots from joining meetings and webinars", "publisher": "Zoom Support", "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0088381", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 12, "title": "Enabling and customizing the waiting room", "publisher": "Zoom Support", "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0059359", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 13, "title": "Updates to Meeting SDK Authorization FAQ", "publisher": "Zoom Developer Forum", "url": "https://devforum.zoom.us/t/updates-to-meeting-sdk-authorization-faq/139269", "date": "2025-12-05", "accessed": "2026-12-10", "competitor": true},
+    {"id": 14, "title": "AI at Work Is Here. Now Comes the Hard Part (2024 Work Trend Index)", "publisher": "Microsoft WorkLab", "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part", "date": "2024-05-08", "accessed": "2026-12-10", "competitor": false},
+    {"id": 15, "title": "Why can't Otter Notetaker join my Zoom meeting that requires sign-in?", "publisher": "Otter.ai Help Center", "url": "https://help.otter.ai/hc/en-us/articles/45163325141911-Why-can-t-Otter-Notetaker-join-my-Zoom-meeting-that-requires-sign-in", "date": "2026-11-19", "accessed": "2026-12-10", "competitor": true},
+    {"id": 16, "title": "Why is Read AI recording my meeting?", "publisher": "Read AI Support", "url": "https://support.read.ai/hc/en-us/articles/55230715960467-Why-is-Read-AI-recording-my-meeting", "date": "2026-12-01", "accessed": "2026-12-10", "competitor": true},
+    {"id": 17, "title": "In re Otter.AI Privacy Litigation, No. 25-cv-06911-EKL, Order Granting Motion to Dismiss in Part (Dkt. 68)", "publisher": "U.S. District Court, Northern District of California (via CourtListener)", "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.454675/gov.uscourts.cand.454675.68.0.pdf", "date": "2026-08-13", "accessed": "2026-12-10", "competitor": false}
+  ],
+  "related": ["turn-off-remove-read-ai-microsoft-teams", "how-to-remove-otter-ai-from-zoom-calendar", "30-day-enterprise-ai-notetaker-security-review-checklist"],
+  "published": "2026-12-10",
+  "updated": "2026-12-10"
+}
+-->
+<p class="lede">To block AI meeting bots in Microsoft Teams and Zoom, control app consent in Microsoft Entra, block the apps in Teams and Zoom Marketplace, and set Teams' external bots and lobby policies. Those controls work, but none of them catches a recorder running on someone's laptop. Pair the block with an approved note-taking option, or the need for notes moves into tools you can't see.</p>
+
+<h2>Why IT teams are blocking AI meeting bots</h2>
+<p>IT teams block AI meeting bots because one person's choice ends up recording everyone in the call. Notetakers such as Otter, Read AI and Fireflies join as a participant, usually because one person connected their calendar. Microsoft's own admin documentation now says these external bots may "record or transcribe meetings without participant awareness" and store meeting data "outside of the organization's compliance boundaries"<a class="ref" href="#src-1">[1]</a>.</p>
+<p>There is legal pressure too. In August 2026 a federal court in California partly denied Otter's motion to dismiss a class action alleging its Notetaker recorded meetings without all participants' consent<a class="ref" href="#src-17">[17]</a>. Our <a href="/blog/ai-notetaker-lawsuits-privacy-audits-otter-granola-read-ai/">summary of AI notetaker lawsuits</a> covers that case and others.</p>
+<p>The playbook below works in four layers: who can grant an app access, which apps are allowed, which bots get into meetings, and what people use instead.</p>
+
+<h2>Step 1: Control app consent in Microsoft Entra ID</h2>
+<p>Most meeting bots get in through calendar access, not through the meeting link. A user signs in to the vendor with a work account and consents to read their calendar. Close that door first.</p>
+<ol class="steps">
+<li><strong>Restrict user consent.</strong> In the Microsoft Entra admin center, go to Enterprise apps &gt; Consent and permissions &gt; User consent settings. Choose Do not allow user consent, or Allow user consent for apps from verified publishers, for selected permissions<a class="ref" href="#src-2">[2]</a>.</li>
+<li><strong>Turn on the admin consent workflow.</strong> Under Consent and permissions &gt; Admin consent settings, set Users can request admin consent to apps they are unable to consent to to Yes and pick reviewers<a class="ref" href="#src-3">[3]</a>. People then get a request button instead of a dead end. Microsoft notes the setting can take up to an hour to apply.</li>
+<li><strong>Review grants that already exist.</strong> Changing consent settings only affects future consents<a class="ref" href="#src-2">[2]</a>. For each notetaker in Enterprise apps &gt; All applications, open Permissions. Admin consent can be revoked in the portal; user consent grants need Microsoft Graph or PowerShell<a class="ref" href="#src-4">[4]</a>.</li>
+<li><strong>Disable specific apps.</strong> To stop an app outright, open it, go to Properties and set Enabled for users to sign-in? to No. Microsoft says no tokens are then issued for that app<a class="ref" href="#src-5">[5]</a>.</li>
+</ol>
+<div class="callout"><p><strong>Revoking isn't blocking.</strong> Microsoft points out that revoking a permission doesn't stop a user from consenting again<a class="ref" href="#src-4">[4]</a>. Do the consent settings in steps 1 and 2 before you clean up old grants.</p></div>
+
+<h2>Step 2: Block notetaker apps in the Teams admin center</h2>
+<p>Some notetakers also ship a Teams app. In the Teams admin center, go to Teams apps &gt; Manage apps, select the app, and choose Block<a class="ref" href="#src-6">[6]</a>. To change the default for all third-party apps, open Actions &gt; Org-wide app settings. Under Third-party apps, Microsoft says a single control now manages availability of new and existing third-party apps and agents<a class="ref" href="#src-6">[6]</a>.</p>
+<p>Blocking the Teams app does not stop a bot that joins through a calendar invite, because that bot joins as a guest. That is what Step 3 is for.</p>
+
+<h2>Step 3: Set Teams external bot, lobby and anonymous join policies</h2>
+<p>These settings decide what happens when a bot knocks on a meeting your organization hosts.</p>
+<h3>Manage external bots</h3>
+<p>In the Teams admin center, go to Meetings &gt; Meeting policies &gt; Meeting join &amp; lobby and find Manage external bots and their access to meetings. There are three options<a class="ref" href="#src-1">[1]</a>:</p>
+<ul>
+<li><strong>Do not detect bots.</strong> Bots are treated like any other participant.</li>
+<li><strong>When detected, require approval before joining.</strong> The default. Detected bots wait in the lobby, labelled so organizers can decide.</li>
+<li><strong>Block all detected bots.</strong> Detected bots can't join, and organizers can't admit them.</li>
+</ul>
+<p>The PowerShell parameter is <code>-ExternalBotAccessMode</code> on the Teams meeting policy. Microsoft recommends testing the blocking option with a selected group before rolling it out organization-wide<a class="ref" href="#src-1">[1]</a>.</p>
+<p>Know the limits. Microsoft says some bots may not be detected, a human can be wrongly flagged as a bot, and the block option "does not guarantee that all external bots will be blocked"<a class="ref" href="#src-1">[1]</a>.</p>
+<h3>Tighten the lobby and anonymous join</h3>
+<ul>
+<li><strong>Who can admit from lobby.</strong> If you use the approval option, Microsoft suggests letting only organizers and co-organizers admit people, so attendees can't wave bots in<a class="ref" href="#src-1">[1]</a>.</li>
+<li><strong>Who can bypass the lobby.</strong> The default is People in my org and guests. Narrower options include People who were invited and Only organizers and co-organizers<a class="ref" href="#src-7">[7]</a>.</li>
+<li><strong>Anonymous users can join a meeting unverified.</strong> Anyone who joins without signing in with a work or school account counts as anonymous, which covers many guest bots. Turning this meeting policy off, or requiring anonymous users to verify with an email code (a Teams Premium feature), keeps unverified joiners out. Microsoft says the older org-wide Anonymous users can join a meeting setting is going away<a class="ref" href="#src-8">[8]</a>.</li>
+</ul>
+<p>Organizers can change lobby defaults per meeting. Enforcing them needs a meeting template or sensitivity label, which is a Teams Premium feature. Policy changes can take up to 24 hours<a class="ref" href="#src-7">[7]</a>.</p>
+
+<h2>Step 4: Lock down Zoom Marketplace and meeting access</h2>
+<p>On Zoom, many notetakers connect through a Marketplace app. Zoom's admin controls sit in Marketplace Management.</p>
+<ol class="steps">
+<li><strong>Require approval for apps.</strong> Sign in to the Zoom Marketplace as an admin, click Marketplace admin in the bottom left, then Marketplace Management &gt; Permissions. Turn on Require published apps to be approved by Marketplace admin. There are matching options for development and beta apps<a class="ref" href="#src-9">[9]</a>.</li>
+<li><strong>Review requests.</strong> Under Marketplace Management &gt; App requests, the Active requests tab shows what people asked for<a class="ref" href="#src-10">[10]</a>.</li>
+<li><strong>Disable apps already approved.</strong> Under Marketplace Management &gt; App on the account, open Approved Apps and use the toggle under Action to disable an app for your users<a class="ref" href="#src-10">[10]</a>.</li>
+<li><strong>Use the meeting-level protections.</strong> Zoom's bot-blocking guide lists a Meeting SDK block/allow list, requiring sign-in to join, blocking specific domains, holding guests in the waiting room, and a bot blocking dashboard. Built-in bot protection in the Zoom Web App is on for all accounts and can't be turned off<a class="ref" href="#src-11">[11]</a>. Zoom's guide doesn't give menu paths for each one; the waiting room, for example, is under Admin Center &gt; Settings &gt; Meeting &gt; Security<a class="ref" href="#src-12">[12]</a>.</li>
+</ol>
+<p>Zoom also changed the rules for bots. Since March 2, 2026, Meeting SDK apps joining meetings outside their own account need an "On Behalf Of" token from a user who authorized the app and is in the meeting. The session ends when that user leaves<a class="ref" href="#src-13">[13]</a>. Otter, for example, now says its Notetaker can't join Zoom meetings that require sign-in<a class="ref" href="#src-15">[15]</a>.</p>
+
+<div class="table-wrap"><table><caption>Bot-blocking controls in Teams and Zoom: what each one stops and what it misses. Checked December 2026.</caption>
+<thead><tr><th scope="col">Control</th><th scope="col">Where</th><th scope="col">What it stops</th><th scope="col">What it misses</th></tr></thead>
+<tbody>
+<tr><th scope="row">User consent off, admin workflow on</th><td>Microsoft Entra</td><td>New calendar grants to notetaker apps from your users</td><td>Grants that already exist; personal accounts</td></tr>
+<tr><th scope="row">Disable sign-in for an app</th><td>Microsoft Entra</td><td>Your users signing in to that app with work accounts</td><td>Guests from other companies bringing the bot</td></tr>
+<tr><th scope="row">Block the Teams app</th><td>Teams admin center</td><td>The vendor's app inside Teams</td><td>Bots joining by meeting link</td></tr>
+<tr><th scope="row">Block all detected bots</th><td>Teams meeting policy</td><td>Detected bots at meetings you host</td><td>Undetected bots; meetings other companies host</td></tr>
+<tr><th scope="row">Marketplace admin approval</th><td>Zoom Marketplace</td><td>New Zoom app installs without review</td><td>Calendar-based bots joining as guests</td></tr>
+<tr><th scope="row">Sign-in required, waiting room</th><td>Zoom settings</td><td>Many guest bots</td><td>Also adds friction for real guests</td></tr>
+<tr><th scope="row">Any of the above</th><td>Any</td><td>Bots</td><td>Desktop and phone apps recording on the device</td></tr>
+</tbody></table></div>
+
+<h2>Why a bot ban alone creates shadow AI</h2>
+<p>A ban alone removes the bot, but people still need meeting notes, so they find another tool. Shadow AI means AI tools people use for work without IT's knowledge or approval. Meeting notes are a common case. In Microsoft's 2024 Work Trend Index, 78% of AI users said they bring their own AI tools to work, and 80% at small and medium-sized companies<a class="ref" href="#src-14">[14]</a>.</p>
+<p>The workarounds are already built in. Read AI says that when someone records with its desktop or mobile app, it doesn't join the meeting or post in the chat<a class="ref" href="#src-16">[16]</a>. Otter tells users to switch to its desktop app when the bot can't get into a Zoom meeting<a class="ref" href="#src-15">[15]</a>. Neither shows up in your lobby, your Entra consent log or your Zoom Marketplace. People can also sign up with personal email, outside Entra entirely.</p>
+<figure class="diagram"><svg viewBox="0 0 800 300" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><title id="d1t">Ban only versus ban plus an approved option</title><desc id="d1d">With a ban only, the need for notes moves to desktop apps and personal accounts that IT can't see. With a ban plus an approved tool, notes move to a known tool with retention and an audit log.</desc>
+<text x="20" y="34" font-size="16" font-weight="600" fill="#b45309">Ban only</text>
+<rect x="20" y="48" width="220" height="80" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="130" y="84" font-size="15" text-anchor="middle" fill="#1f1b3a">Bots blocked</text><text x="130" y="106" font-size="14" text-anchor="middle" fill="#6b6280">in Teams and Zoom</text>
+<line x1="240" y1="88" x2="282" y2="88" stroke="#6b6280" stroke-width="2"/><polygon points="282,82 292,88 282,94" fill="#6b6280"/>
+<rect x="292" y="48" width="220" height="80" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="402" y="84" font-size="15" text-anchor="middle" fill="#1f1b3a">Need for notes stays</text><text x="402" y="106" font-size="14" text-anchor="middle" fill="#6b6280">no approved option</text>
+<line x1="512" y1="88" x2="554" y2="88" stroke="#6b6280" stroke-width="2"/><polygon points="554,82 564,88 554,94" fill="#6b6280"/>
+<rect x="564" y="48" width="216" height="80" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="672" y="84" font-size="15" text-anchor="middle" fill="#1f1b3a">Desktop apps, personal</text><text x="672" y="106" font-size="14" text-anchor="middle" fill="#6b6280">accounts, no audit trail</text>
+<text x="20" y="184" font-size="16" font-weight="600" fill="#168b70">Ban plus approved option</text>
+<rect x="20" y="198" width="220" height="80" rx="12" fill="#e5faf3" stroke="#168b70"/><text x="130" y="234" font-size="15" text-anchor="middle" fill="#1f1b3a">Bots blocked</text><text x="130" y="256" font-size="14" text-anchor="middle" fill="#6b6280">in Teams and Zoom</text>
+<line x1="240" y1="238" x2="282" y2="238" stroke="#6b6280" stroke-width="2"/><polygon points="282,232 292,238 282,244" fill="#6b6280"/>
+<rect x="292" y="198" width="220" height="80" rx="12" fill="#e5faf3" stroke="#168b70"/><text x="402" y="234" font-size="15" text-anchor="middle" fill="#1f1b3a">Approved tool offered</text><text x="402" y="256" font-size="14" text-anchor="middle" fill="#6b6280">with a clear message</text>
+<line x1="512" y1="238" x2="554" y2="238" stroke="#6b6280" stroke-width="2"/><polygon points="554,232 564,238 554,244" fill="#6b6280"/>
+<rect x="564" y="198" width="216" height="80" rx="12" fill="#e5faf3" stroke="#168b70"/><text x="672" y="234" font-size="15" text-anchor="middle" fill="#1f1b3a">Known tool, retention</text><text x="672" y="256" font-size="14" text-anchor="middle" fill="#6b6280">and an audit log</text>
+</svg><figcaption>Blocking bots changes which tool people use. People still take notes.</figcaption></figure>
+<p>Keep the block. Ship an approved option in the same week.</p>
+
+<h2>What an approved alternative should look like</h2>
+<p>An approved alternative should have a known data path, admin controls, an audit trail and a consent habit. Write these down before you pick a tool. Most security teams can agree on this short list:</p>
+<ul>
+<li><strong>Known data path.</strong> You can say where audio, transcripts and summaries go, and which AI provider sees them.</li>
+<li><strong>Admin control.</strong> Central provisioning, roles, and a retention policy you set.</li>
+<li><strong>Audit trail.</strong> A record of who recorded which meeting, when, and on which device.</li>
+<li><strong>Consent built into practice.</strong> A standard notice people give at the start of recorded calls.</li>
+</ul>
+<p>Microsoft Copilot and Teams Premium recaps are the obvious first option if you already license them, since the data stays in Microsoft 365. Our guide to <a href="/blog/does-microsoft-teams-have-ai-note-taker/">whether Teams has an AI note taker</a> lists what each license costs.</p>
+<p>Another option is <a href="https://meetily.ai/bot-free" rel="noopener" target="_blank">bot-free desktop capture</a> that you host yourself. <a href="https://meetily.ai/enterprise" rel="noopener" target="_blank">Meetily Enterprise</a> records system audio and the microphone on the user's computer, so nothing joins the call, and runs on your own servers, in AWS, Azure or GCP, or in an EU data center, with an air-gapped option. Its admin dashboard covers provisioning, license assignment, roles, retention policy and an audit log viewer showing who recorded what, when, and on which device. Meetily's deployment guide says that by default a self-hosted install keeps meeting data inside your infrastructure and sends none of it to Meetily's servers.</p>
+<p>Know its limit: Meetily Enterprise does not replace Microsoft Purview, DLP or your eDiscovery process. It changes where meeting audio and notes are processed.</p>
+<aside class="inline-cta"><p>Planning a pilot of a self-hosted note taker? Meetily's <a href="https://meetily.ai/guides/enterprise-deployment" rel="noopener" target="_blank">enterprise deployment guide</a> covers the setup.</p></aside>
+
+<h2>A 30-day pilot to block AI meeting bots without losing notes</h2>
+<p>Microsoft's own advice is to test blocking with a selected group first<a class="ref" href="#src-1">[1]</a>. Turn that into a four-week plan.</p>
+<ol class="steps">
+<li><strong>Week 1: Inventory.</strong> List notetaker apps in Entra Enterprise apps and Zoom's Approved Apps. Note who uses them and for which meetings. Pick a pilot group of one or two teams.</li>
+<li><strong>Week 2: Policy for the pilot group.</strong> Assign a Teams meeting policy with Block all detected bots and tighter lobby rules to the pilot group only. Turn on the Entra admin consent workflow. Allow up to 24 hours for Teams changes.</li>
+<li><strong>Week 3: Approved option live.</strong> Give the pilot group the approved tool on the same day, plus a one-paragraph note on why and how to give recording notice.</li>
+<li><strong>Week 4: Review and widen.</strong> Check lobby reports, consent requests and usage of the approved tool. Fix what broke, then roll the policy to the next groups.</li>
+</ol>
+<p>For the vendor review itself, use our <a href="/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">30-day enterprise AI notetaker security review checklist</a>.</p>
+
+<h2>Tell people how to remove bots themselves</h2>
+<p>Many staff never meant to install a notetaker. They clicked a recap link and connected a calendar. Give them self-service steps so the help desk isn't the only path. Our guides on <a href="/blog/how-to-remove-otter-ai-from-zoom-calendar/">removing Otter from Zoom and your calendar</a> and <a href="/blog/turn-off-remove-read-ai-microsoft-teams/">turning off Read AI in Teams</a> cover the user side, including deleting old recordings.</p>
