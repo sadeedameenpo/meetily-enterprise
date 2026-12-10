@@ -1,0 +1,124 @@
+<!--meta
+{
+  "slug": "turn-off-remove-read-ai-microsoft-teams",
+  "post_no": 12,
+  "title": "How to Turn Off and Remove Read AI in Teams (Users and Admins)",
+  "seo_title": "Turn Off Read AI in Teams: User and Admin Steps (2026)",
+  "description": "How to turn off Read AI in Teams: stop auto-join and recap emails, remove it from a live call, delete your account, and block it tenant-wide as an admin.",
+  "dek": "Read AI spreads through recap emails. Here is how to switch it off yourself, and how IT can block it without pushing people to workarounds.",
+  "cover_title": "Turn off and remove Read AI from Teams",
+  "cover_sub": "Steps for users, hosts and Microsoft 365 admins",
+  "cover_motif": "bot-off",
+  "category": "How-to",
+  "primary_keyword": "turn off read ai in teams",
+  "secondary_keywords": ["how to block read ai", "remove read ai from meetings", "how do i get read ai off my computer", "read ai teams admin block", "stop read ai recap emails"],
+  "takeaways": [
+    "Read AI usually reaches new people through its recap email: clicking through to view a summary can create an account and connect a calendar.",
+    "To turn off Read AI in Teams for yourself, change Auto-Join in Account Settings > Meeting Recording, disconnect your calendars, and set recap sharing to Only me.",
+    "Any participant can remove Read from a live Teams meeting: the host can deny or remove it in the People panel, and anyone can type Opt out in the chat to delete what it captured.",
+    "Admins can block Read tenant-wide by disabling sign-in for the Read Meeting Navigator enterprise app in Microsoft Entra and blocking detected bots in Teams meeting policies.",
+    "Blocking alone does not end the need for meeting notes; Read's own desktop and mobile apps record without joining the call, so give people an approved option."
+  ],
+  "faq": [
+    {"q": "Why does Read AI keep joining my Teams meetings after I deleted my account?", "a": "Read says there are only two causes: another invitee uses Read, or you have a second Read account on a different email. The chat message Read posts when it joins lists who invited it, which tells you which case applies."},
+    {"q": "Does removing Read from the meeting delete the recording?", "a": "Not always. According to Read, typing Read stop or removing it from the call still creates a report from what was already recorded. Typing Opt out makes Read leave and delete what it captured from that session."},
+    {"q": "Can I ask for a Read AI recording of me to be deleted after the meeting?", "a": "Yes. Read's Account & Privacy Center has a Delete Report option that sends a deletion request to the report owner. Read says the report is deleted only if the owner acts on it, so a direct request to the organizer is worth sending too."},
+    {"q": "Will blocking Read in Entra stop it from joining meetings my company hosts?", "a": "Only partly. Blocking Read in Entra stops people in your tenant from signing in to Read with their work accounts, which cuts off calendar-based auto-join from those accounts. A guest from another company can still bring Read, so pair it with the Teams external bot and lobby settings."}
+  ],
+  "sources": [
+    {"id": 1, "title": "How Did Read AI Get on My Account (and How to Remove It)", "publisher": "Read AI Support", "url": "https://support.read.ai/hc/en-us/articles/52118500747539-How-Did-Read-AI-Get-on-My-Account-and-How-to-Remove-It", "date": "2026-12-01", "accessed": "2026-12-10", "competitor": true},
+    {"id": 2, "title": "I don't want Read to join all my meetings, what are my options?", "publisher": "Read AI Support", "url": "https://support.read.ai/hc/en-us/articles/15107064280851-I-don-t-want-Read-to-join-all-my-meetings-what-are-my-options", "date": "2026-12-01", "accessed": "2026-12-10", "competitor": true},
+    {"id": 3, "title": "How do I stop sending meeting recaps to participants?", "publisher": "Read AI Support", "url": "https://support.read.ai/hc/en-us/articles/25977408622227-How-do-I-stop-sending-meeting-recaps-to-participants", "date": "2026-12-01", "accessed": "2026-12-10", "competitor": true},
+    {"id": 4, "title": "How do I deactivate my Read account?", "publisher": "Read AI Support", "url": "https://support.read.ai/hc/en-us/articles/27135769469971-How-do-I-deactivate-my-Read-account", "date": "2026-12-01", "accessed": "2026-12-10", "competitor": true},
+    {"id": 5, "title": "How do I delete my account?", "publisher": "Read AI Support", "url": "https://support.read.ai/hc/en-us/articles/12616698040339-How-do-I-delete-my-account", "date": "2026-12-01", "accessed": "2026-12-10", "competitor": true},
+    {"id": 6, "title": "Admitting and Removing Read from a Meeting", "publisher": "Read AI Support", "url": "https://support.read.ai/hc/en-us/articles/47039983705235-Admitting-and-Removing-Read-from-a-Meeting", "date": "2026-12-01", "accessed": "2026-12-10", "competitor": true},
+    {"id": 7, "title": "Why is Read AI recording my meeting?", "publisher": "Read AI Support", "url": "https://support.read.ai/hc/en-us/articles/55230715960467-Why-is-Read-AI-recording-my-meeting", "date": "2026-12-01", "accessed": "2026-12-10", "competitor": true},
+    {"id": 8, "title": "Why is Read still joining my meetings after I told it to stop or if I deleted my account?", "publisher": "Read AI Support", "url": "https://support.read.ai/hc/en-us/articles/25485837396115-Why-is-Read-still-joining-my-meetings-after-I-told-it-to-stop-or-if-I-deleted-my-account", "date": "2026-12-01", "accessed": "2026-12-10", "competitor": true},
+    {"id": 9, "title": "Why is Read blocked when I sign in?", "publisher": "Read AI Support", "url": "https://support.read.ai/hc/en-us/articles/57202167036435-Why-is-Read-blocked-when-I-sign-in", "date": "2026-12-10", "accessed": "2026-12-10", "competitor": true},
+    {"id": 10, "title": "Disable user sign-in for application", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal", "date": "2026-12-07", "accessed": "2026-12-10", "competitor": false},
+    {"id": 11, "title": "Review permissions granted to enterprise applications", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions", "date": "2026-12-07", "accessed": "2026-12-10", "competitor": false},
+    {"id": 12, "title": "Configure how users consent to applications", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent", "date": "2026-12-07", "accessed": "2026-12-10", "competitor": false},
+    {"id": 13, "title": "Manage external bots and their access to meetings hosted in your organization", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/microsoftteams/manage-external-bots", "date": "2026-11-24", "accessed": "2026-12-10", "competitor": false},
+    {"id": 14, "title": "Why is Read not joining all my Teams meetings?", "publisher": "Read AI Support", "url": "https://support.read.ai/hc/en-us/articles/34320173698067-Why-is-Read-not-joining-all-my-Teams-meetings", "date": "2026-12-01", "accessed": "2026-12-10", "competitor": true},
+    {"id": 15, "title": "Manage your apps in the Microsoft Teams admin center", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/microsoftteams/manage-apps", "date": "2026-08-18", "accessed": "2026-12-10", "competitor": false},
+    {"id": 16, "title": "AI at Work Is Here. Now Comes the Hard Part (2024 Work Trend Index)", "publisher": "Microsoft WorkLab", "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part", "date": "2024-05-08", "accessed": "2026-12-10", "competitor": false}
+  ],
+  "related": ["blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai", "how-to-remove-otter-ai-from-zoom-calendar", "does-microsoft-teams-have-ai-note-taker"],
+  "published": "2026-12-10",
+  "updated": "2026-12-10"
+}
+-->
+<p class="lede">To turn off Read AI in Teams, change its auto-join setting, disconnect your calendar, stop its recap emails, and delete the account if you never want it back. If you host the meeting, you can deny or remove Read from the People panel. If you run Microsoft 365, you can block it for the whole tenant in Microsoft Entra and the Teams admin center.</p>
+
+<h2>Why Read AI keeps showing up in your Teams meetings</h2>
+<p>Read AI keeps showing up for one of two reasons: your own account is set to auto-join, or another attendee uses Read. Most accounts start with a recap email. When a Read user's meeting ends, Read can send a summary to everyone who attended. People without an account get an invitation to sign up to view it. Read's own help center says that clicking through that invitation is when many accounts get created, and that people may connect their calendar during the same short sign-up<a class="ref" href="#src-1">[1]</a>.</p>
+<p>During onboarding, each user picks whether Read joins every meeting on their calendar, only meetings they host, or only meetings they invite it to<a class="ref" href="#src-1">[1]</a>. If you clicked quickly, Read may now be joining all of your Teams calls and sending recaps under your name. Installing Read's app or extension for Teams, Zoom, Google Meet, Edge or Chrome can also create an account.</p>
+<p>To tell which case you have, check whether Read joins because of <em>your</em> account or because <em>someone else</em> in the meeting uses it. Read says that if it keeps joining after you turned it off, either another invitee uses Read or you have a second account on another email address<a class="ref" href="#src-8">[8]</a>. The chat message Read posts when it joins lists who invited it.</p>
+
+<h2>How to turn off Read AI in Teams for your own account</h2>
+<p>To turn off Read AI for your own account, change its settings in Read's web app, not in Teams. These steps follow Read's help center as checked in December 2026.</p>
+<ol class="steps">
+<li><strong>Turn off auto-join.</strong> Go to Account Settings &gt; Meeting Recording. Turn off Auto-Join Calendar Events, or narrow it to Calendar events I'm hosting and Internal participants only. Turn off Auto-Join Unscheduled Meetings too<a class="ref" href="#src-2">[2]</a>.</li>
+<li><strong>Skip single meetings if you keep Read.</strong> On Read's Calendar page, switch Add Read? off for a meeting. Read says to do this at least 15 minutes before the start so it has time to sync<a class="ref" href="#src-6">[6]</a>.</li>
+<li><strong>Stop recap emails to other people.</strong> Go to Account Settings &gt; Report Sharing &gt; Report Distribution. Under Meeting Reports, change Send to from People with access to Only me for Email, Slack and Teams, or turn them off<a class="ref" href="#src-3">[3]</a>.</li>
+<li><strong>Disconnect your calendars.</strong> Open Integrations &gt; Calendar &amp; Meetings, click each calendar and choose Disconnect. Read says this takes effect immediately, and it will stop trying to join your meetings unless another Read user invites it<a class="ref" href="#src-4">[4]</a>.</li>
+<li><strong>Disconnect the Teams and other integrations.</strong> Still on the Integrations page, disconnect anything else that is active. Integrations on the Workspace tab can only be changed by your Workspace admin<a class="ref" href="#src-4">[4]</a>.</li>
+<li><strong>Delete the account if you are done with Read.</strong> Go to Account Settings &gt; Advanced &gt; Delete Account and click Delete my account. Deletion is permanent and removes reports you own, unless you belong to a Workspace<a class="ref" href="#src-5">[5]</a>.</li>
+</ol>
+<div class="callout"><p><strong>Can't delete it?</strong> If the button is greyed out and says "Account deletion is managed by your organization", a Workspace admin has turned deletion off. Read says its support team can't delete accounts on request; you must sign in and do it yourself, or ask your admin<a class="ref" href="#src-5">[5]</a>.</p></div>
+
+<h2>How to remove Read AI from a Teams meeting in progress</h2>
+<p>To remove Read AI from a Teams meeting in progress, remove it from the People panel or type a chat command. In Microsoft Teams, Read waits in the lobby until someone admits it. If nobody does within 10 minutes of the scheduled start, Read assumes the meeting was cancelled and leaves<a class="ref" href="#src-6">[6]</a>. You have three options.</p>
+<ul>
+<li><strong>Deny it at the lobby.</strong> Select Deny on the lobby notification, or deny Read from the People panel<a class="ref" href="#src-6">[6]</a>.</li>
+<li><strong>Remove it after it joined.</strong> Open the People panel, click the three dots next to the notetaker, and select Remove from meeting<a class="ref" href="#src-6">[6]</a>.</li>
+<li><strong>Use a chat command.</strong> Any participant can type a command in the meeting chat, with no Read account needed<a class="ref" href="#src-7">[7]</a>.</li>
+</ul>
+<p>The chat command you pick matters. According to Read, <code>Read stop</code> (or simply removing Read) still creates a report from what was already recorded. <code>Opt out</code> makes Read leave and delete everything it captured from that session<a class="ref" href="#src-7">[7]</a>. If you do not want any record kept, type Opt out.</p>
+<p>After the meeting, you can go to Read's Account &amp; Privacy Center and choose Delete Report. That sends a request to the report owner, and Read says the report is deleted only if they act on it<a class="ref" href="#src-7">[7]</a>.</p>
+
+<h2>How do I get Read AI off my computer?</h2>
+<p>To get Read AI off your computer, remove each place it is installed and then deal with the account. Each one needs removing on its own:</p>
+<ul>
+<li><strong>Desktop app.</strong> On Windows, uninstall Read from Settings &gt; Apps. On a Mac, quit Read and move it from Applications to the Trash.</li>
+<li><strong>Browser extensions.</strong> Open the extensions page in Chrome or Edge and remove the Read extension. Read lists both browsers as ways an account can be created<a class="ref" href="#src-1">[1]</a>.</li>
+<li><strong>Teams app.</strong> If you added Read's app in Teams, uninstall it from your Teams apps.</li>
+<li><strong>Zoom app.</strong> If you also use Zoom, Read points to marketplace.zoom.us, then Manage &gt; Installed Apps, then Remove<a class="ref" href="#src-4">[4]</a>.</li>
+<li><strong>The account itself.</strong> Uninstalling software does not delete your Read account or stop calendar auto-join. Follow the account steps above as well.</li>
+</ul>
+
+<h2>How to block Read AI in Microsoft Teams (admin steps)</h2>
+<p>To block Read AI across your organization, use two layers: turn off sign-in for the Read app in Microsoft Entra, and keep detected bots out of meetings your organization hosts. Use both.</p>
+<h3>1. Disable the Read app in Microsoft Entra</h3>
+<p>Read's own help center shows the error people see when an organization blocks it: <code>AADSTS7000112: Application '35e7f5d2-9978-464f-8710-c7a05d5b9fdf'(Read Meeting Navigator) is disabled</code><a class="ref" href="#src-9">[9]</a>. The name may also show as Read AI. That error comes from turning off sign-in for the enterprise app.</p>
+<ol class="steps">
+<li><strong>Find the app.</strong> In the Microsoft Entra admin center, go to Entra ID &gt; Enterprise apps &gt; All applications and search for Read<a class="ref" href="#src-10">[10]</a>.</li>
+<li><strong>Turn off sign-in.</strong> Select Properties, set Enabled for users to sign-in? to No, and save. Microsoft says this stops tokens being issued for the app<a class="ref" href="#src-10">[10]</a>.</li>
+<li><strong>Review granted permissions.</strong> Open Permissions on the same app to see what was granted. Admin consent can be revoked in the portal; user consent grants need Microsoft Graph or PowerShell<a class="ref" href="#src-11">[11]</a>.</li>
+<li><strong>Tighten user consent.</strong> Under Enterprise apps &gt; Consent and permissions &gt; User consent settings, choose Do not allow user consent, or allow it only for verified publishers and selected permissions. Microsoft notes this affects future consents only<a class="ref" href="#src-12">[12]</a>.</li>
+</ol>
+<p>If the app isn't listed yet because nobody has signed in, Microsoft's same article shows how to create the service principal with PowerShell and disable it ahead of time<a class="ref" href="#src-10">[10]</a>.</p>
+<h3>2. Keep the bot out of meetings you host</h3>
+<p>Entra only covers your own users. A guest from another company can still bring Read to a meeting your staff organize. Read joins Teams as an anonymous, unverified guest and needs anonymous join to work<a class="ref" href="#src-14">[14]</a>. In the Teams admin center:</p>
+<ul>
+<li><strong>Block detected bots.</strong> Under Meetings &gt; Meeting policies &gt; Meeting join &amp; lobby, set Manage external bots and their access to meetings to Block all detected bots. The default is to require approval before a detected bot joins<a class="ref" href="#src-13">[13]</a>.</li>
+<li><strong>Add a verification check.</strong> Read says it can't pass Teams' join verification check (a CAPTCHA for anonymous users and people from untrusted organizations)<a class="ref" href="#src-14">[14]</a>. Microsoft documents this check on the same external bots page<a class="ref" href="#src-13">[13]</a>.</li>
+<li><strong>Limit anonymous join or tighten the lobby</strong> for teams that handle sensitive meetings.</li>
+<li><strong>Block Read's Teams app.</strong> In Teams apps &gt; Manage apps, select the app and choose Block<a class="ref" href="#src-15">[15]</a>.</li>
+</ul>
+<p>Bot detection is not perfect. Microsoft says it "does not guarantee that all external bots will be blocked", and it recommends testing with a pilot group first<a class="ref" href="#src-13">[13]</a>. Our <a href="/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">admin playbook for blocking AI meeting bots</a> walks through every setting for Teams and Zoom.</p>
+
+<h2>Why blocking Read alone pushes people to workarounds</h2>
+<p>Blocking Read alone pushes people to workarounds because their need for meeting notes stays. Most people who use Read are not trying to break policy. Take Read away without an alternative, and they find notes somewhere IT can't see.</p>
+<ul>
+<li><strong>Desktop and mobile apps.</strong> Read says that when someone records with its desktop or mobile app, Read doesn't join the meeting or post in the chat<a class="ref" href="#src-7">[7]</a>. Lobby and bot settings never see it.</li>
+<li><strong>Personal accounts.</strong> An Entra block stops work sign-ins. A personal email account is outside it.</li>
+<li><strong>It is common.</strong> In Microsoft's 2024 Work Trend Index, 78% of AI users said they bring their own AI tools to work, rising to 80% at small and medium-sized companies<a class="ref" href="#src-16">[16]</a>.</li>
+</ul>
+<p>So pair the block with a clear message and an approved option. The <a href="/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">bot-blocking playbook</a> includes a 30-day pilot plan for that. If a different bot is the problem, our guide to <a href="/blog/how-to-remove-otter-ai-from-zoom-calendar/">removing Otter from Zoom and your calendar</a> covers the same steps for Otter.</p>
+
+<h2>If you still want meeting notes in Teams</h2>
+<p>If you still want meeting notes, Read itself is a reasonable choice for some teams. Read is SOC 2 Type 2 certified and offers a HIPAA BAA on its annual Enterprise+ plan, according to its help center<a class="ref" href="#src-7">[7]</a>. If your company is happy with a cloud tool and a bot in the call, that may be enough.</p>
+<p>If the bot itself is the problem, there are bot-free options. Microsoft's own Copilot and Teams Premium recaps run inside your tenant; our guide <a href="/blog/does-microsoft-teams-have-ai-note-taker/">does Microsoft Teams have an AI note taker?</a> covers licenses and prices. Meetily is another option. It captures your computer's audio and microphone, so nothing joins the call, and Meetily Community transcribes locally on Windows, macOS and Linux. Here is how to <a href="https://meetily.ai/blog/record-transcribe-teams-meeting-without-bot" rel="noopener" target="_blank">record Teams without a bot</a>.</p>
+<aside class="inline-cta"><p>Comparing the two directly? See <a href="https://meetily.ai/vs/read-ai" rel="noopener" target="_blank">Meetily vs Read AI</a>.</p></aside>
+<p>Whatever you choose, tell people when you record. A tool that doesn't join the call still needs the same consent as one that does.</p>

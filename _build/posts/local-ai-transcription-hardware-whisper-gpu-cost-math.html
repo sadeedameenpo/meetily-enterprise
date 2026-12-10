@@ -1,0 +1,172 @@
+<!--meta
+{
+  "slug": "local-ai-transcription-hardware-whisper-gpu-cost-math",
+  "post_no": 9,
+  "title": "Whisper Model Sizes, Local Transcription Hardware and 100-Seat Cost",
+  "seo_title": "Whisper Model Sizes, Local Transcription Hardware and Cost",
+  "description": "Whisper model sizes and memory needs, Whisper vs Parakeet, GPU paths, laptop sizing, and 100-seat cost math against Otter, Fireflies, Granola and others.",
+  "dek": "What local transcription needs from a laptop, which model to pick, and what 100 seats cost per year against cloud note takers.",
+  "cover_title": "Local transcription: hardware and cost math",
+  "cover_sub": "Whisper sizes, Parakeet, GPUs and 100-seat pricing",
+  "cover_motif": "chip",
+  "category": "Architecture",
+  "primary_keyword": "whisper model sizes",
+  "secondary_keywords": ["best whisper model", "best local transcription model", "whisper vs parakeet", "whisper gpu requirements", "local transcription hardware", "ai note taker cost 100 users"],
+  "takeaways": [
+    "OpenAI lists six Whisper sizes, from tiny (39M parameters, about 1 GB of VRAM) to large (1,550M parameters, about 10 GB), and whisper.cpp runs the large model in about 3.9 GB of memory.",
+    "NVIDIA's Parakeet TDT 0.6B v3 is a 600-million-parameter model for 25 European languages; Meetily's docs recommend it for Windows computers without a supported GPU and Whisper for Macs and GPU-equipped Windows PCs.",
+    "Meetily's minimum is 8 GB RAM, a 4-core CPU and 10 GB of storage; the recommended setup is 16 GB RAM, an 8-core CPU, 50 GB of storage and GPU acceleration (Metal on macOS, CUDA or Vulkan on Windows).",
+    "At list prices checked in December 2026, 100 seats cost $12,000 a year on Meetily Pro's early-bird price versus $16,800 to $23,988 on the business tiers of Granola, Read AI, Fathom, Fireflies and Otter.",
+    "Local transcription keeps audio on the device by default, but a cloud summary provider receives transcript text, and Meetily Pro's optional cloud transcription uploads audio."
+  ],
+  "faq": [
+    {"q": "Which Whisper model size should I use for meetings?", "a": "On a recent Mac or a Windows PC with a supported GPU, a large-v3 or large-v3-turbo model is the usual choice, and Meetily lists both plus quantized medium and large builds. On an older laptop without a GPU, start with small or a quantized medium model, or use Parakeet if your meetings are in one of its 25 European languages."},
+    {"q": "Can Whisper run on a laptop without a GPU?", "a": "Yes. whisper.cpp runs on the CPU, and its README lists the small model at about 852 MB of memory and the large model at about 3.9 GB. Larger models run slower on the CPU, which is why Meetily's docs point Windows users without a supported GPU to Parakeet instead."},
+    {"q": "Does local transcription drain a laptop battery?", "a": "It uses more power than a cloud tool, because the speech model runs on your own processor or GPU instead of a server. We have no measured battery figures to share. A smaller model, GPU acceleration and plugging in for long meetings all reduce the load."},
+    {"q": "Is Meetily Pro faster or more accurate than the free Community Edition?", "a": "No. Community and Pro use the same transcription engine. Pro adds features such as speaker identification, custom templates, PDF and DOCX export, the MCP server and webhooks, and an optional choice of cloud transcription providers."},
+    {"q": "Is Parakeet better than Whisper?", "a": "They suit different setups. Parakeet TDT 0.6B v3 covers 25 European languages and runs on the CPU; Whisper covers far more languages and lets you choose the language by hand. Meetily's docs call Whisper the quality-focused option on GPU-equipped machines and Parakeet the practical option on Windows without a supported GPU."}
+  ],
+  "sources": [
+    {"id": 1, "title": "openai/whisper (README: Available models and languages)", "publisher": "OpenAI on GitHub", "url": "https://github.com/openai/whisper", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 2, "title": "whisper.cpp (README: Memory usage, GPU support)", "publisher": "ggml-org on GitHub", "url": "https://github.com/ggml-org/whisper.cpp", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 3, "title": "nvidia/parakeet-tdt-0.6b-v3 model card", "publisher": "NVIDIA on Hugging Face", "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3", "date": "2025-08-14", "accessed": "2026-12-10", "competitor": false},
+    {"id": 4, "title": "Transcription providers", "publisher": "Meetily Docs", "url": "https://docs.meetily.ai/features/transcription-providers", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 5, "title": "Launch HN: Hyprnote (YC S25) – An open-source AI meeting notetaker (comment by b0dhimind)", "publisher": "Hacker News", "url": "https://news.ycombinator.com/item?id=44725306", "date": "2025-07-29", "accessed": "2026-12-10", "competitor": false},
+    {"id": 6, "title": "Meetily v0.5.0 release", "publisher": "Zackriya Solutions on GitHub", "url": "https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.5.0", "date": "2026-11-14", "accessed": "2026-12-10", "competitor": false},
+    {"id": 7, "title": "Meetily: The AI Meeting Assistant That Proves Privacy and Cloud Are Not a Tradeoff. They Are an Architecture Decision.", "publisher": "SnackOnAI (Mohinish S)", "url": "https://www.snackonai.com/p/meetily-the-ai-meeting-assistant-that-proves-privacy-and-cloud-are-not-a-tradeoff-they-are-an-archit", "date": "2026-07-04", "accessed": "2026-12-10", "competitor": false},
+    {"id": 8, "title": "Meetily Pricing", "publisher": "Meetily", "url": "https://meetily.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 9, "title": "Pricing", "publisher": "Otter.ai", "url": "https://otter.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 10, "title": "Pricing", "publisher": "Fireflies.ai", "url": "https://fireflies.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 11, "title": "Pricing", "publisher": "Granola", "url": "https://www.granola.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 12, "title": "Plans & Pricing", "publisher": "Read AI", "url": "https://www.read.ai/plans-pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 13, "title": "Pricing", "publisher": "Fathom", "url": "https://www.fathom.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 14, "title": "Summary providers", "publisher": "Meetily Docs", "url": "https://docs.meetily.ai/features/summary-providers", "date": "", "accessed": "2026-12-10", "competitor": false}
+  ],
+  "related": ["on-premise-ai-meeting-assistant-enterprise", "local-bot-free-ai-meeting-notetakers-compared-2026", "30-day-enterprise-ai-notetaker-security-review-checklist"],
+  "published": "2026-12-10",
+  "updated": "2026-12-10"
+}
+-->
+<p class="lede">Whisper model sizes run from tiny (39 million parameters, about 1 GB of VRAM) to large (1,550 million parameters, about 10 GB), and whisper.cpp runs the large model in about 3.9 GB of memory. For meetings, a 16 GB laptop with GPU acceleration handles the larger models, and an 8 GB machine works with smaller ones or with NVIDIA's Parakeet on the CPU. At December 2026 list prices, 100 seats cost $0 on Meetily Community and $12,000 a year on Meetily Pro's early-bird price, against $16,800 to $23,988 for the business tiers of five cloud note takers.</p>
+
+<h2>Whisper model sizes and memory needs</h2>
+<p>OpenAI publishes six Whisper sizes. Four have English-only versions, which OpenAI says tend to perform better for English, especially at the tiny and base sizes<a class="ref" href="#src-1">[1]</a>. whisper.cpp, the C/C++ port Meetily uses, publishes its own memory figures, which are well below OpenAI's VRAM estimates for the Python version<a class="ref" href="#src-2">[2]</a>.</p>
+<div class="table-wrap"><table>
+<caption>Whisper model sizes, from the OpenAI Whisper and whisper.cpp READMEs. Checked December 2026.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">VRAM (OpenAI, Python)</th><th scope="col">Disk (whisper.cpp)</th><th scope="col">Memory (whisper.cpp)</th></tr></thead>
+<tbody>
+<tr><th scope="row">tiny</th><td>39M</td><td>~1 GB</td><td>75 MiB</td><td>~273 MB</td></tr>
+<tr><th scope="row">base</th><td>74M</td><td>~1 GB</td><td>142 MiB</td><td>~388 MB</td></tr>
+<tr><th scope="row">small</th><td>244M</td><td>~2 GB</td><td>466 MiB</td><td>~852 MB</td></tr>
+<tr><th scope="row">medium</th><td>769M</td><td>~5 GB</td><td>1.5 GiB</td><td>~2.1 GB</td></tr>
+<tr><th scope="row">large</th><td>1,550M</td><td>~10 GB</td><td>2.9 GiB</td><td>~3.9 GB</td></tr>
+<tr><th scope="row">turbo</th><td>809M</td><td>~6 GB</td><td>Not listed</td><td>Not listed</td></tr>
+</tbody></table></div>
+<p>OpenAI describes turbo as an optimized version of large-v3 that is faster with "minimal degradation in accuracy." Its relative-speed figures were measured on an A100 data-center GPU, so treat them as a ranking, not a laptop forecast<a class="ref" href="#src-1">[1]</a>. whisper.cpp can also quantize models, which shrinks them further; Meetily's basic list includes quantized <code>medium-q5_0</code> and <code>large-v3-q5_0</code> builds alongside <code>small</code>, <code>large-v3-turbo</code> and <code>large-v3</code><a class="ref" href="#src-4">[4]</a>.</p>
+
+<h2>Whisper vs Parakeet: which local model should you pick?</h2>
+<p>Pick Whisper on Macs and on Windows PCs with a supported GPU. Pick Parakeet on Windows PCs without one, as long as your meetings are in its 25 European languages<a class="ref" href="#src-4">[4]</a>.</p>
+<p>Parakeet TDT 0.6B v3 is NVIDIA's 600-million-parameter speech model, released on Hugging Face on August 14, 2025 under a CC BY 4.0 license. It covers 25 European languages, detects the language automatically, and adds punctuation, capitalization and word-level timestamps<a class="ref" href="#src-3">[3]</a>.</p>
+<p>Meetily's docs describe the split this way<a class="ref" href="#src-4">[4]</a>:</p>
+<ul>
+<li><strong>Whisper</strong> is the quality-focused local option for macOS and for Windows with a supported GPU. It covers more languages, detects the language, and lets you pick one by hand.</li>
+<li><strong>Parakeet</strong> is the practical local option for Windows without a supported GPU, and runs on the CPU. It has no manual language selector, and the optional v2 model is English-only.</li>
+</ul>
+<p>So the "best Whisper model" depends more on the machine than on the model. A team with recent Macs can standardize on a large-v3 variant. A team on older Windows laptops with integrated graphics will get a smoother experience from Parakeet, if their meetings are in its language list. Both models are free. Both run in the free, MIT-licensed Community Edition and in Pro, and the two editions share the same transcription engine.</p>
+
+<h2>GPU acceleration: Metal, CUDA and Vulkan</h2>
+<p>A GPU speeds up the larger Whisper models a lot, because the work is mostly matrix math. whisper.cpp documents support for NVIDIA GPUs, Vulkan, AMD ROCm, Core ML on Apple devices and OpenVINO, among others<a class="ref" href="#src-2">[2]</a>. Meetily uses Metal on macOS and CUDA or Vulkan on Windows. Vulkan matters for buyers because it covers AMD and Intel graphics, not only NVIDIA cards.</p>
+<p>Without a GPU, everything runs on the CPU. That works, but it is the case where fans spin up and battery drains faster on long meetings. We have no measured battery or speed figures to publish, so test on your own fleet: record a typical one-hour meeting on your oldest supported laptop and watch CPU load.</p>
+
+<h2>What hardware does local transcription need?</h2>
+<p>Meetily needs at least 8 GB of RAM, a 4-core CPU and 10 GB of storage. It recommends 16 GB of RAM, an 8-core CPU, 50 GB of storage and GPU acceleration.</p>
+<div class="table-wrap"><table>
+<caption>Meetily system requirements, per Meetily. Checked December 2026.</caption>
+<thead><tr><th scope="col">Component</th><th scope="col">Minimum</th><th scope="col">Recommended</th></tr></thead>
+<tbody>
+<tr><th scope="row">Memory</th><td>8 GB RAM</td><td>16 GB RAM</td></tr>
+<tr><th scope="row">Processor</th><td>4-core CPU</td><td>8-core CPU</td></tr>
+<tr><th scope="row">Storage</th><td>10 GB</td><td>50 GB</td></tr>
+<tr><th scope="row">GPU</th><td>Not required</td><td>GPU acceleration (Metal on macOS; CUDA or Vulkan on Windows)</td></tr>
+<tr><th scope="row">Operating system</th><td colspan="2">Windows, macOS (Apple Silicon), Linux x64 (Community Edition only)</td></tr>
+</tbody></table></div>
+<p>The memory budget has two parts. The speech model loads first: about 0.9 GB for small, up to about 3.9 GB for large in whisper.cpp<a class="ref" href="#src-2">[2]</a>. If you also summarize with a local model, that model needs its own memory on top. Meetily's Built-in AI option uses a model downloaded for the app, and Ollama runs whatever model you pull<a class="ref" href="#src-14">[14]</a>. Don't expect a large local language model to run well on an 8 GB laptop next to a large Whisper model. On 8 GB, pair a small speech model with a cloud summary provider or a small local model.</p>
+<p>Storage is mostly models and audio. Meeting text is small: SnackOnAI's July 2026 technical write-up estimates about 85 KB of local storage for a 45-minute meeting's transcript and summary<a class="ref" href="#src-7">[7]</a>. If you keep the audio, that file is far larger than the text, so set a retention rule for recordings.</p>
+
+<h2>Is setting up local transcription still convoluted?</h2>
+<p>Not anymore, though it used to be. In a July 2025 Hacker News thread, one commenter wrote that "Meetily is nice but setup feels too convoluted, with a backend and frontend being required to separately install"<a class="ref" href="#src-5">[5]</a>. That was fair at the time.</p>
+<p>Meetily v0.5.0, released November 14, 2026, ships a Windows <code>.exe</code> installer, a macOS <code>.dmg</code>, and Linux <code>.deb</code> and AppImage packages, plus a one-line Linux install script<a class="ref" href="#src-6">[6]</a>. The speech model downloads once on first use. After that, transcription works offline. The part that still takes thought is choosing a model for your hardware, which is what the tables above are for. Release notes for each version are on the <a href="https://meetily.ai/releases" rel="noopener" target="_blank">Meetily releases and updates</a> page.</p>
+
+<h2>Where audio and text go</h2>
+<p>Audio stays on the device by default. Transcript text leaves the device only if you choose a cloud summary provider, and audio leaves only if you choose cloud transcription. Security reviewers usually check this first.</p>
+<ul>
+<li><strong>Audio</strong> stays on the device when transcription runs locally with Whisper or Parakeet, which is the default<a class="ref" href="#src-4">[4]</a>.</li>
+<li><strong>Transcript text</strong> stays local if you summarize with a local model. If you pick a cloud summary provider with your own API key, such as Claude, OpenAI or Groq, the transcript text (not the audio) goes to that provider<a class="ref" href="#src-14">[14]</a>.</li>
+<li><strong>Audio uploads</strong> only happen if you choose a cloud transcription provider. Meetily Pro offers Groq, OpenAI and OpenAI-compatible servers as an opt-in, and Meetily's docs say those options send audio to the configured service<a class="ref" href="#src-4">[4]</a>.</li>
+</ul>
+<p>SnackOnAI's write-up makes the same point: compliance teams need to understand that "privacy-first" applies fully to transcription and only by default to summarization<a class="ref" href="#src-7">[7]</a>.</p>
+
+<h2>100-seat cost math: local vs cloud note takers</h2>
+<p>At list prices, 100 seats cost $0 a year on Meetily Community, $12,000 on Meetily Pro's early-bird price, and $16,800 to $23,988 on the business tiers of five cloud note takers. We used annual billing where the vendor offers it and the business-oriented tier of each product. These are list prices, not quotes, and the tiers don't have identical features.</p>
+<figure class="diagram"><svg viewBox="0 0 800 460" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
+<title id="d1t">Annual cost for 100 seats at list price, December 2026</title>
+<desc id="d1d">Horizontal bar chart. Meetily Community 0 dollars. Meetily Pro early-bird 12,000 dollars. Granola Business 16,800 dollars. Read AI Pro 18,000 dollars. Fathom Team 18,000 dollars. Fireflies Business 22,800 dollars. Otter Business 23,988 dollars.</desc>
+<rect x="0" y="0" width="800" height="460" rx="12" fill="#fff"/>
+<text x="20" y="36" font-size="18" font-weight="600" fill="#1f1b3a">Annual cost for 100 seats, US dollars at list price</text>
+<g font-size="15" fill="#1f1b3a" text-anchor="end">
+<text x="250" y="90">Meetily Community</text>
+<text x="250" y="142">Meetily Pro (early-bird)</text>
+<text x="250" y="194">Granola Business</text>
+<text x="250" y="246">Read AI Pro</text>
+<text x="250" y="298">Fathom Team</text>
+<text x="250" y="350">Fireflies Business</text>
+<text x="250" y="402">Otter Business</text>
+</g>
+<rect x="260" y="70" width="3" height="30" fill="#168b70"/>
+<rect x="260" y="122" width="220" height="30" rx="4" fill="#168b70"/>
+<rect x="260" y="174" width="308" height="30" rx="4" fill="#6d4ae0"/>
+<rect x="260" y="226" width="330" height="30" rx="4" fill="#6d4ae0"/>
+<rect x="260" y="278" width="330" height="30" rx="4" fill="#6d4ae0"/>
+<rect x="260" y="330" width="418" height="30" rx="4" fill="#6d4ae0"/>
+<rect x="260" y="382" width="440" height="30" rx="4" fill="#6d4ae0"/>
+<g font-size="15" fill="#1f1b3a">
+<text x="272" y="90">$0</text>
+<text x="488" y="142">$12,000</text>
+<text x="576" y="194">$16,800</text>
+<text x="598" y="246">$18,000</text>
+<text x="598" y="298">$18,000</text>
+<text x="686" y="350">$22,800</text>
+<text x="708" y="402">$23,988</text>
+</g>
+<text x="20" y="446" font-size="14" fill="#6b6280">Seats x 12 months x per-user monthly list price. Sources: each vendor's pricing page, checked 10 Dec 2026.</text>
+</svg><figcaption>Annual list-price cost for 100 seats. Granola Business is billed monthly (no annual price listed); all others use annual billing. Sources: Meetily, Granola, Read AI, Fathom, Fireflies and Otter pricing pages, checked December 10, 2026.</figcaption></figure>
+<div class="table-wrap"><table>
+<caption>Per-user list prices behind the chart. Checked December 10, 2026.</caption>
+<thead><tr><th scope="col">Product and tier</th><th scope="col">Per user per month</th><th scope="col">100 seats per year</th></tr></thead>
+<tbody>
+<tr><th scope="row">Meetily Community</th><td>Free (MIT open source)</td><td>$0</td></tr>
+<tr><th scope="row">Meetily Pro</th><td>$10 billed annually (early-bird; regular $25)<a class="ref" href="#src-8">[8]</a></td><td>$12,000</td></tr>
+<tr><th scope="row">Granola Business</th><td>$14, billed monthly<a class="ref" href="#src-11">[11]</a></td><td>$16,800</td></tr>
+<tr><th scope="row">Read AI Pro</th><td>$15 billed annually<a class="ref" href="#src-12">[12]</a></td><td>$18,000</td></tr>
+<tr><th scope="row">Fathom Team</th><td>$15 billed annually<a class="ref" href="#src-13">[13]</a></td><td>$18,000</td></tr>
+<tr><th scope="row">Fireflies Business</th><td>$19 billed annually<a class="ref" href="#src-10">[10]</a></td><td>$22,800</td></tr>
+<tr><th scope="row">Otter Business</th><td>$19.99 billed annually<a class="ref" href="#src-9">[9]</a></td><td>$23,988</td></tr>
+</tbody></table></div>
+<p>Three things the chart leaves out:</p>
+<ul>
+<li><strong>Regular and enterprise prices.</strong> Meetily Pro's $10 is an early-bird price; at the $25 regular monthly price, 100 seats would be $30,000 a year. On the cloud side, enterprise tiers cost more: Fireflies Enterprise lists $39 per seat billed annually, Granola Enterprise starts from $35, and Read AI Enterprise+ lists $29.75 billed annually<a class="ref" href="#src-10">[10]</a><a class="ref" href="#src-11">[11]</a><a class="ref" href="#src-12">[12]</a>. Those tiers are where features such as BAAs and private storage usually sit.</li>
+<li><strong>Hardware.</strong> Local transcription runs on the laptops you already own. If part of your fleet has 8 GB of RAM, budget for smaller models or replacement machines, which no subscription price shows.</li>
+<li><strong>Self-hosting.</strong> Meetily Enterprise is priced per contract, and a self-hosted deployment adds your own server and staff time. If you run summaries on your own GPU server, that server's cost belongs in the comparison too. Our guide to <a href="/blog/on-premise-ai-meeting-assistant-enterprise/">on-premise AI meeting assistants</a> covers that side.</li>
+</ul>
+<p>Current prices and what each edition includes are on <a href="https://meetily.ai/pricing" rel="noopener" target="_blank">Meetily pricing</a>. For a full security review of whichever tool you pick, use our <a href="/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">30-day AI note taker security review checklist</a>.</p>
+
+<h2>How to size a pilot</h2>
+<p>A short pilot on your real hardware shows which models to standardize on before rollout.</p>
+<ol class="steps">
+<li><strong>List your hardware.</strong> Count machines below 16 GB of RAM and those without a supported GPU. Those set your default model.</li>
+<li><strong>Pick two model profiles.</strong> For example, large-v3-turbo on Macs and GPU-equipped Windows PCs, and Parakeet or a quantized medium model elsewhere.</li>
+<li><strong>Decide the summary path.</strong> A local model keeps transcript text on the device; your own API key sends text to that provider. Write the choice into policy.</li>
+<li><strong>Test real meetings.</strong> Run a week of normal meetings per profile and ask users about speed, fan noise and transcript quality.</li>
+<li><strong>Set retention.</strong> Decide how long audio files are kept, since they use far more disk than transcripts.</li>
+</ol>
+<p>For a side-by-side of other tools that run locally, see our <a href="/blog/local-bot-free-ai-meeting-notetakers-compared-2026/">comparison of local, bot-free note takers</a>.</p>

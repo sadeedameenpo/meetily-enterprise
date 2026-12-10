@@ -1,0 +1,150 @@
+<!--meta
+{
+  "slug": "on-premise-ai-meeting-assistant-enterprise",
+  "post_no": 18,
+  "title": "On-Premise AI Meeting Assistant: Every Self-Hosted Option in 2026",
+  "seo_title": "On-Premise AI Meeting Assistant: Self-Hosted Options (2026)",
+  "description": "Which on-premise AI meeting assistant options exist? Deployment models defined, real self-hosted options compared, and the engineering effort each needs.",
+  "dek": "Most enterprise note takers still run on the vendor's cloud, so these are the options that run inside your own network.",
+  "cover_title": "On-premise AI meeting assistants",
+  "cover_sub": "Every self-hosted option, and the effort each one takes",
+  "cover_motif": "network",
+  "category": "Architecture",
+  "primary_keyword": "on-premise ai meeting assistant",
+  "secondary_keywords": ["self-hosted ai meeting note taker", "botless ai notetaker for enterprise", "ai meeting recorder on-premise or own cloud", "air-gapped meeting transcription", "self-hosted whisper meeting transcription"],
+  "takeaways": [
+    "Cloud SaaS, single-tenant cloud, self-hosted in your cloud, on-premise and air-gapped are five different deployment models, and only the last three put the servers under your control.",
+    "Otter.ai, Fireflies and Granola listed no self-hosted edition on the public pages checked in December 2026; Fireflies offers dedicated cloud storage on Enterprise, which is still the vendor's cloud.",
+    "Meetily Enterprise is a packaged self-hosted option: on-premise, in your AWS, Azure or GCP account, or an EU data center, with an air-gapped option, LDAP/AD, RBAC, retention settings and an audit log viewer.",
+    "A do-it-yourself stack built from Whisper, faster-whisper or WhisperX plus a local LLM costs nothing in licenses but leaves capture, access control, retention and audit logging for your engineers to build.",
+    "Self-hosted bot platforms such as Vexa keep data in your network but still join calls as a participant, so they face the same lobby and bot-blocking rules as cloud bots."
+  ],
+  "faq": [
+    {"q": "Is there an on-premise or self-hosted AI meeting note taker?", "a": "Yes. Packaged options include Meetily Enterprise, which runs on-premise, in your own AWS, Azure or GCP account, or in an EU data center, with an air-gapped option. Open-source building blocks such as Whisper, faster-whisper, WhisperX and Ollama let you build your own, and Vexa offers a self-hostable meeting bot platform."},
+    {"q": "What is the difference between single-tenant cloud and self-hosted?", "a": "Single-tenant cloud means the vendor runs a dedicated instance or storage for you in the vendor's account. Self-hosted means the software runs in infrastructure you own or rent, under your administrators, network rules and audit scope. Only self-hosting moves the servers inside your control."},
+    {"q": "Can an AI meeting assistant run fully air-gapped?", "a": "Some can. It needs local transcription, a local language model, and licensing and updates that work without internet access. Meetily lists an air-gapped deployment option for Enterprise, and open-source stacks built on whisper.cpp or faster-whisper with a local LLM can run offline once the models are copied in."},
+    {"q": "Does self-hosting make an AI note taker HIPAA or GDPR compliant?", "a": "No tool is compliant on its own. Self-hosting removes a third-party processor from the data path, which simplifies the analysis, but you still need a risk analysis, access controls, audit logging, retention rules and a lawful basis for recording. Treat vendor statements such as compliant by design as architecture claims, not certifications."}
+  ],
+  "sources": [
+    {"id": 1, "title": "Meetily Enterprise", "publisher": "Zackriya Solutions", "url": "https://meetily.ai/enterprise", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 2, "title": "Enterprise deployment guide", "publisher": "Zackriya Solutions", "url": "https://meetily.ai/guides/enterprise-deployment", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 3, "title": "Fireflies pricing", "publisher": "Fireflies.ai", "url": "https://fireflies.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 4, "title": "Otter.ai pricing", "publisher": "Otter.ai", "url": "https://otter.ai/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 5, "title": "Granola security", "publisher": "Granola", "url": "https://www.granola.ai/security", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 6, "title": "openai/whisper", "publisher": "GitHub", "url": "https://github.com/openai/whisper", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 7, "title": "SYSTRAN/faster-whisper", "publisher": "GitHub", "url": "https://github.com/SYSTRAN/faster-whisper", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 8, "title": "m-bain/whisperX", "publisher": "GitHub", "url": "https://github.com/m-bain/whisperX", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 9, "title": "pyannote/pyannote-audio", "publisher": "GitHub", "url": "https://github.com/pyannote/pyannote-audio", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 10, "title": "ggml-org/whisper.cpp", "publisher": "GitHub", "url": "https://github.com/ggml-org/whisper.cpp", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 11, "title": "ollama/ollama", "publisher": "GitHub", "url": "https://github.com/ollama/ollama", "date": "", "accessed": "2026-12-10", "competitor": false},
+    {"id": 12, "title": "Vexa-ai/vexa", "publisher": "GitHub", "url": "https://github.com/Vexa-ai/vexa", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 13, "title": "App: Local Whisper Speech-To-Text (stt_whisper2)", "publisher": "Nextcloud Administration Manual", "url": "https://docs.nextcloud.com/server/latest/admin_manual/ai/app_stt_whisper2.html", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 14, "title": "Artificial Intelligence overview", "publisher": "Nextcloud Administration Manual", "url": "https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 15, "title": "Anarlog pricing", "publisher": "Anarlog", "url": "https://anarlog.so/pricing", "date": "", "accessed": "2026-12-10", "competitor": true},
+    {"id": 16, "title": "Manage external bots and their access to meetings hosted in your organization", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/microsoftteams/manage-external-bots", "date": "", "accessed": "2026-12-10", "competitor": false}
+  ],
+  "related": ["30-day-enterprise-ai-notetaker-security-review-checklist", "local-ai-transcription-hardware-whisper-gpu-cost-math", "gdpr-compliant-ai-meeting-assistant-eu"],
+  "published": "2026-12-10",
+  "updated": "2026-12-10"
+}
+-->
+<p class="lede">An on-premise AI meeting assistant runs transcription, summaries and storage on servers your organization controls, not on the vendor's cloud. As of December 2026 the real options are few: packaged self-hosted products such as Meetily Enterprise, do-it-yourself stacks built from open-source models like Whisper and a local LLM, and self-hostable bot platforms such as Vexa. Most "enterprise" note takers mean an enterprise plan on the vendor's own cloud.</p>
+
+<h2>Five deployment models, defined</h2>
+<p>The five models are cloud SaaS, single-tenant cloud, self-hosted in your cloud, on-premise and air-gapped. Only the last three put the servers under your control. Vendors use "private", "dedicated" and "enterprise" loosely, so the question that matters is whose account the servers run in and who holds the administrator keys.</p>
+
+<div class="table-wrap"><table><caption>Deployment models for AI meeting assistants, from least to most customer control.</caption><thead><tr><th scope="col">Model</th><th scope="col">Where it runs</th><th scope="col">Who operates it</th><th scope="col">Typical example</th></tr></thead><tbody>
+<tr><th scope="row">Cloud SaaS (multi-tenant)</th><td>Vendor's cloud, shared with other customers</td><td>Vendor</td><td>Most note takers on standard plans</td></tr>
+<tr><th scope="row">Single-tenant or dedicated cloud</th><td>Vendor's cloud, with a dedicated instance or storage for you</td><td>Vendor</td><td>Fireflies "Private Storage: Dedicated cloud storage for your organization's data"<a class="ref" href="#src-3">[3]</a></td></tr>
+<tr><th scope="row">Self-hosted in your cloud</th><td>Your AWS, Azure or GCP account</td><td>Your team, with vendor support</td><td>Meetily Enterprise in your cloud account<a class="ref" href="#src-1">[1]</a></td></tr>
+<tr><th scope="row">On-premise</th><td>Your own data center or servers</td><td>Your team</td><td>Meetily Enterprise on-premise; DIY open-source stacks</td></tr>
+<tr><th scope="row">Air-gapped</th><td>On-premise with no internet connection</td><td>Your team; updates and licenses arrive offline</td><td>Meetily Enterprise air-gapped option<a class="ref" href="#src-1">[1]</a>; DIY stacks with pre-copied models</td></tr>
+</tbody></table></div>
+
+<p>A plain definition helps in procurement: an <strong>on-premise AI meeting assistant</strong> is one where audio, transcripts, summaries and the AI models that process them all run on infrastructure you control, so no meeting content reaches the vendor unless your own people send it.</p>
+
+<figure class="diagram"><svg viewBox="0 0 800 220" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg"><title id="d1t">Where the control boundary sits in each deployment model</title><desc id="d1d">Five boxes from left to right: cloud SaaS and single-tenant cloud sit on the vendor side of the boundary; self-hosted in your cloud, on-premise and air-gapped sit on the customer side.</desc>
+<rect x="20" y="30" width="300" height="160" rx="12" fill="#fef3c7" stroke="#b45309"/>
+<text x="170" y="58" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">Vendor operates</text>
+<rect x="40" y="80" width="125" height="80" rx="12" fill="#fff" stroke="#e8e1f0"/>
+<text x="102" y="116" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1f1b3a" text-anchor="middle">Cloud SaaS</text>
+<rect x="175" y="80" width="125" height="80" rx="12" fill="#fff" stroke="#e8e1f0"/>
+<text x="237" y="112" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1f1b3a" text-anchor="middle">Single-tenant</text>
+<text x="237" y="132" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1f1b3a" text-anchor="middle">cloud</text>
+<line x1="340" y1="20" x2="340" y2="200" stroke="#6d4ae0" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="360" y="30" width="420" height="160" rx="12" fill="#e5faf3" stroke="#168b70"/>
+<text x="570" y="58" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">You operate</text>
+<rect x="378" y="80" width="125" height="80" rx="12" fill="#fff" stroke="#e8e1f0"/>
+<text x="440" y="112" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1f1b3a" text-anchor="middle">Self-hosted in</text>
+<text x="440" y="132" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1f1b3a" text-anchor="middle">your cloud</text>
+<rect x="513" y="80" width="125" height="80" rx="12" fill="#fff" stroke="#e8e1f0"/>
+<text x="575" y="124" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1f1b3a" text-anchor="middle">On-premise</text>
+<rect x="648" y="80" width="115" height="80" rx="12" fill="#fff" stroke="#e8e1f0"/>
+<text x="705" y="124" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#1f1b3a" text-anchor="middle">Air-gapped</text>
+</svg><figcaption>The dashed line is the control boundary. Dedicated storage moves a customer within the vendor side; only self-hosting crosses it.</figcaption></figure>
+
+<h2>Do the big cloud note takers offer on-premise?</h2>
+<p>Not on their public pricing pages as of December 2026. Otter.ai's pricing page does not mention self-hosting, on-premise, private cloud or data residency<a class="ref" href="#src-4">[4]</a>. Fireflies lists Private Storage, described as "dedicated cloud storage for your organization's data", and says its database is hosted in a virtual private cloud<a class="ref" href="#src-3">[3]</a>. That is a single-tenant storage option inside Fireflies' cloud, not self-hosting. Granola stores notes in a US-hosted AWS VPC<a class="ref" href="#src-5">[5]</a>.</p>
+<p>None of this makes those tools wrong for every company. They sit in the first two rows of the table above. If your requirement is that meeting content never reaches a vendor, they do not meet it.</p>
+
+<h2>Option 1: Meetily Enterprise (packaged self-hosted)</h2>
+<p>Meetily Enterprise is the packaged, self-hosted edition of Meetily, an AI meeting note taker from Zackriya Solutions. Meetily captures system audio and the microphone on each user's computer, so no bot joins the call. It works with Zoom, Teams, Google Meet, Webex and any other app that plays audio.</p>
+<ul>
+<li><strong>Where it runs:</strong> on-premise, in your own AWS, Azure or GCP account, or in an EU data center (Hetzner, OVH or LeaseWeb), with an air-gapped deployment option<a class="ref" href="#src-1">[1]</a>.</li>
+<li><strong>Admin:</strong> a dashboard for user provisioning, license assignment, role-based access control (RBAC), retention policy configuration, an audit log viewer (who recorded what, when, on which device), usage analytics and deployment health, with LDAP/Active Directory integration<a class="ref" href="#src-1">[1]</a>.</li>
+<li><strong>AI:</strong> transcription runs locally on the device by default, and summaries can run on a custom AI/LLM server you host.</li>
+<li><strong>Data boundary:</strong> Meetily's deployment guide says that by default meeting data stays inside your infrastructure and none of it goes to Meetily's servers. Ask whether updates or license checks need any outbound connection.</li>
+<li><strong>Commercials:</strong> custom pricing, "any team size, no seat minimum", 24/7 priority support, a named account manager and an SLA agreed in contract<a class="ref" href="#src-1">[1]</a>.</li>
+<li><strong>Compliance wording:</strong> Meetily says it is GDPR and HIPAA compliant by design (architecture-level), offers a HIPAA BAA on Enterprise on request, and maps controls to ISO 27001 and SOC 2 with no certification held<a class="ref" href="#src-1">[1]</a>.</li>
+</ul>
+<p><strong>What it does not have:</strong> Identity runs through LDAP/Active Directory only. There is no independent SOC 2 or ISO 27001 certificate, and the Enterprise price is not published. Meetily's deployment guide covers desktop installs on Windows 10/11 and macOS 11+ on Apple Silicon, or inside VDI environments, and suggests starting with a pilot of 10 to 20 power users<a class="ref" href="#src-2">[2]</a>.</p>
+<p><strong>Engineering effort:</strong> low to moderate. You provide the infrastructure and directory integration; the vendor supplies the software, admin plane and support. If notes must reach other tools, see <a href="/blog/fix-ai-meeting-summary-graveyard-mcp-cli-webhooks/">sending meeting notes to Notion, Obsidian and Claude</a> and <a href="/blog/mcp-server-meeting-notes-granola-zoom-meetily/">MCP servers for meeting notes compared</a>.</p>
+<aside class="inline-cta"><p>Deployment options, admin features and the compliance wording are listed on one page. <a href="https://meetily.ai/enterprise" rel="noopener" target="_blank">See Meetily Enterprise</a></p></aside>
+
+<h2>Option 2: build your own with Whisper and a local LLM</h2>
+<p>You can build your own, because every part of a meeting assistant now exists as open-source software with a permissive license. The table lists the main projects, checked on GitHub on December 10, 2026.</p>
+<div class="table-wrap"><table><caption>Open-source building blocks for a self-hosted meeting assistant, from each project's GitHub repository. Checked December 2026.</caption><thead><tr><th scope="col">Component</th><th scope="col">Project</th><th scope="col">License</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">Speech recognition</th><td>openai/whisper<a class="ref" href="#src-6">[6]</a></td><td>MIT</td><td>Reference implementation, about 114,000 stars</td></tr>
+<tr><th scope="row">Faster speech recognition</th><td>SYSTRAN/faster-whisper<a class="ref" href="#src-7">[7]</a></td><td>MIT</td><td>Whisper on the CTranslate2 engine</td></tr>
+<tr><th scope="row">C/C++ speech recognition</th><td>ggml-org/whisper.cpp<a class="ref" href="#src-10">[10]</a></td><td>MIT</td><td>Runs well on CPUs and Apple Silicon; also the engine family Meetily uses</td></tr>
+<tr><th scope="row">Timestamps and diarization</th><td>m-bain/whisperX<a class="ref" href="#src-8">[8]</a></td><td>BSD-2-Clause</td><td>Word-level timestamps; speaker diarization through pyannote</td></tr>
+<tr><th scope="row">Speaker diarization</th><td>pyannote/pyannote-audio<a class="ref" href="#src-9">[9]</a></td><td>MIT (code)</td><td>Open model requires accepting user conditions and a Hugging Face token</td></tr>
+<tr><th scope="row">Local LLM for summaries</th><td>ollama/ollama<a class="ref" href="#src-11">[11]</a></td><td>MIT</td><td>Runs open-weight models on your own hardware</td></tr>
+</tbody></table></div>
+<p>The models are the easy part. What you build yourself is everything around them:</p>
+<ul>
+<li><strong>Capture.</strong> Getting system audio and the microphone from each laptop without a bot, on every operating system you support, or accepting a bot.</li>
+<li><strong>Identity and access.</strong> Who can see which meeting, and how leavers lose access.</li>
+<li><strong>Retention and deletion</strong> across servers, backups and laptops.</li>
+<li><strong>Audit logging</strong> that a security team can query.</li>
+<li><strong>Updates and model management</strong>, including GPU drivers on the servers.</li>
+</ul>
+<div class="callout warn"><p><strong>Check every component's data path.</strong> Open-source does not always mean local. pyannote's README describes a separate premium diarization pipeline, precision-2, that "runs on pyannoteAI servers"<a class="ref" href="#src-9">[9]</a>. Choose the open community model if diarization must stay on your hardware, and repeat that check for any library that offers a hosted option.</p></div>
+<p><strong>Engineering effort:</strong> high. A proof of concept takes days. A rollout with access control, retention and audit trails is an ongoing engineering project. Our <a href="/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">local transcription hardware guide</a> covers model sizes and GPU sizing.</p>
+
+<h2>Option 3: self-hosted meeting bot platforms (Vexa)</h2>
+<p>Vexa is an Apache-2.0 open-source platform that sends a bot into Google Meet, Microsoft Teams and Zoom calls and streams speaker-attributed transcripts. It can run as a hosted service or "fully self-hosted"<a class="ref" href="#src-12">[12]</a>. Its README targets Ubuntu 24.04 with Docker for production, and says a fully air-gapped setup needs you to self-host its GPU transcription unit rather than use a hosted token<a class="ref" href="#src-12">[12]</a>.</p>
+<p>The trade-off is the bot itself. A self-hosted bot keeps data in your network but still joins as a visible participant. Teams can place detected bots in the lobby for approval or block them outright, and approval is the default policy setting<a class="ref" href="#src-16">[16]</a>. Your own meetings can allow it, but a client's tenant may not. Vexa is built as an API for developers, so plan for the same identity, retention and audit work as a DIY stack.</p>
+<p><strong>Engineering effort:</strong> moderate to high.</p>
+
+<h2>Option 4: a self-hosted meeting platform with AI (Nextcloud Talk)</h2>
+<p>If you already run Nextcloud, its Talk app can use AI services that run on your servers. Nextcloud's Local Whisper Speech-To-Text app (stt_whisper2) uses faster-whisper, "runs only open source models and does so entirely on-premises", and lists Talk as a consumer of the transcription backend<a class="ref" href="#src-13">[13]</a>. It needs an NVIDIA GPU with at least 4GB of VRAM and an x86_64 CPU, and does not support live transcription. Nextcloud's local LLM app can summarize chat history. The AI overview does not document an automatic AI summary of the call itself<a class="ref" href="#src-14">[14]</a>.</p>
+<p>The limit is scope. This only covers meetings held in Nextcloud Talk, not Zoom or Teams calls with clients.</p>
+<p><strong>Engineering effort:</strong> moderate, mostly GPU and app configuration on an existing Nextcloud install.</p>
+
+<h2>Option 5: vendors announcing customer-hosted plans</h2>
+<p>Some newer vendors list customer-hosted deployments on enterprise plans. Anarlog, the open-source desktop note taker formerly called Hyprnote, lists "customer-hosted capture and data plane" on its Enterprise plan<a class="ref" href="#src-15">[15]</a>. Its public pages do not describe the architecture, supported clouds or air-gap support, so ask for those in writing before shortlisting. Treat any similar claim the same way.</p>
+
+<h2>Comparison: which self-hosted option fits?</h2>
+<p>The options differ most on whether a bot joins the call and how much of the admin, retention and audit work you build yourself.</p>
+<div class="table-wrap"><table><caption>Self-hosted AI meeting assistant options, summarized from the sections above. Checked December 2026.</caption><thead><tr><th scope="col">Option</th><th scope="col">Bot joins the call?</th><th scope="col">Admin, retention, audit</th><th scope="col">Air-gapped</th><th scope="col">Engineering effort</th></tr></thead><tbody>
+<tr><th scope="row">Meetily Enterprise</th><td>No, captures on the device</td><td>Yes, built in</td><td>Option available</td><td>Low to moderate</td></tr>
+<tr><th scope="row">DIY (Whisper family + local LLM)</th><td>Your design</td><td>You build it</td><td>Possible</td><td>High</td></tr>
+<tr><th scope="row">Vexa (self-hosted)</th><td>Yes</td><td>API platform; you build the rest</td><td>Possible with self-hosted transcription</td><td>Moderate to high</td></tr>
+<tr><th scope="row">Nextcloud Talk with local AI</th><td>No, but Talk calls only</td><td>Nextcloud's own controls</td><td>Not stated</td><td>Moderate</td></tr>
+<tr><th scope="row">Anarlog Enterprise</th><td>No</td><td>Listed on plan</td><td>Not stated</td><td>Not stated</td></tr>
+</tbody></table></div>
+
+<h2>How to choose an on-premise AI meeting assistant</h2>
+<p>Pick the model first, then the product. If you only need to keep data out of shared infrastructure, single-tenant cloud may be enough and is far less work. If meeting content must stay inside your network, you are choosing between a packaged product and your own engineering time.</p>
+<p>Whatever you pick, run it through a short, written pilot. Our <a href="/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">30-day security review checklist</a> includes a network test that shows whether audio really stays on the machine, and our <a href="/blog/gdpr-compliant-ai-meeting-assistant-eu/">GDPR guide for EU companies</a> covers the legal side of hosting location. For Meetily specifically, the <a href="https://meetily.ai/guides/enterprise-deployment" rel="noopener" target="_blank">enterprise deployment guide</a> lays out the rollout phases.</p>

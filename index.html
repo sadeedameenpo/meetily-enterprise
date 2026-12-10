@@ -3,110 +3,277 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meetily Enterprise: Bot-Free, Self-Hosted AI Meeting Notes</title>
+<meta name="description" content="An unofficial guide to Meetily Enterprise: bot-free local transcription, self-hosting, a sourced comparison with Otter and Copilot, and a 30-day pilot.">
+<link rel="canonical" href="https://meetilyenterprise.localplayer.dev/">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" type="image/png" sizes="1024x1024" href="https://meetily.ai/icon_512x512@2x.png">
 <link rel="apple-touch-icon" href="https://meetily.ai/icon_512x512@2x.png">
-<meta property="og:image" content="https://meetily.ai/icon_512x512@2x.png">
-<meta name="description" content="Meetily Enterprise helps organizations capture meeting insights while keeping sensitive conversations under their control. Explore local-first transcription and flexible deployment.">
-<title>Meetily Enterprise — Your meetings. Your infrastructure.</title>
-<style>
-:root{--bg:#f8f5fb;--ink:#1f1b3a;--muted:#6b6280;--purple:#6d4ae0;--purple-dark:#4b2db8;--line:#e8e1f0;--white:#fff;--lav:#f0ecf8;--teal:#b8f3e3}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.04em}.mark{display:block;width:34px;height:34px;object-fit:contain;border-radius:9px;flex:0 0 34px}.navlinks{display:flex;align-items:center;gap:28px;color:#5d5574;font-size:.92rem}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;border-radius:12px;background:var(--purple);color:white;font-weight:700;border:1px solid var(--purple);transition:.2s}.btn:hover{background:var(--purple-dark);transform:translateY(-1px)}.btn.secondary{background:#fff;color:var(--ink);border-color:var(--line)}.btn.small{padding:10px 14px;font-size:.9rem}.hero{padding:68px 0 72px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #e2d8f5;background:#fff9;padding:7px 12px;border-radius:999px;font-size:.82rem;color:#57418f;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:#26b995}.hero h1{font-size:clamp(2.8rem,5.5vw,5rem);line-height:1.02;letter-spacing:-.065em;margin:22px 0 20px;max-width:700px}.hero h1 span{color:var(--purple)}.lead{font-size:1.13rem;line-height:1.75;color:#5e5674;max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 18px}.micro{font-size:.83rem;color:var(--muted)}.visual{position:relative;min-height:440px;border-radius:30px;padding:22px;background:radial-gradient(circle at 80% 10%,#e5d9ff 0,transparent 32%),linear-gradient(145deg,#eae2f8,#f8f4fc 55%,#d9f6ed);border:1px solid #e6ddf1;display:flex;align-items:center;justify-content:center}.window{width:100%;max-width:460px;background:#fff;border:1px solid #e7e0ef;border-radius:19px;box-shadow:0 24px 70px #44336c20;overflow:hidden;transform:rotate(-1deg)}.window-top{display:flex;align-items:center;gap:6px;padding:14px 17px;border-bottom:1px solid #eee8f4}.circle{width:7px;height:7px;border-radius:50%;background:#d8d0e5}.window-label{margin-left:8px;color:#8a819e;font-size:.76rem}.appbody{padding:22px}.app-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.app-head strong{font-size:1rem}.tag{font-size:.7rem;color:#168b70;background:#e5faf3;border-radius:99px;padding:5px 8px;font-weight:800}.wave{height:66px;display:flex;align-items:center;gap:4px;padding:0 12px;background:#f7f4fc;border-radius:12px;margin:15px 0}.wave i{display:block;width:4px;border-radius:5px;background:#8b6bea;height:var(--h)}.transcript{border:1px solid #eee8f4;border-radius:12px;padding:15px;margin-top:13px}.transcript small{color:#8a819e}.transcript p{font-size:.85rem;margin:8px 0 0;color:#514965}.summary{margin-top:13px;background:#f5f1fc;border-radius:12px;padding:15px}.summary b{font-size:.85rem}.summary li{font-size:.8rem;color:#514965;margin:5px 0}.privacy-pill{position:absolute;bottom:26px;left:0;background:#fff;border:1px solid #e7e0ef;box-shadow:0 12px 35px #44336c16;padding:13px 16px;border-radius:14px;font-size:.82rem;font-weight:750;display:flex;gap:9px;align-items:center}.shield{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e7faf3;color:#168b70;font-size:1rem}.section{padding:86px 0}.section.white{background:#fff}.section-head{text-align:center;max-width:760px;margin:0 auto 42px}.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:var(--purple)}h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;letter-spacing:-.05em;margin:12px 0 16px}.section-head p,.sub{color:var(--muted);font-size:1.03rem}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:26px;border:1px solid var(--line);border-radius:18px;background:#fff}.card .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#f0eaff;color:var(--purple);font-size:1.25rem;margin-bottom:20px}.card h3{margin:0 0 10px;font-size:1.15rem;letter-spacing:-.025em}.card p{color:var(--muted);font-size:.94rem;margin:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.checklist{list-style:none;padding:0;margin:25px 0}.checklist li{display:flex;gap:12px;margin:15px 0;color:#554d6a}.check{flex:0 0 23px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#e1f8ef;color:#148568;font-size:.8rem;font-weight:900}.architecture{background:#211b3c;border-radius:24px;padding:30px;color:white;box-shadow:0 20px 55px #211b3c20}.architecture h3{font-size:1.35rem;margin:0 0 8px}.architecture>p{color:#c7bfdc;margin:0 0 24px;font-size:.9rem}.layer{padding:17px;border:1px solid #51486d;border-radius:13px;margin-top:12px;background:#2c254b}.layer strong{display:block;margin-bottom:4px}.layer span{font-size:.82rem;color:#c9c1de}.arrow{text-align:center;color:#b9a8ff;padding:5px}.industries{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.industry{border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px 18px}.industry .emoji{font-size:1.45rem}.industry h3{font-size:1rem;margin:13px 0 7px}.industry p{font-size:.84rem;color:var(--muted);margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{border-top:2px solid #d8cafa;padding-top:20px}.num{font-size:.78rem;font-weight:800;color:var(--purple);letter-spacing:.12em}.step h3{margin:10px 0;font-size:1.1rem}.step p{margin:0;color:var(--muted);font-size:.92rem}.faq{max-width:820px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:20px 0}.faq summary{cursor:pointer;font-weight:750;list-style:none;display:flex;justify-content:space-between;gap:20px}.faq summary:after{content:"+";color:var(--purple);font-size:1.3rem}.faq details[open] summary:after{content:"−"}.faq details p{color:var(--muted);max-width:740px}.cta{padding:70px 30px;border-radius:28px;text-align:center;background:radial-gradient(circle at 85% 5%,#57419b 0,transparent 30%),linear-gradient(130deg,#211b3c,#39286c);color:#fff}.cta h2{max-width:760px;margin:13px auto 17px}.cta p{color:#d3cbe8;max-width:650px;margin:0 auto 26px}.cta .btn{background:#fff;color:#2b214a;border-color:#fff}.cta .btn.secondary{background:transparent;color:#fff;border-color:#716398}.footer{padding:28px 0;display:flex;justify-content:space-between;gap:20px;align-items:center;color:#7d7491;font-size:.83rem}.footer-links{display:flex;gap:20px;flex-wrap:wrap}.disclaimer{font-size:.76rem;color:#8b829e;margin-top:14px}
-@media(max-width:850px){.hero-grid,.split{grid-template-columns:1fr;gap:36px}.hero{padding-top:35px}.visual{min-height:400px}.cards{grid-template-columns:1fr}.industries{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.navlinks a:not(.btn){display:none}.section{padding:65px 0}.split{gap:30px}}
-@media(max-width:480px){.wrap{width:min(100% - 28px,1160px)}.nav{padding:16px 0}.brand{font-size:1.1rem}.hero h1{font-size:2.7rem}.visual{padding:12px;min-height:370px}.appbody{padding:14px}.privacy-pill{left:10px;bottom:12px}.industries{grid-template-columns:1fr 1fr}.industry{padding:16px 13px}.footer{align-items:flex-start;flex-direction:column}.actions .btn{width:100%}}
-</style>
+<link rel="alternate" type="application/rss+xml" title="Meetily Enterprise Guide" href="https://meetilyenterprise.localplayer.dev/feed.xml">
+<meta property="og:site_name" content="Meetily Enterprise Guide">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meetily Enterprise: Bot-Free, Self-Hosted AI Meeting Notes">
+<meta property="og:description" content="An unofficial guide to Meetily Enterprise: bot-free local transcription, self-hosting, a sourced comparison with Otter and Copilot, and a 30-day pilot.">
+<meta property="og:url" content="https://meetilyenterprise.localplayer.dev/">
+<meta property="og:image" content="https://meetilyenterprise.localplayer.dev/assets/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meetily Enterprise: Bot-Free, Self-Hosted AI Meeting Notes">
+<meta name="twitter:image:alt" content="Meetily Enterprise: Bot-Free, Self-Hosted AI Meeting Notes">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meetily Enterprise: Bot-Free, Self-Hosted AI Meeting Notes">
+<meta name="twitter:description" content="An unofficial guide to Meetily Enterprise: bot-free local transcription, self-hosting, a sourced comparison with Otter and Copilot, and a 30-day pilot.">
+<meta name="twitter:image" content="https://meetilyenterprise.localplayer.dev/assets/img/og-home.jpg">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261210">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://meetilyenterprise.localplayer.dev/#website","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/","inLanguage":"en-US","publisher":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"about":{"@id":"https://meetilyenterprise.localplayer.dev/#meetily"}},{"@type":"WebPage","@id":"https://meetilyenterprise.localplayer.dev/#webpage","url":"https://meetilyenterprise.localplayer.dev/","name":"Meetily Enterprise: Bot-Free, Self-Hosted AI Meeting Notes","description":"An unofficial guide to Meetily Enterprise: bot-free local transcription, self-hosting, a sourced comparison with Otter and Copilot, and a 30-day pilot.","isPartOf":{"@id":"https://meetilyenterprise.localplayer.dev/#website"},"about":{"@id":"https://meetilyenterprise.localplayer.dev/#meetily"},"dateModified":"2026-12-10"},{"@type":"FAQPage","@id":"https://meetilyenterprise.localplayer.dev/#faq","mainEntity":[{"@type":"Question","name":"Does meeting audio leave the device?","acceptedAnswer":{"@type":"Answer","text":"No, not by default. In every Meetily edition, audio is captured and transcribed on the user's computer. Pro has an optional cloud transcription setting that uploads audio, but it stays off unless someone turns it on. A self-hosted Enterprise deployment keeps audio, transcripts and summaries inside your network when summaries also run on a local or self-hosted model."}},{"@type":"Question","name":"Can we choose how AI summaries are generated?","acceptedAnswer":{"@type":"Answer","text":"Yes. Meetily summaries can run on a local model, on your own self-hosted LLM server (Enterprise), or with a cloud provider such as Claude, OpenAI or Groq using your own API key. With a cloud provider, Meetily sends the transcript text, not the audio, and that provider's data policy applies."}},{"@type":"Question","name":"If no bot joins the call, how do we stay within recording-consent laws?","acceptedAnswer":{"@type":"Answer","text":"Tell people every time you record, because without a bot in the call nobody sees a recording signal. Add a recording line to calendar invites, say it at the start of the call, and stop if anyone objects. Several US states require every party's consent and GDPR requires you to inform participants, so get legal advice for your situation."}},{"@type":"Question","name":"Why are IT teams blocking Otter, Fireflies and Read AI, and does Meetily need calendar access?","acceptedAnswer":{"@type":"Answer","text":"Admins report two main problems with bot-based tools such as Otter, Fireflies and Read AI. Bots join calls automatically once a user connects a calendar, and recap emails reach external guests and invite them to sign up. Meetily does not need calendar or meeting-platform access to record, because it captures audio on the user's own computer."}},{"@type":"Question","name":"What is the difference between Community, Pro and Enterprise?","acceptedAnswer":{"@type":"Answer","text":"Meetily Community is free and MIT open source, for Windows, macOS and Linux (x64), with local transcription, summaries and Markdown export. Pro costs $10 per user per month billed annually (early-bird price; regular $25), on Windows and macOS. It adds speaker identification, custom templates, PDF and DOCX export, and an MCP server, CLI, local API and webhooks. Enterprise adds self-hosting, an admin dashboard, RBAC, LDAP, retention policies, audit logs and support, at a custom price."}},{"@type":"Question","name":"What hardware does local transcription need?","acceptedAnswer":{"@type":"Answer","text":"Meetily's local transcription needs at least 8GB of RAM, a 4-core CPU and 10GB of free disk. 16GB of RAM, an 8-core CPU, 50GB of disk and a GPU are recommended, especially for larger Whisper models. On older laptops, a smaller model runs more lightly at some cost to accuracy."}},{"@type":"Question","name":"Does Meetily hold SOC 2 Type II or ISO 27001 certificates?","acceptedAnswer":{"@type":"Answer","text":"No. Meetily says its controls are mapped to ISO 27001 and SOC 2, but it holds no certification. Its reasoning is that a self-hosted deployment runs inside the customer's own perimeter, so the audited environment is yours. If your policy requires a vendor certificate, raise that before a pilot."}},{"@type":"Question","name":"Is Meetily open source?","acceptedAnswer":{"@type":"Answer","text":"Yes, the Meetily Community Edition is open source under the MIT license, and its code is public on GitHub. Pro and Enterprise are paid editions that use the same transcription engine and add more features."}},{"@type":"Question","name":"Does using Meetily make us compliant automatically?","acceptedAnswer":{"@type":"Answer","text":"No. Meetily, like any software, does not make an organization compliant on its own. Local processing reduces how many third parties handle meeting data, but you still need policies, consent, access controls, retention rules and, for HIPAA, a risk analysis and a BAA where one applies."}},{"@type":"Question","name":"How do we start an enterprise conversation?","acceptedAnswer":{"@type":"Answer","text":"Contact the Meetily team through the options on meetily.ai/enterprise. Licensing, pricing, contracts and SLAs for Meetily Enterprise are handled there, not on this site."}}]},{"@type":"Organization","@id":"https://meetilyenterprise.localplayer.dev/#org","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/","logo":{"@type":"ImageObject","url":"https://meetily.ai/icon_512x512@2x.png","width":1024,"height":1024}},{"@type":"SoftwareApplication","@id":"https://meetilyenterprise.localplayer.dev/#meetily","name":"Meetily","url":"https://meetily.ai/","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Community Edition: free, MIT open source"},"operatingSystem":"Windows, macOS, Linux","sameAs":["https://meetily.ai/","https://github.com/Zackriya-Solutions/meetily"],"publisher":{"@type":"Organization","name":"Zackriya Solutions","url":"https://www.zackriya.com/"}}]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="wrap nav">
-  <a class="brand" href="https://meetily.ai/enterprise" aria-label="Meetily Enterprise home"><img class="mark" src="https://meetily.ai/icon_512x512@2x.png" alt="Meetily logo"> meetily <span style="font-weight:500;color:#827797;font-size:.86rem;letter-spacing:0">enterprise</span></a>
+  <a class="brand" href="/" aria-label="Meetily Enterprise Guide home"><img class="mark" src="https://meetily.ai/icon_512x512@2x.png" alt="" width="34" height="34"> meetily <span class="brand-sub">enterprise guide</span></a>
   <nav class="navlinks" aria-label="Main navigation">
-    <a href="https://meetily.ai/enterprise">Why Meetily</a><a href="https://meetily.ai/enterprise">Deployment</a><a href="https://meetily.ai/enterprise">Who it's for</a><a href="https://meetily.ai/enterprise">FAQ</a>
+    <a href="#why">Why Meetily</a><a href="#compare">Compare</a><a href="#deployment">Deployment</a><a href="#industries">Who it's for</a><a class="keep" href="/blog/">Guides</a><a href="#faq">FAQ</a>
     <a class="btn small" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Talk to Meetily ↗</a>
   </nav>
 </header>
-<main>
+<main id="main">
 <section class="hero">
  <div class="wrap hero-grid">
   <div>
    <div class="eyebrow"><span class="dot"></span> PRIVACY-FIRST AI FOR ORGANIZATIONS</div>
    <h1>Your meetings.<br><span>Your infrastructure.</span></h1>
-   <p class="lead">Turn conversations into transcripts, summaries and action items—without handing control of sensitive meeting data to another cloud platform.</p>
-   <div class="actions"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Discuss enterprise deployment <span>↗</span></a><a class="btn secondary" href="https://meetily.ai/enterprise">Explore how it works ↓</a></div>
-   <p class="micro">Local-first transcription · Open-source transparency · Flexible AI choices</p>
+   <p class="lead">Meetily turns calls into transcripts, summaries and action items without a bot joining the meeting and without asking for access to anyone's calendar. It records on the user's computer, transcribes there by default, and Meetily Enterprise can run entirely inside your own network.</p>
+   <div class="actions"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Discuss enterprise deployment <span>↗</span></a><a class="btn secondary" href="#compare">Compare it with Otter, Fireflies and Copilot ↓</a></div>
+   <ul class="trust" aria-label="Facts about Meetily">
+    <li>33,000+ GitHub stars</li><li>739,000+ downloads</li><li><a class="link" href="https://meetily.ai/open-source" target="_blank" rel="noopener">MIT open-source core</a></li><li>No meeting bots</li><li>Works offline after setup</li>
+   </ul>
+   <p class="alt-path">Testing for a small team first? Try the <a class="link" href="https://meetily.ai/downloads" target="_blank" rel="noopener">free Community Edition</a> or a <a class="link" href="https://meetily.ai/pricing" target="_blank" rel="noopener">14-day Pro trial</a> ($10 per user per month billed annually, an early-bird price).</p>
   </div>
-  <div class="visual" aria-label="Illustration of a meeting transcript and AI summary interface">
+  <div class="visual" role="img" aria-label="Illustration of a Meetily meeting workspace: no bot in the call, on-device transcription, a local summary model and the audit log switched on">
    <div class="window">
-    <div class="window-top"><span class="circle"></span><span class="circle"></span><span class="circle"></span><span class="window-label">Meetily · Meeting workspace</span></div>
+    <div class="window-top"><span class="circle"></span><span class="circle"></span><span class="circle"></span><span class="window-label">Meetily · Meeting workspace (illustration)</span></div>
     <div class="appbody">
-     <div class="app-head"><strong>Product & Security Review</strong><span class="tag">LOCAL PROCESSING</span></div>
-     <div style="font-size:.76rem;color:#817794">LIVE TRANSCRIPT <span style="float:right">00:18:42</span></div>
+     <div class="app-head"><strong>Product & Security Review</strong><span class="tag">NO BOT IN CALL</span></div>
+     <div style="font-size:.76rem;color:#6e6585">LIVE TRANSCRIPT · ON-DEVICE (WHISPER) <span style="float:right">00:18:42</span></div>
      <div class="wave" aria-hidden="true">
       <i style="--h:15px"></i><i style="--h:28px"></i><i style="--h:18px"></i><i style="--h:43px"></i><i style="--h:31px"></i><i style="--h:22px"></i><i style="--h:50px"></i><i style="--h:35px"></i><i style="--h:20px"></i><i style="--h:42px"></i><i style="--h:28px"></i><i style="--h:55px"></i><i style="--h:31px"></i><i style="--h:18px"></i><i style="--h:38px"></i><i style="--h:24px"></i><i style="--h:46px"></i><i style="--h:30px"></i><i style="--h:16px"></i><i style="--h:35px"></i><i style="--h:24px"></i><i style="--h:44px"></i><i style="--h:19px"></i><i style="--h:33px"></i>
      </div>
-     <div class="transcript"><small>TRANSCRIPT · Speaker 02</small><p>“Before we roll this out, let's confirm where recordings and transcripts are processed and stored.”</p></div>
-     <div class="summary"><b>✦ Meeting summary</b><ul><li>Review data-handling requirements</li><li>Confirm deployment and AI provider choices</li><li>Assign owners for next steps</li></ul></div>
+     <div class="transcript"><small>TRANSCRIPT · Security lead</small><p>“Before we roll this out, let's confirm where recordings and transcripts are processed and stored.”</p></div>
+     <div class="summary"><b>✦ Summary · local model</b><ul><li>Review data-handling requirements</li><li>Confirm deployment and AI provider choices</li><li>Assign owners for next steps</li></ul></div>
+     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><span class="tag">AUDIO ON DEVICE</span><span class="tag" style="color:#57418f;background:#f0ecf8">AUDIT LOG ON</span></div>
     </div>
    </div>
    <div class="privacy-pill"><span class="shield">✓</span><span>Keep sensitive conversations<br>under your control</span></div>
   </div>
  </div>
 </section>
+
 <section class="section white" id="why">
  <div class="wrap">
-  <div class="section-head"><div class="kicker">AI without the data trade-off</div><h2>Meeting intelligence, on your terms.</h2><p>Make meetings easier to document while keeping data handling aligned with your organization’s security requirements.</p></div>
-  <div class="cards">
-   <article class="card"><div class="icon">⌂</div><h3>Local-first transcription</h3><p>Transcription runs on the user's device by default. Meeting audio and recordings stay local on that path.</p></article>
-   <article class="card"><div class="icon">⛨</div><h3>Control over AI summaries</h3><p>Choose local AI or a provider you configure. Understand what is processed where before adopting a workflow.</p></article>
-   <article class="card"><div class="icon">⌘</div><h3>Open-source transparency</h3><p>Inspect the code, evaluate the approach and adapt the open-source core to your team's needs.</p></article>
+  <div class="section-head"><div class="kicker">AI without the data trade-off</div><h2>Meeting intelligence, on your terms.</h2><p>Four things set Meetily apart from bot-based note takers. Each one is something your security team can check for itself.</p></div>
+  <div class="cards four">
+   <article class="card"><div class="icon" aria-hidden="true">⌂</div><h3>Local-first transcription</h3><p>Speech becomes text on the user's own computer with Whisper or Parakeet models, in 99+ languages, in real time. After the one-time model download it works with no internet connection. GPU acceleration uses Metal on macOS and CUDA or Vulkan on Windows.</p><a class="more" href="https://meetily.ai/ai-transcription" target="_blank" rel="noopener">Local transcription details ↗</a></article>
+   <article class="card"><div class="icon" aria-hidden="true">⛨</div><h3>Control over AI summaries</h3><p>Audio stays on the device when transcription runs locally, which is the default. Summaries stay on the device too if you use a local model or your own self-hosted LLM server. If you choose a cloud provider with your own key, such as Claude or Groq, transcript text (never the audio) goes to that provider.</p><a class="more" href="https://meetily.ai/llm-privacy" target="_blank" rel="noopener">See what each AI provider does with data ↗</a></article>
+   <article class="card"><div class="icon" aria-hidden="true">⌘</div><h3>Open-source transparency</h3><p>The Community Edition is MIT licensed. Your engineers can read the code that captures and processes audio before anyone installs it, instead of relying on a privacy badge.</p><a class="more" href="https://meetily.ai/open-source" target="_blank" rel="noopener">About the open-source core ↗</a></article>
+   <article class="card"><div class="icon" aria-hidden="true">⊘</div><h3>Nothing joins the call</h3><p>There is no bot in the lobby for hosts to admit or block. You don't need to connect a calendar to start, and no recap emails go out to external guests. You still need to tell people you are recording.</p><a class="more" href="https://meetily.ai/bot-free" target="_blank" rel="noopener">How bot-free capture works ↗</a></article>
   </div>
  </div>
 </section>
+
 <section class="section" id="deployment">
  <div class="wrap split">
-  <div><div class="kicker">Designed for data control</div><h2>Choose where your meeting data goes.</h2><p class="sub">Different teams have different requirements. Meetily's local-first approach and configurable AI options give organizations a clearer path to the setup that fits their policies.</p>
-   <ul class="checklist"><li><span class="check">✓</span><span><strong>Keep audio local</strong><br>Transcription can run on-device without uploading meeting audio to a third-party service.</span></li><li><span class="check">✓</span><span><strong>Choose your summary workflow</strong><br>Use local AI, or configure a provider when your policies allow it.</span></li><li><span class="check">✓</span><span><strong>Evaluate before rollout</strong><br>Discuss infrastructure, access, retention and deployment requirements with the Meetily team.</span></li></ul>
-   <a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Review security approach ↗</a>
+  <div><div class="kicker">Designed for data control</div><h2>Choose where your meeting data goes.</h2><p class="sub">Every edition records on the user's device. What changes is where summaries run and who manages the deployment.</p>
+   <ul class="checklist">
+    <li><span class="check">✓</span><span><strong>Keep audio local</strong><br>Transcription runs on the device by default, so meeting audio is not uploaded to a third-party service. Pro's optional cloud transcription stays off unless someone turns it on.</span></li>
+    <li><span class="check">✓</span><span><strong>Choose your summary workflow</strong><br>Use a local model or your own LLM server. If your policy allows it, use a cloud provider with your own API key.</span></li>
+    <li><span class="check">✓</span><span><strong>Run it inside your perimeter</strong><br>Meetily Enterprise deploys on-premise, in your AWS, Azure or GCP account, or in an EU data center. Meetily's deployment guide says that by default meeting data stays inside your infrastructure and none of it goes to Meetily's servers.</span></li>
+   </ul>
+   <a class="btn" href="https://meetily.ai/security" target="_blank" rel="noopener">Read the security architecture ↗</a>
   </div>
   <div class="architecture"><div style="font-size:.76rem;letter-spacing:.13em;color:#b9a8ff;font-weight:800;margin-bottom:10px">A FLEXIBLE WORKFLOW</div><h3>Your meeting. Your choices.</h3><p>A simplified view of the local-first workflow.</p>
-   <div class="layer"><strong>01 · Meeting audio</strong><span>Captured on the user's device</span></div><div class="arrow">↓</div>
-   <div class="layer"><strong>02 · Local transcription</strong><span>Speech converted to text on-device by default</span></div><div class="arrow">↓</div>
-   <div class="layer"><strong>03 · Summary options</strong><span>Local AI, or a provider you explicitly configure</span></div><div class="arrow">↓</div>
-   <div class="layer" style="border-color:#6c58a5;background:#3a2c65"><strong>04 · Useful meeting outputs</strong><span>Transcripts, summaries and action items</span></div>
-   <p class="disclaimer" style="color:#bcb3d2">Exact capabilities depend on edition, configuration and deployment. Confirm requirements with Meetily before procurement.</p>
+   <div class="layer"><strong>01 · Meeting audio</strong><span>Microphone and system audio captured on the user's device. No bot joins Zoom, Teams, Meet, Slack or Discord.</span></div><div class="arrow">↓</div>
+   <div class="layer"><strong>02 · Local transcription</strong><span>Whisper or Parakeet on the device, GPU-accelerated where available</span></div><div class="arrow">↓</div>
+   <div class="layer"><strong>03 · Summary options</strong><span>Local model, your own LLM server, or a provider you explicitly configure</span></div><div class="arrow">↓</div>
+   <div class="layer" style="border-color:#6c58a5;background:#3a2c65"><strong>04 · Useful meeting outputs</strong><span>Transcripts, summaries and action items, exported as Markdown, or PDF and DOCX on Pro</span>
+    <div class="dev-strip" aria-label="Pro and Enterprise integrations"><span>MCP server</span><span>CLI</span><span>Local API</span><span>Signed webhooks</span></div></div>
+   <p class="disclaimer" style="color:#bcb3d2">Integrations are Pro and Enterprise features and are off by default. Turn them on to send notes to Claude, Cursor or your own tools, or to Notion through n8n running on the same computer. <a href="https://meetily.ai/mcp" style="color:#d9ccff;text-decoration:underline" target="_blank" rel="noopener">See the MCP server</a> and <a href="https://meetily.ai/workflows" style="color:#d9ccff;text-decoration:underline" target="_blank" rel="noopener">workflow recipes</a>.</p>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="governance" aria-label="Meetily Enterprise governance features">
+   <div><h3>Where it runs</h3><p>On-premise, in your AWS, Azure or GCP account, or EU data centers (Hetzner, OVH, LeaseWeb). An air-gapped deployment option is available.</p></div>
+   <div><h3>Who can do what</h3><p>An admin dashboard for user provisioning and license assignment, role-based access control (RBAC) and LDAP/Active Directory integration.</p></div>
+   <div><h3>What gets recorded</h3><p>Retention policy settings and an audit log viewer that shows who recorded what, when and on which device.</p></div>
+   <div><h3>Which AI model</h3><p>Point summaries at a custom AI or LLM server you host, so transcript text stays inside your boundary as well.</p></div>
+   <div><h3>Compliance posture</h3><p>Built for GDPR and HIPAA by design, with a BAA on request. Controls are mapped to ISO 27001 and SOC 2. Meetily states it holds no certification.</p></div>
+   <div><h3>Support</h3><p>24/7 priority support, a named account manager and an SLA agreed in the contract. Pricing is custom, and meetily.ai lists no seat minimum.</p></div>
+  </div>
+  <p class="legend-note" style="margin-top:18px">Source: <a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai/enterprise</a>, checked December 2026. <a class="link" href="https://meetily.ai/guides/enterprise-deployment" target="_blank" rel="noopener">Enterprise deployment guide ↗</a></p>
+ </div>
+</section>
+
+<section class="section white" id="compare">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Side by side</div><h2>How Meetily compares with the tools your team already uses.</h2><p>Facts from each vendor's own pages, checked in December 2026. Plans and defaults change, so the date matters. Each row links to a guide with the sources.</p></div>
+  <div class="market">
+   <h3>Why IT teams are reviewing meeting AI in 2026</h3>
+   <ul>
+    <li><strong>Otter.ai.</strong> On August 13, 2026, a federal judge in <em>In re Otter.AI Privacy Litigation</em> (N.D. Cal., No. 5:25-cv-06911-EKL) let the core wiretap, California privacy and Illinois biometric claims go forward. That is a pleading-stage ruling on allegations, not a finding of liability. <a class="link" href="/blog/ai-notetaker-lawsuits-privacy-audits-otter-granola-read-ai/">Case summary</a></li>
+    <li><strong>Granola.</strong> <em>Chamberlain v. Granola, Inc.</em> (N.D. Cal., No. 3:26-cv-07926), filed July 30, 2026, shows that bot-free tools face consent claims too. Granola has moved to dismiss.</li>
+    <li><strong>Fireflies.ai.</strong> A consolidated Illinois biometric-privacy case, <em>Fricker v. Fireflies.AI Corp.</em> (N.D. Ill., No. 1:26-cv-02675), was awaiting a ruling on the motion to dismiss as of late October 2026.</li>
+    <li><strong>Microsoft</strong> warns Teams admins that external note-taking bots may store meeting data outside the organization's compliance boundaries. <a class="link" href="/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">Admin playbook</a></li>
+   </ul>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <caption>Facts from each vendor's own pricing, privacy and HIPAA pages, checked December 10, 2026. "Bot" means the tool's standard method is a participant that joins the call. Some vendors also sell desktop or mobile apps. Prices are per user per month for the plan named in each cell. Sources are listed in the linked guides.</caption>
+    <thead><tr><th scope="col">Question</th><th scope="col">Meetily</th><th scope="col">Otter.ai</th><th scope="col">Fireflies.ai</th><th scope="col">Granola</th><th scope="col">Read AI</th><th scope="col">Fathom</th><th scope="col">Teams Copilot / Gemini in Meet</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">How it captures</th><td class="hl">On the user's computer. No bot joins.</td><td>Bot joins the call</td><td>Bot joins the call</td><td>On the user's computer. No bot joins.</td><td>Bot joins the call</td><td>Bot joins the call</td><td>Built into the meeting platform</td></tr>
+     <tr><th scope="row">Where notes live</th><td class="hl">On the device, or inside your own Enterprise deployment</td><td>Vendor cloud</td><td>Vendor cloud. Dedicated "Private Storage" on Enterprise.</td><td>Vendor cloud (AWS, US)</td><td>Vendor cloud</td><td>Vendor cloud</td><td>Your Microsoft 365 or Google Workspace tenant</td></tr>
+     <tr><th scope="row">Trains its AI on meeting content by default?</th><td class="hl">No. Meetily does not collect meeting content.</td><td>Yes, de-identified. Enterprise can opt out.</td><td>No, per its privacy policy</td><td>Yes, anonymized, on plans other than Enterprise. Opt-out in settings.</td><td>Opt-in program for meeting data; other training follows account settings, per its policy</td><td>May use de-identified data, per its policy. Opt-out in settings.</td><td>No, per Microsoft and Google</td></tr>
+     <tr><th scope="row">Self-hosted or air-gapped</th><td class="hl">Yes, Enterprise: on-premise, your cloud, EU data centers or air-gapped</td><td>No self-hosted option listed</td><td>No. Dedicated cloud storage only.</td><td>No self-hosted option listed</td><td>No self-hosted option listed</td><td>No self-hosted option listed</td><td>No. Runs in the vendor's cloud.</td></tr>
+     <tr><th scope="row">HIPAA BAA</th><td class="hl">Enterprise, on request</td><td>Enterprise add-on only</td><td>Enterprise, with Private Storage required</td><td>Enterprise. Covers desktop and laptop apps only.</td><td>Enterprise+ only</td><td>Team and Business plans list a BAA</td><td>Microsoft and Google both offer a BAA</td></tr>
+     <tr><th scope="row">Entry team price</th><td class="hl">Community free. Pro $10 billed annually (early-bird). Enterprise custom.</td><td>Business $19.99, billed annually</td><td>Business $19, billed annually</td><td>Business $14</td><td>Pro $15, billed annually</td><td>Team $15, billed annually (2-user minimum)</td><td>Copilot $30. Gemini is included in Workspace from Business Standard ($14).</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="legend-note">Details and sources: <a class="link" href="/blog/which-ai-meeting-tools-train-on-your-data/">AI training defaults</a> · <a class="link" href="/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">HIPAA BAA fine print</a> · <a class="link" href="/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">100-seat cost math</a> · <a class="link" href="/blog/teams-copilot-google-gemini-zoom-ai-vs-meetily-enterprise/">Copilot, Gemini and Zoom</a> · <a class="link" href="https://meetily.ai/vs" target="_blank" rel="noopener">Meetily's own comparisons ↗</a></p>
+ </div>
+</section>
+
+<section class="section" id="consent">
+ <div class="wrap">
+  <div class="consent">
+   <div>
+    <div class="kicker">Consent and recording law</div>
+    <h3>Bot-free does not mean consent-free.</h3>
+    <p style="color:#554d6a;margin:0">A bot in the participant list at least tells everyone a recording is happening. Without one, that job falls to you. US federal law needs only one party's consent. California, Florida, Illinois and Massachusetts are among the states that require every party's consent, with their own variations. In the EU, GDPR Article 13 requires telling people how their data will be used. The Granola lawsuit is largely about this gap.</p>
+    <ol>
+     <li><strong>Put it in the invite.</strong> Add a standard line saying the meeting will be transcribed on a participant's device and how to opt out.</li>
+     <li><strong>Say it at the start.</strong> Announce it in ten seconds, and stop if anyone objects.</li>
+     <li><strong>Keep a do-not-record list.</strong> For example HR disciplinary meetings, health details without a BAA, and privileged legal calls unless counsel approves.</li>
+    </ol>
+   </div>
+   <div class="quote-box">
+    <p><strong>Invite line you can copy</strong></p>
+    <p>"This meeting may be transcribed on a participant's computer to produce notes. The audio is not sent to a third-party recording service. If you'd prefer it isn't, reply or tell us at the start."</p>
+    <p style="margin:0"><a class="link" href="/blog/bot-free-ai-notetakers-recording-consent-wiretap-compliance/">The full consent playbook, with statutes</a> · <a class="link" href="https://meetily.ai/guides/gdpr-compliance" target="_blank" rel="noopener">GDPR guide ↗</a></p>
+   </div>
   </div>
  </div>
 </section>
+
 <section class="section white" id="industries">
  <div class="wrap">
-  <div class="section-head"><div class="kicker">Built for sensitive conversations</div><h2>For teams where meeting data matters.</h2><p>Useful for organizations that want AI-assisted notes without losing sight of confidentiality and data governance.</p></div>
-  <div class="industries">
-   <article class="industry"><div class="emoji">⚕️</div><h3>Healthcare</h3><p>Clinical teams and administrative meetings handling sensitive information.</p></article>
-   <article class="industry"><div class="emoji">⚖️</div><h3>Legal</h3><p>Confidential client discussions and internal case reviews.</p></article>
-   <article class="industry"><div class="emoji">▤</div><h3>Financial services</h3><p>Advisory, risk and internal meetings where data handling is critical.</p></article>
-   <article class="industry"><div class="emoji">⌘</div><h3>Technology & enterprise</h3><p>Product reviews, customer calls and technical planning sessions.</p></article>
+  <div class="section-head"><div class="kicker">Built for sensitive conversations</div><h2>For teams where meeting data matters.</h2><p>Keeping recordings inside your boundary answers some of the questions a cloud note taker raises for reviewers. Your own legal duties stay the same.</p></div>
+  <div class="industries five">
+   <article class="industry"><div class="emoji" aria-hidden="true">⚕️</div><h3>Healthcare</h3><p>A BAA is only one part of HIPAA. The Security Rule also expects a risk analysis, access controls and audit controls. Meetily Enterprise offers a BAA on request. Use a local or self-hosted summary model so protected health information (PHI) never reaches a third-party AI service. Community comes with no BAA.</p><a href="/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">HIPAA fine print, vendor by vendor</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">⚖️</div><h3>Legal</h3><p>Firms are reviewing whether sending client calls to a note-taking vendor and its AI subprocessors fits their confidentiality duties. On-device transcription with a firm-hosted model keeps those conversations inside the firm.</p><a href="/blog/attorney-client-privilege-cloud-ai-notetakers-law-firms/">Privilege and AI note takers</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">▤</div><h3>Financial services</h3><p>The SEC's 2024 Regulation S-P amendments add service-provider oversight and breach notice duties. Advisers also want control over who receives call minutes. Meetily is not an archiving or WORM system, so keep your recordkeeping vendor.</p><a href="/blog/attorney-client-privilege-cloud-ai-notetakers-law-firms/#banks-and-wealth-firms-alternatives-to-otter-when-third-party-bots-are">Notes for banks and wealth firms</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">⌘</div><h3>Technology & enterprise</h3><p>Product reviews, customer calls and roadmap sessions, with notes sent to your own tools through MCP, the CLI or webhooks rather than locked in a vendor dashboard.</p><a href="/blog/fix-ai-meeting-summary-graveyard-mcp-cli-webhooks/">Getting notes into your tools</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">⛫</div><h3>Government & EU public sector</h3><p>Air-gapped, on-premise deployment for sensitive or export-controlled work, and EU hosting for GDPR and NIS2 programs. Meetily lists no FedRAMP authorization, so check that against your requirements.</p><a href="https://meetily.ai/use-cases/government" target="_blank" rel="noopener">Government use case ↗</a></article>
   </div>
  </div>
 </section>
-<section class="section">
+
+<section class="section" id="fit">
  <div class="wrap">
-  <div class="section-head"><div class="kicker">A practical way to evaluate</div><h2>From first conversation to rollout.</h2><p>Start with your organization's requirements—not a one-size-fits-all deployment promise.</p></div>
-  <div class="steps"><article class="step"><div class="num">STEP 01</div><h3>Share your requirements</h3><p>Tell us about your team, meeting workflows, data policies and preferred infrastructure.</p></article><article class="step"><div class="num">STEP 02</div><h3>Review the right setup</h3><p>Explore local processing, summary-provider choices and the options available for your use case.</p></article><article class="step"><div class="num">STEP 03</div><h3>Plan a controlled evaluation</h3><p>Agree on success criteria and validate functionality, security and deployment fit before wider adoption.</p></article></div>
+  <div class="section-head"><div class="kicker">Honest fit check</div><h2>When Meetily is not the right choice.</h2><p>Better to know now than in week three of a pilot.</p></div>
+  <div class="notfit">
+   <div><b aria-hidden="true">!</b><p><strong>You want notes from meetings nobody attends.</strong> Meetily records on a participant's computer. If you want a bot to join and record calls you skip, a bot-based tool such as Otter or Fireflies is built for that.</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>You want live coaching during sales calls.</strong> Real-time battlecards and talk-track prompts are what conversation-intelligence tools like Gong or Otter's sales features focus on. Meetily focuses on transcripts and summaries.</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>You want a shared cloud library everyone browses.</strong> Meetily keeps recordings on devices or inside your own deployment. If you want a hosted web workspace where colleagues browse each other's calls, a cloud tool fits that habit better.</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>Your fleet runs on thin clients or laptops under 8GB of RAM.</strong> Local transcription needs at least 8GB of RAM and a 4-core CPU. 16GB and a GPU are recommended.</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>Procurement requires a vendor SOC 2 Type II report today.</strong> Meetily maps its controls to SOC 2 but holds no certificate. A self-hosted deployment sits inside infrastructure you already audit, which some teams accept and some policies don't.</p></div>
+  </div>
+  <p class="legend-note" style="margin-top:22px"><a class="link" href="https://meetily.ai/pricing" target="_blank" rel="noopener">Compare Community, Pro and Enterprise ↗</a></p>
  </div>
 </section>
-<section class="section white" id="faq">
+
+<section class="section white" id="pilot">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">A practical way to evaluate</div><h2>A 30-day controlled pilot.</h2><p>A short pilot with a stop date beats both a blanket ban, which pushes people to unapproved tools, and a company-wide rollout on faith.</p></div>
+  <div class="steps">
+   <article class="step"><div class="num">DAYS 1–7</div><h3>Verify the data boundary</h3><p>Install the free Community Edition or a Pro trial on three test laptops. Watch network connections during a recorded call to confirm no audio leaves the device. Compare transcription speed with and without a GPU.</p></article>
+   <article class="step"><div class="num">DAYS 8–20</div><h3>Set the rules</h3><p>Pick a local summary model or your own LLM server. Put a recording notice in calendar invites. If you need it, test sending notes to your own tools through the MCP server, CLI or webhooks.</p></article>
+   <article class="step"><div class="num">DAYS 21–30</div><h3>Review Enterprise fit</h3><p>Scope RBAC, LDAP/Active Directory, retention policy, audit logging and your BAA or DPA needs with Meetily. Then make a go or no-go call against the criteria you set on day one.</p></article>
+  </div>
+  <div class="verify" id="verify">
+   <h3>A security reviewer's 60-second check</h3>
+   <p>Don't take the privacy claims on trust. Run these yourself during a test recording.</p>
+   <ol>
+    <li>List the app's open network connections while it transcribes. macOS: <code>lsof -i -P | grep -i meetily</code>. Windows PowerShell: <code>Get-NetTCPConnection -OwningProcess (Get-Process *meetily*).Id</code>. With local transcription and a local summary model, no connection should be sending meeting data out. Look into any outside connection you can't explain.</li>
+    <li>Turn Wi-Fi off and record a short call. Transcription and a local-model summary should still complete.</li>
+    <li>Check that usage analytics are off. They have been off by default (opt-in) since Community 0.4.0.</li>
+    <li>Confirm that installing and recording never asks for calendar or meeting-platform permissions.</li>
+    <li>Read the audio-capture code in the MIT-licensed repository, or have an engineer do it.</li>
+   </ol>
+   <p style="margin:14px 0 0;color:#c7bfdc;font-size:.88rem">Full test with expected results: <a href="/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">the 30-day security review checklist</a>. Product documentation: <a href="https://docs.meetily.ai/" target="_blank" rel="noopener">docs.meetily.ai ↗</a></p>
+  </div>
+  <div class="callout" style="max-width:860px;margin:26px auto 0;background:#fff;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:0 14px 14px 0;padding:16px 18px">
+   <p style="margin:0;color:#554d6a;font-size:.94rem"><strong>Setup is no longer a two-part install.</strong> Early 2025 versions needed a separate frontend and backend, and some forum threads still say so. Meetily now ships desktop installers: .dmg for macOS, .exe for Windows, and .deb or AppImage for Linux (Community, x64). Plan for 8GB of RAM and 10GB of disk at minimum, or 16GB of RAM, 50GB of disk and a GPU for larger models. <a class="link" href="https://meetily.ai/downloads" target="_blank" rel="noopener">Installers and requirements ↗</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="faq">
  <div class="wrap"><div class="section-head"><div class="kicker">Questions enterprise teams ask</div><h2>Clear answers before you evaluate.</h2></div>
   <div class="faq">
-   <details><summary>Does meeting audio leave the device?</summary><p>On Meetily's default local transcription path, audio capture and transcription run on the device and audio does not leave that machine. Data flow can vary by configuration, so review the selected transcription and summary providers before deployment.</p></details>
-   <details><summary>Can we choose how AI summaries are generated?</summary><p>Meetily supports local AI for summaries and configurable providers using your own API key. If you choose an external provider, transcript text may be sent to that provider for summarization; audio remains local according to the product's stated workflow.</p></details>
-   <details><summary>Is Meetily open source?</summary><p>Meetily's Community Edition is open source under the MIT license. Review the current repository and edition details to understand what is included and what may require a paid plan.</p></details>
-   <details><summary>Does using Meetily automatically make us compliant?</summary><p>No software alone guarantees regulatory compliance. Local-first processing can support a privacy and data-governance strategy, but your organization still needs to assess its configuration, policies, access controls, retention and applicable legal obligations.</p></details>
-   <details><summary>How do we discuss enterprise requirements?</summary><p>Visit Meetily's official website to contact the team and discuss your environment, deployment requirements and the capabilities available for your organization.</p></details>
+   <details><summary>Does meeting audio leave the device?</summary><p>No, not by default. In every Meetily edition, audio is captured and transcribed on the user's computer. Pro has an optional cloud transcription setting that uploads audio, but it stays off unless someone turns it on. A self-hosted Enterprise deployment keeps audio, transcripts and summaries inside your network when summaries also run on a local or self-hosted model.</p></details>
+   <details><summary>Can we choose how AI summaries are generated?</summary><p>Yes. Meetily summaries can run on a local model, on your own self-hosted LLM server (Enterprise), or with a cloud provider such as Claude, OpenAI or Groq using your own API key. With a cloud provider, Meetily sends the transcript text, not the audio, and that provider's data policy applies.</p></details>
+   <details><summary>If no bot joins the call, how do we stay within recording-consent laws?</summary><p>Tell people every time you record, because without a bot in the call nobody sees a recording signal. Add a recording line to calendar invites, say it at the start of the call, and stop if anyone objects. Several US states require every party's consent and GDPR requires you to inform participants, so get legal advice for your situation.</p></details>
+   <details><summary>Why are IT teams blocking Otter, Fireflies and Read AI, and does Meetily need calendar access?</summary><p>Admins report two main problems with bot-based tools such as Otter, Fireflies and Read AI. Bots join calls automatically once a user connects a calendar, and recap emails reach external guests and invite them to sign up. Meetily does not need calendar or meeting-platform access to record, because it captures audio on the user's own computer.</p></details>
+   <details><summary>What is the difference between Community, Pro and Enterprise?</summary><p>Meetily Community is free and MIT open source, for Windows, macOS and Linux (x64), with local transcription, summaries and Markdown export. Pro costs $10 per user per month billed annually (early-bird price; regular $25), on Windows and macOS. It adds speaker identification, custom templates, PDF and DOCX export, and an MCP server, CLI, local API and webhooks. Enterprise adds self-hosting, an admin dashboard, RBAC, LDAP, retention policies, audit logs and support, at a custom price.</p></details>
+   <details><summary>What hardware does local transcription need?</summary><p>Meetily's local transcription needs at least 8GB of RAM, a 4-core CPU and 10GB of free disk. 16GB of RAM, an 8-core CPU, 50GB of disk and a GPU are recommended, especially for larger Whisper models. On older laptops, a smaller model runs more lightly at some cost to accuracy.</p></details>
+   <details><summary>Does Meetily hold SOC 2 Type II or ISO 27001 certificates?</summary><p>No. Meetily says its controls are mapped to ISO 27001 and SOC 2, but it holds no certification. Its reasoning is that a self-hosted deployment runs inside the customer's own perimeter, so the audited environment is yours. If your policy requires a vendor certificate, raise that before a pilot.</p></details>
+   <details><summary>Is Meetily open source?</summary><p>Yes, the Meetily Community Edition is open source under the MIT license, and its code is public on GitHub. Pro and Enterprise are paid editions that use the same transcription engine and add more features.</p></details>
+   <details><summary>Does using Meetily make us compliant automatically?</summary><p>No. Meetily, like any software, does not make an organization compliant on its own. Local processing reduces how many third parties handle meeting data, but you still need policies, consent, access controls, retention rules and, for HIPAA, a risk analysis and a BAA where one applies.</p></details>
+   <details><summary>How do we start an enterprise conversation?</summary><p>Contact the Meetily team through the options on meetily.ai/enterprise. Licensing, pricing, contracts and SLAs for Meetily Enterprise are handled there, not on this site.</p></details>
   </div>
+  <p class="legend-note" style="margin-top:22px"><a class="link" href="https://meetily.ai/pricing" target="_blank" rel="noopener">Full Meetily pricing ↗</a> · <a class="link" href="https://meetily.ai/security" target="_blank" rel="noopener">Security architecture ↗</a></p>
  </div>
 </section>
+
+<section class="section white" id="guides">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Independent research</div><h2>Guides for IT, security and compliance teams.</h2><p>Each one names the vendors, links its sources and says when each fact was checked.</p></div>
+  <div class="post-grid"><a class="post-card" href="/blog/does-microsoft-teams-have-ai-note-taker/">
+ <img src="/assets/img/covers/does-microsoft-teams-have-ai-note-taker-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">How-to</span><h3>Does Microsoft Teams Have an AI Note Taker? Licenses and Options</h3><p>Teams records and transcribes for free. AI notes need Teams Premium or Copilot. Here is what each one does and costs.</p></div>
+</a><a class="post-card" href="/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">
+ <img src="/assets/img/covers/hipaa-baa-ai-meeting-assistants-fine-print-comparison-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">Compliance &amp; Legal</span><h3>HIPAA Compliant AI Note Taker? The BAA Fine Print, Vendor by Vendor</h3><p>A BAA badge tells you very little. The plan, the device, the storage setup and your own safeguards decide whether PHI is protected.</p></div>
+</a><a class="post-card" href="/blog/on-premise-ai-meeting-assistant-enterprise/">
+ <img src="/assets/img/covers/on-premise-ai-meeting-assistant-enterprise-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">Architecture</span><h3>On-Premise AI Meeting Assistant: Every Self-Hosted Option in 2026</h3><p>Most enterprise note takers still run on the vendor&#x27;s cloud, so these are the options that run inside your own network.</p></div>
+</a><a class="post-card" href="/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+ <img src="/assets/img/covers/30-day-enterprise-ai-notetaker-security-review-checklist-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">IT &amp; Security</span><h3>30-Day AI Notetaker Security Review: A 12-Point Checklist</h3><p>Twelve checks to put to any AI meeting note taker vendor, a pilot plan with a stop date, and commands to verify what the app actually sends.</p></div>
+</a><a class="post-card" href="/blog/gdpr-compliant-ai-meeting-assistant-eu/">
+ <img src="/assets/img/covers/gdpr-compliant-ai-meeting-assistant-eu-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">Compliance &amp; Legal</span><h3>GDPR Compliant AI Meeting Assistant: What EU Companies Need</h3><p>Five GDPR articles decide whether your AI note taker setup is compliant, because no tool is compliant on its own.</p></div>
+</a><a class="post-card" href="/blog/how-to-remove-otter-ai-from-zoom-calendar/">
+ <img src="/assets/img/covers/how-to-remove-otter-ai-from-zoom-calendar-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">How-to</span><h3>How to Remove Otter.ai from Zoom, Google Meet and Your Calendar</h3><p>Five steps in the right order, plus how hosts remove the Otter bot from a live call and how to get recordings deleted.</p></div>
+</a></div>
+  <p class="center" style="margin-top:28px"><a class="btn secondary" href="/blog/">Browse all guides</a></p>
+ </div>
+</section>
+
 <section class="section">
- <div class="wrap"><div class="cta"><div class="eyebrow" style="background:#ffffff12;border-color:#66558d;color:#e2d9ff">MEETILY ENTERPRISE</div><h2>Bring AI into your meetings.<br>Keep control of your data.</h2><p>Let's discuss your organization's privacy requirements, deployment preferences and the right way to evaluate Meetily.</p><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Start an enterprise conversation ↗</a><p class="disclaimer">This page describes the product approach, not a guarantee of regulatory compliance. Confirm edition-specific features and deployment commitments with Meetily.</p></div></div>
+ <div class="wrap"><div class="cta"><div class="eyebrow" style="background:#ffffff12;border-color:#66558d;color:#e2d9ff">MEETILY ENTERPRISE</div><h2>Bring AI into your meetings.<br>Keep control of your data.</h2><p>For self-hosted or air-gapped deployments, RBAC, LDAP, audit logging or a BAA, talk to the Meetily team. For a small team, start free and decide later.</p><div class="cta-links"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Request an Enterprise architecture review ↗</a><a class="btn secondary" href="https://meetily.ai/pricing" target="_blank" rel="noopener">Download Community or start a Pro trial ↗</a></div><p class="disclaimer">This page describes the product approach, not a guarantee of regulatory compliance. Confirm edition-specific features and contract terms with Meetily.</p></div></div>
 </section>
 </main>
-<footer class="wrap footer"><a class="brand" href="https://meetily.ai/enterprise"><img class="mark" src="https://meetily.ai/icon_512x512@2x.png" alt="Meetily logo"> meetily <span style="font-weight:500;color:#827797;font-size:.86rem">enterprise</span></a><div class="footer-links"><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily website ↗</a><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Privacy</a><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Security</a></div><span>© Meetily · Enterprise landing page concept</span></footer>
+<div class="footer-wrap"><footer class="wrap footer full">
+ <div class="footer-cols">
+  <div><h2>Guides</h2><ul><li><a href="/blog/">All guides</a></li><li><a href="/blog/#it-security">IT & Security</a></li><li><a href="/blog/#compliance-legal">Compliance & Legal</a></li><li><a href="/blog/#comparisons">Comparisons</a></li><li><a href="/blog/#how-to">How-to</a></li><li><a href="/blog/#architecture">Architecture</a></li></ul></div>
+  <div><h2>This page</h2><ul><li><a href="/#compare">Comparison</a></li><li><a href="/#pilot">30-day pilot</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/feed.xml">RSS feed</a></li></ul></div>
+  <div><h2>Official Meetily</h2><ul><li><a href="https://meetily.ai/" target="_blank" rel="noopener">Meetily website ↗</a></li><li><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise ↗</a></li><li><a href="https://meetily.ai/pricing" target="_blank" rel="noopener">Pricing ↗</a></li><li><a href="https://meetily.ai/security" target="_blank" rel="noopener">Security ↗</a></li><li><a href="https://meetily.ai/privacy" target="_blank" rel="noopener">Privacy ↗</a></li></ul></div>
+ </div>
+ <p class="footer-note"><strong>About this site.</strong> Meetily Enterprise Guide is an unofficial resource, not the official Meetily website. It is maintained by a member of the Meetily team, so read comparisons with that in mind. Facts about other products come from their public documentation and court records, with the date each was checked. Licensing, pricing, contracts and SLAs are handled only on <a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai</a>. Product names belong to their owners.</p>
+ <span style="font-size:.8rem;color:#7d7491">© 2026 Meetily Enterprise Guide</span>
+</footer></div>
 </body>
 </html>
