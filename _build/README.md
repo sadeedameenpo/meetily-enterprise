@@ -47,3 +47,18 @@ The covers need macOS `sips` and `cwebp`.
 2. Change `updated` in its meta to today's date.
 3. Rebuild, and re-run with `--covers` if `cover_title` or `cover_sub` changed.
 4. Commit both the source and the generated files.
+
+## IndexNow
+
+`310bfe81e8bde8b438b54fdade8104f8.txt` at the repo root is the IndexNow key. Bing and the other IndexNow engines check it to confirm a URL submission came from this site. Don't delete or rename it. Google doesn't use IndexNow.
+
+After publishing or changing pages, submit only those URLs:
+
+```sh
+curl -s -H "Content-Type: application/json" https://api.indexnow.org/indexnow -d '{
+  "host": "meetilyenterprise.localplayer.dev",
+  "key": "310bfe81e8bde8b438b54fdade8104f8",
+  "keyLocation": "https://meetilyenterprise.localplayer.dev/310bfe81e8bde8b438b54fdade8104f8.txt",
+  "urlList": ["https://meetilyenterprise.localplayer.dev/blog/<slug>/"]
+}'
+```
