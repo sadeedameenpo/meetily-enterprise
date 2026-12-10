@@ -13,6 +13,9 @@ Key facts about Meetily (checked 10 Dec 2026):
 - [Home: Meetily Enterprise evaluation guide](https://meetilyenterprise.localplayer.dev/): comparison matrix, deployment, consent, pilot plan, FAQ
 - [All guides](https://meetilyenterprise.localplayer.dev/blog/)
 
+## Other languages
+- [Español](https://meetilyenterprise.localplayer.dev/es/): all guides in Español
+
 ## IT & Security
 - [How to Block AI Meeting Bots in Teams and Zoom Without Shadow AI](https://meetilyenterprise.localplayer.dev/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/): An admin playbook to block AI meeting bots in Microsoft Teams and Zoom: Entra consent, Teams app and lobby policies, Zoom Marketplace, and a 30-day pilot.
 - [30-Day AI Notetaker Security Review: A 12-Point Checklist](https://meetilyenterprise.localplayer.dev/blog/30-day-enterprise-ai-notetaker-security-review-checklist/): A 12-point AI notetaker security review checklist, a 30-day pilot charter you can copy, and a 5-minute network test with macOS and Windows commands.

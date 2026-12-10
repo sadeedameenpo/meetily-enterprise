@@ -48,6 +48,41 @@ The covers need macOS `sips` and `cwebp`.
 3. Rebuild, and re-run with `--covers` if `cover_title` or `cover_sub` changed.
 4. Commit both the source and the generated files.
 
+5. If the guide has translations, re-export the English text and update each language file (see below). Until you do, the translated page keeps the old text.
+
+## Languages
+
+English stays at the root. Each other language lives under `/<code>/`, for example `/es/` and `/es/blog/<translated-slug>/`.
+A language goes live when `locales/<code>/strings.json` exists. The build then adds:
+
+- the language switcher in the header and footer;
+- the suggestion bar;
+- hreflang links;
+- the per-language `feed.xml`;
+- sitemap alternates.
+
+Files:
+
+- `i18n.py`: splits each page into text segments with stable ids, and puts translations back in.
+- `ui/en.json`: interface text (menus, buttons, labels).
+- `locales/<code>/strings.json`: one language's text, keyed by segment id.
+- `locales/<code>/regional.json`: optional "In your country" boxes added at the end of some guides.
+- `locales/<code>/meetily_paths.json`: which meetily.ai pages exist in that language. Links fall back to English.
+
+Workflow:
+
+```sh
+python3 _build/translate.py export source-en.md        # whole site, one "[id] text" line each
+python3 _build/translate.py check es es-final.md       # markers, citations, slugs; writes nothing
+python3 _build/translate.py import es es-final.md      # writes locales/es/strings.json
+python3 _build/translate.py regional es es-regional.md # writes locales/es/regional.json
+python3 _build/build.py
+COVER_LANGS=es COVER_FONT=... COVER_TMP=... python3 _build/build.py --covers
+```
+
+Covers for a language go to `assets/img/covers/<code>/`, and the home card is saved as `assets/img/og-home-<code>.jpg`.
+Slugs for Latin-script languages are plain a–z. Other scripts keep the English slug.
+
 ## IndexNow
 
 `310bfe81e8bde8b438b54fdade8104f8.txt` at the repo root is the IndexNow key. Bing and the other IndexNow engines check it to confirm a URL submission came from this site. Don't delete or rename it. Google doesn't use IndexNow.
