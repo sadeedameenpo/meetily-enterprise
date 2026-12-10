@@ -2,10 +2,12 @@
 """Static site builder for meetilyenterprise.localplayer.dev (stdlib only).
 
 Sources live in _build/ (ignored by GitHub Pages because of the leading underscore):
-  _build/pages/home.html   home page body fragment (JSON meta comment + HTML)
-  _build/posts/<slug>.html blog post fragments (JSON meta comment + HTML)
+  _build/pages/home.html            home page body fragment (JSON meta comment + HTML)
+  _build/posts/<slug>.html          guide fragments (JSON meta comment + HTML), English
+  _build/ui/<lang>.json             interface strings (menus, labels, footer)
+  _build/locales/<lang>/strings.json  translated segments for one language (from translations/<lang>-final.md)
 
-Run:  python3 _build/build.py            # build HTML, feeds, sitemap, llms.txt
+Run:  python3 _build/build.py            # build every live language: HTML, feeds, sitemap, llms.txt
       python3 _build/build.py --covers   # also render cover images (needs Chrome, cwebp, sips)
 """
 import datetime as dt
@@ -15,15 +17,32 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from urllib.parse import urlparse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import i18n  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_build")
 SITE = "https://meetilyenterprise.localplayer.dev"
-SITE_NAME = "Meetily Enterprise Guide"
 LOGO = "https://meetily.ai/icon_512x512@2x.png"
-CSS_VERSION = "20261210"
+CSS_VERSION = "20261210b"
 TODAY = "2026-12-10"
+
+# Order here is the order in the language switcher.
+LANGS = {
+    "en": {"name": "English", "html": "en", "og": "en_US", "schema": "en-US", "dir": "ltr", "latin": True},
+    "es": {"name": "Español", "html": "es", "og": "es_ES", "schema": "es", "dir": "ltr", "latin": True},
+    "fr": {"name": "Français", "html": "fr", "og": "fr_FR", "schema": "fr", "dir": "ltr", "latin": True},
+    "tr": {"name": "Türkçe", "html": "tr", "og": "tr_TR", "schema": "tr", "dir": "ltr", "latin": True},
+    "sw": {"name": "Kiswahili", "html": "sw", "og": "sw_KE", "schema": "sw", "dir": "ltr", "latin": True},
+    "ru": {"name": "Русский", "html": "ru", "og": "ru_RU", "schema": "ru", "dir": "ltr", "latin": False},
+    "ar": {"name": "العربية", "html": "ar", "og": "ar_AR", "schema": "ar", "dir": "rtl", "latin": False},
+    "zh": {"name": "中文", "html": "zh-Hans", "og": "zh_CN", "schema": "zh-Hans", "dir": "ltr", "latin": False},
+    "ja": {"name": "日本語", "html": "ja", "og": "ja_JP", "schema": "ja", "dir": "ltr", "latin": False},
+    "ko": {"name": "한국어", "html": "ko", "og": "ko_KR", "schema": "ko", "dir": "ltr", "latin": False},
+}
 
 MEETILY_HOSTS = {"meetily.ai", "www.meetily.ai", "docs.meetily.ai"}
 # Vendors this site compares. Links to them are allowed only as citations and never pass link equity.
@@ -36,16 +55,11 @@ COMPETITOR_HOSTS = (
     "notion.so", "notion.com", "anthropic.com", "claude.ai", "openai.com", "talat.app",
 )
 
-CATEGORIES = [
-    ("IT & Security", "it-security", "Admin playbooks, bot controls and security reviews for IT and InfoSec teams."),
-    ("Compliance & Legal", "compliance-legal", "HIPAA, GDPR, consent law, privilege and record-keeping, explained with sources."),
-    ("Comparisons", "comparisons", "Side-by-side facts on AI note takers, with the date each fact was checked."),
-    ("How-to", "how-to", "Step-by-step guides for removing bots and setting up meeting notes properly."),
-    ("Architecture", "architecture", "How local transcription, self-hosting and integrations actually work."),
-]
-
-NAV = [("Why Meetily", "why"), ("Compare", "compare"), ("Deployment", "deployment"),
-       ("Who it's for", "industries"), ("FAQ", "faq")]
+# English category name (as used in post meta) -> anchor
+CATEGORIES = [("IT & Security", "it-security"), ("Compliance & Legal", "compliance-legal"),
+              ("Comparisons", "comparisons"), ("How-to", "how-to"), ("Architecture", "architecture")]
+CAT_ANCHOR = dict(CATEGORIES)
+NAV = ["why", "compare", "deployment", "industries"]
 
 errors, warnings = [], []
 
@@ -54,9 +68,21 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def tx(s):
+    """Escape for element text (quotes stay readable)."""
+    return html.escape(str(s), quote=False)
+
+
+def fold(text):
+    """Lowercase a-z only: strip accents (á->a, ç->c, ş->s, ğ->g, ı->i)."""
+    text = text.replace("ı", "i").replace("İ", "I")
+    text = unicodedata.normalize("NFKD", text)
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
 def slugify(text):
     text = re.sub(r"<[^>]+>", "", text)
-    text = html.unescape(text).lower()
+    text = fold(html.unescape(text)).lower()
     text = re.sub(r"[^a-z0-9\s-]", "", text)
     return re.sub(r"[\s-]+", "-", text).strip("-")[:70]
 
@@ -100,67 +126,257 @@ def fix_links(body, page):
     return re.sub(r"<a\s[^>]*>", repl, body)
 
 
-def add_heading_ids(body):
-    toc, seen = [], set()
+def add_heading_ids(body, fixed_ids=None):
+    """Give h2/h3 stable ids. fixed_ids: the English ids in order, so anchors match across languages."""
+    toc, seen, count = [], set(), [0]
 
     def repl(m):
         level, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
         idm = re.search(r'id="([^"]+)"', attrs)
-        hid = idm.group(1) if idm else slugify(inner)
-        base, n = hid, 2
-        while hid in seen:
-            hid = f"{base}-{n}"
-            n += 1
+        if fixed_ids is not None and count[0] < len(fixed_ids):
+            hid = fixed_ids[count[0]]
+        else:
+            hid = idm.group(1) if idm else (slugify(inner) or f"s{count[0] + 1}")
+            base, n = hid, 2
+            while hid in seen:
+                hid = f"{base}-{n}"
+                n += 1
+        count[0] += 1
         seen.add(hid)
         if level == "2":
-            toc.append((hid, re.sub(r"<[^>]+>", "", inner)))
+            toc.append((hid, html.unescape(re.sub(r"<[^>]+>", "", inner))))
         attrs = re.sub(r'\sid="[^"]*"', "", attrs)
         return f'<h{level}{attrs} id="{hid}">{inner}</h{level}>'
     body = re.sub(r"<h([23])(\s[^>]*)?>(.*?)</h\1>", repl, body, flags=re.S)
     return body, toc
 
 
-def word_count(fragment):
+def heading_ids(body):
+    """The h2/h3 ids the English page uses, in order."""
+    b, _ = add_heading_ids(body)
+    return re.findall(r'<h[23][^>]*\sid="([^"]+)"', b)
+
+
+def word_count(fragment, code="en"):
     text = re.sub(r"<svg.*?</svg>", " ", fragment, flags=re.S)
-    text = re.sub(r"<[^>]+>", " ", text)
-    return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’.-]*", html.unescape(text)))
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    if code == "en":
+        return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’.-]*", text))
+    if code in ("zh", "ja"):
+        # about 2 characters per English word for reading time
+        return len(re.findall(r"[\u3040-\u30ff\u3400-\u9fff]", text)) // 2 + len(re.findall(r"[A-Za-z0-9]+", text))
+    return len(re.findall(r"[^\W_][\w'’.-]*", text))
 
 
-def fmt_date(iso):
-    d = dt.date.fromisoformat(iso)
-    return d.strftime("%B %-d, %Y")
+# ---------------------------------------------------------------- language context
+
+class Lang:
+    def __init__(self, code, strings, live_codes):
+        self.code = code
+        self.m = LANGS[code]
+        self.prefix = "" if code == "en" else f"/{code}"
+        en_ui = json.load(open(os.path.join(SRC, "ui", "en.json"), encoding="utf-8"))
+        self.ui = dict(en_ui)
+        if code != "en":
+            for k in en_ui:
+                if f"ui.{k}" in strings:
+                    self.ui[k] = strings[f"ui.{k}"]
+        self.s = dict(strings)
+        rp = os.path.join(SRC, "locales", code, "regional.json")
+        if code != "en" and os.path.exists(rp):
+            self.s.update(json.load(open(rp, encoding="utf-8")))
+        self.live = live_codes
+        mp = os.path.join(SRC, "locales", code, "meetily_paths.json")
+        self.meetily_paths = json.load(open(mp)) if os.path.exists(mp) else {}
+
+    def t(self, key, **kw):
+        v = self.ui.get(key, key)
+        for k, val in kw.items():
+            v = v.replace("{" + k + "}", str(val))
+        return v
+
+    def rich(self, key, href=None, **kw):
+        """UI string with {b}..{/b} and {a}..{/a} markers -> HTML."""
+        v = tx(self.t(key, **kw))
+        v = v.replace("{b}", "<strong>").replace("{/b}", "</strong>")
+        if href:
+            v = v.replace("{a}", f'<a class="link" href="{href}" target="_blank" rel="noopener">').replace("{/a}", "</a>")
+        return v
+
+    def date(self, iso):
+        d = dt.date.fromisoformat(iso)
+        return self.t("date_format", month=self.ui["months"][d.month - 1], day=d.day, year=d.year)
+
+    def cat(self, en_name):
+        return self.t("cat." + CAT_ANCHOR[en_name])
+
+    def home(self):
+        return f"{self.prefix}/"
+
+    def blog(self):
+        return f"{self.prefix}/blog/"
+
+    def slug(self, p):
+        if self.code == "en" or not self.m["latin"]:
+            return p["slug"]
+        return self.s.get(f"p{p['post_no']}.slug") or p["slug"]
+
+    def post_url(self, p):
+        return f"{self.prefix}/blog/{self.slug(p)}/"
+
+    def meetily(self, url):
+        u = urlparse(url)
+        if u.netloc not in ("meetily.ai", "www.meetily.ai"):
+            return url
+        path = u.path.rstrip("/") or "/"
+        loc = self.meetily_paths.get(path)
+        return f"https://meetily.ai{loc}" + (f"#{u.fragment}" if u.fragment else "") if loc else url
+
+
+def localize_links(body, L, by_slug):
+    """Point internal links at this language's pages, and meetily.ai links at its localized page if one exists."""
+    if L.code == "en":
+        return body
+
+    def repl(m):
+        url = m.group(1)
+        if url.startswith("http"):
+            return f'href="{esc(L.meetily(html.unescape(url)))}"'
+        if not url.startswith("/") or url.startswith("/assets/") or url.endswith(".xml") or url.endswith(".txt"):
+            return m.group(0)
+        path, _, frag = url.partition("#")
+        frag = f"#{frag}" if frag else ""
+        if path == "/":
+            return f'href="{L.home()}{frag}"'
+        if path == "/blog/":
+            return f'href="{L.blog()}{frag}"'
+        mm = re.match(r"^/blog/([^/]+)/$", path)
+        if mm and mm.group(1) in by_slug:
+            return f'href="{L.post_url(by_slug[mm.group(1)])}{frag}"'
+        return m.group(0)
+    return re.sub(r'href="([^"]+)"', repl, body)
+
+
+def tr_field(L, p, key, en_value):
+    if L.code == "en":
+        return en_value
+    return L.s.get(f"p{p['post_no']}.{key}", en_value)
+
+
+def tr_inline(L, sid, en_html):
+    """Translate a short HTML string (FAQ answer) that was exported as one segment."""
+    if L.code == "en" or sid not in L.s:
+        return en_html
+    wrapped = f"<p>{en_html}</p>"
+    segs = i18n.segments(wrapped, "x")
+    segs = [s for s in segs if not s[3].get("attr")]
+    if not segs:
+        return en_html
+    sid0 = segs[0][0]
+    out = i18n.inject(wrapped, segs[:1], {sid0: L.s[sid]}, errors)
+    return out[3:-4]
+
+
+def tr_body(L, prefix, body):
+    if L.code == "en":
+        return body
+    segs = i18n.segments(body, prefix)
+    return i18n.inject(body, segs, L.s, errors)
+
+
+def localized_post(L, p):
+    """Return a dict with the post's fields in language L."""
+    n = p["post_no"]
+    q = dict(p)
+    for k in ("title", "seo_title", "description", "dek", "cover_title", "cover_sub"):
+        q[k] = tr_field(L, p, k, p[k])
+    q["takeaways"] = [tr_field(L, p, f"tk.{i + 1}", t) for i, t in enumerate(p["takeaways"])]
+    q["faq"] = [{"q": tr_field(L, p, f"faq.{i + 1}.q", f["q"]),
+                 "a": tr_inline(L, f"p{n}.faq.{i + 1}.a", f["a"])} for i, f in enumerate(p["faq"])]
+    q["body"] = tr_body(L, f"p{n}", p["body"])
+    q["region"] = L.s.get(f"p{n}.region.html", "") if L.code != "en" else ""
+    q["url"] = L.post_url(p)
+    return q
 
 
 # ---------------------------------------------------------------- layout pieces
 
-def header(on_home=False, current=None):
+def alternates(kind, p=None, langs=None):
+    """{code: absolute url} for every live language version of a page."""
+    out = {}
+    for L in langs:
+        if kind == "home":
+            out[L.code] = SITE + L.home()
+        elif kind == "blog":
+            out[L.code] = SITE + L.blog()
+        elif kind == "post":
+            out[L.code] = SITE + L.post_url(p)
+    return out
+
+
+def lang_switch(L, alts):
+    if len(alts) < 2:
+        return ""
+    items = "".join(f'<li><a href="{alts[c][len(SITE):]}" hreflang="{LANGS[c]["html"]}" lang="{LANGS[c]["html"]}" data-lang="{c}"{" aria-current=\"true\"" if c == L.code else ""}>{LANGS[c]["name"]}</a></li>'
+                    for c in LANGS if c in alts)
+    return (f'<details class="lang-switch"><summary aria-label="{esc(L.t("lang.label"))}: {esc(L.m["name"])}">'
+            f'<span aria-hidden="true">🌐</span> <span class="ls-name">{esc(L.m["name"])}</span><span class="ls-code" aria-hidden="true">{L.code.upper()}</span></summary><ul>{items}</ul></details>')
+
+
+def suggest_script(L, alts, all_langs):
+    """Thin bar suggesting the reader's browser language. Written synchronously before the page renders (no layout shift)."""
+    if len(alts) < 2:
+        return ""
+    data = {c: [alts[c][len(SITE):], by.t("lang.suggest"), by.t("lang.suggest_go"), by.t("lang.dismiss"), LANGS[c]["dir"]]
+            for c, by in ((x.code, x) for x in all_langs) if c in alts and c != L.code}
+    js = ("(function(){try{var ls=localStorage;if(ls.getItem('langPick')||ls.getItem('langSeen'))return;"
+          f"var cur='{L.code}',alts={json.dumps(data, ensure_ascii=False)};"
+          "var bl=(navigator.languages||[navigator.language||'']).map(function(x){return (x||'').slice(0,2).toLowerCase()});"
+          "for(var i=0;i<bl.length;i++){if(bl[i]===cur)return;var a=alts[bl[i]];if(a){ls.setItem('langSeen','1');"
+          "var s=document.currentScript,e=function(t){return t.replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})};"
+          "s.insertAdjacentHTML('afterend','<div class=\"lang-bar\" role=\"region\" aria-label=\"'+e(a[1])+'\" lang=\"'+bl[i]+'\" dir=\"'+a[4]+'\"><span>'+e(a[1])+'</span> "
+          "<a href=\"'+e(a[0])+'\" data-lang=\"'+bl[i]+'\">'+e(a[2])+'</a><button type=\"button\" aria-label=\"'+e(a[3])+'\" onclick=\"localStorage.setItem(\\'langPick\\',\\'1\\');this.parentNode.remove()\">✕</button></div>');return}}}catch(x){}})();"
+          "document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-lang]');if(t)try{localStorage.setItem('langPick','1')}catch(x){}"
+          "document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(ev.target))d.removeAttribute('open')})});"
+          "document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus()})});")
+    return f"<script>{js}</script>"
+
+
+def header(L, alts, on_home=False, current=None):
     links = []
-    for label, anchor in NAV[:4]:
-        href = f"#{anchor}" if on_home else f"/#{anchor}"
-        links.append(f'<a href="{href}">{label}</a>')
+    for anchor in NAV:
+        href = f"#{anchor}" if on_home else f"{L.home()}#{anchor}"
+        links.append(f'<a href="{href}">{tx(L.t("nav." + anchor))}</a>')
     cur = ' aria-current="page"' if current == "blog" else ""
-    links.append(f'<a class="keep" href="/blog/"{cur}>Guides</a>')
-    links.append(f'<a href="{"#faq" if on_home else "/#faq"}">FAQ</a>')
-    return f'''<a class="skip" href="#main">Skip to content</a>
+    links.append(f'<a class="keep" href="{L.blog()}"{cur}>{tx(L.t("nav.guides"))}</a>')
+    links.append(f'<a href="{"#faq" if on_home else L.home() + "#faq"}">{tx(L.t("nav.faq"))}</a>')
+    return f'''<a class="skip" href="#main">{tx(L.t("skip"))}</a>
 <header class="wrap nav">
-  <a class="brand" href="/" aria-label="{SITE_NAME} home"><img class="mark" src="{LOGO}" alt="" width="34" height="34"> meetily <span class="brand-sub">enterprise guide</span></a>
-  <nav class="navlinks" aria-label="Main navigation">
-    {"".join(links)}
-    <a class="btn small" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Talk to Meetily ↗</a>
+  <a class="brand" href="{L.home()}" aria-label="{esc(L.t("home_aria"))}"><img class="mark" src="{LOGO}" alt="" width="34" height="34"> meetily <span class="brand-sub">{tx(L.t("brand_sub"))}</span></a>
+  <nav class="navlinks" aria-label="{esc(L.t("main_nav"))}">
+    {"".join(links)}{lang_switch(L, alts)}
+    <a class="btn small" href="{esc(L.meetily("https://meetily.ai/enterprise"))}" target="_blank" rel="noopener">{tx(L.t("cta.talk"))}</a>
   </nav>
 </header>'''
 
 
-def footer():
-    cats = "".join(f'<li><a href="/blog/#{c[1]}">{c[0]}</a></li>' for c in CATEGORIES)
+def footer(L, alts):
+    cats = "".join(f'<li><a href="{L.blog()}#{a}">{tx(L.t("cat." + a))}</a></li>' for _, a in CATEGORIES)
+    langs = ""
+    if len(alts) > 1:
+        langs = (f'<div><h2>{tx(L.t("footer.languages"))}</h2><ul>' +
+                 "".join(f'<li><a href="{alts[c][len(SITE):]}" hreflang="{LANGS[c]["html"]}" lang="{LANGS[c]["html"]}" data-lang="{c}">{LANGS[c]["name"]}</a></li>' for c in LANGS if c in alts) +
+                 "</ul></div>")
+    mu = L.meetily
     return f'''<div class="footer-wrap"><footer class="wrap footer full">
  <div class="footer-cols">
-  <div><h2>Guides</h2><ul><li><a href="/blog/">All guides</a></li>{cats}</ul></div>
-  <div><h2>This page</h2><ul><li><a href="/#compare">Comparison</a></li><li><a href="/#pilot">30-day pilot</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/feed.xml">RSS feed</a></li></ul></div>
-  <div><h2>Official Meetily</h2><ul><li><a href="https://meetily.ai/" target="_blank" rel="noopener">Meetily website ↗</a></li><li><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise ↗</a></li><li><a href="https://meetily.ai/pricing" target="_blank" rel="noopener">Pricing ↗</a></li><li><a href="https://meetily.ai/security" target="_blank" rel="noopener">Security ↗</a></li><li><a href="https://meetily.ai/privacy" target="_blank" rel="noopener">Privacy ↗</a></li></ul></div>
+  <div><h2>{tx(L.t("footer.guides"))}</h2><ul><li><a href="{L.blog()}">{tx(L.t("footer.all_guides"))}</a></li>{cats}</ul></div>
+  <div><h2>{tx(L.t("footer.this_site"))}</h2><ul><li><a href="{L.home()}#compare">{tx(L.t("footer.comparison"))}</a></li><li><a href="{L.home()}#pilot">{tx(L.t("footer.pilot"))}</a></li><li><a href="{L.home()}#faq">{tx(L.t("nav.faq"))}</a></li><li><a href="{L.prefix}/feed.xml">{tx(L.t("footer.rss"))}</a></li></ul></div>
+  <div><h2>{tx(L.t("footer.official"))}</h2><ul><li><a href="{esc(mu("https://meetily.ai/"))}" target="_blank" rel="noopener">{tx(L.t("footer.website"))}</a></li><li><a href="{esc(mu("https://meetily.ai/enterprise"))}" target="_blank" rel="noopener">{tx(L.t("footer.enterprise"))}</a></li><li><a href="{esc(mu("https://meetily.ai/pricing"))}" target="_blank" rel="noopener">{tx(L.t("footer.pricing"))}</a></li><li><a href="{esc(mu("https://meetily.ai/security"))}" target="_blank" rel="noopener">{tx(L.t("footer.security"))}</a></li><li><a href="{esc(mu("https://meetily.ai/privacy"))}" target="_blank" rel="noopener">{tx(L.t("footer.privacy"))}</a></li></ul></div>
+  {langs}
  </div>
- <p class="footer-note"><strong>About this site.</strong> {SITE_NAME} is an unofficial resource, not the official Meetily website. It is maintained by a member of the Meetily team, so read comparisons with that in mind. Facts about other products come from their public documentation and court records, with the date each was checked. Licensing, pricing, contracts and SLAs are handled only on <a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai</a>. Product names belong to their owners.</p>
- <span style="font-size:.8rem;color:#7d7491">© 2026 {SITE_NAME}</span>
+ <p class="footer-note">{L.rich("footer.about", href=esc(mu("https://meetily.ai/enterprise")))}</p>
+ <span style="font-size:.8rem;color:#6e6585">{tx(L.t("footer.copyright"))}</span>
 </footer></div>'''
 
 
@@ -168,23 +384,29 @@ def iso(d):
     return d if "T" in d else d + "T09:00:00+00:00"
 
 
-def head(title, description, canonical, og_image, og_type="website", extra="", schema=None, robots="index,follow,max-image-preview:large"):
+def head(L, title, description, canonical, og_image, alts, og_type="website", extra="", schema=None, robots="index,follow,max-image-preview:large"):
     ld = ""
     if schema:
         ld = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False, separators=(",", ":")) + "</script>"
+    hreflang = ""
+    if len(alts) > 1:
+        hreflang = "".join(f'<link rel="alternate" hreflang="{LANGS[c]["html"]}" href="{u}">\n' for c, u in alts.items())
+        hreflang += f'<link rel="alternate" hreflang="x-default" href="{alts["en"]}">\n'
+        hreflang += "".join(f'<meta property="og:locale:alternate" content="{LANGS[c]["og"]}">\n' for c in alts if c != L.code)
+    site_name = L.t("site_name")
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="{L.m["html"]}"{' dir="rtl"' if L.m["dir"] == "rtl" else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{canonical}">
-<meta name="robots" content="{robots}">
+{hreflang}<meta name="robots" content="{robots}">
 <link rel="icon" type="image/png" sizes="1024x1024" href="{LOGO}">
 <link rel="apple-touch-icon" href="{LOGO}">
-<link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE}/feed.xml">
-<meta property="og:site_name" content="{SITE_NAME}">
+<link rel="alternate" type="application/rss+xml" title="{esc(site_name)}" href="{SITE}{L.prefix}/feed.xml">
+<meta property="og:site_name" content="{esc(site_name)}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -194,7 +416,7 @@ def head(title, description, canonical, og_image, og_type="website", extra="", s
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(title)}">
 <meta name="twitter:image:alt" content="{esc(title)}">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{L.m["og"]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
@@ -204,8 +426,13 @@ def head(title, description, canonical, og_image, og_type="website", extra="", s
 </head>'''
 
 
-def org_node():
-    return {"@type": "Organization", "@id": f"{SITE}/#org", "name": SITE_NAME, "url": f"{SITE}/",
+def body_open(L, alts, all_langs):
+    js = suggest_script(L, alts, all_langs)
+    return "<body>" + (f"\n{js}" if js else "")
+
+
+def org_node(L):
+    return {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Meetily Enterprise Guide", "url": f"{SITE}/",
             "logo": {"@type": "ImageObject", "url": LOGO, "width": 1024, "height": 1024}}
 
 
@@ -217,10 +444,15 @@ def meetily_node():
             "publisher": {"@type": "Organization", "name": "Zackriya Solutions", "url": "https://www.zackriya.com/"}}
 
 
-def post_card(p, heading="h3"):
-    return f'''<a class="post-card" href="/blog/{p["slug"]}/">
- <img src="/assets/img/covers/{p["slug"]}-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
- <div class="pc-body"><span class="pc-cat">{esc(p["category"])}</span><{heading}>{esc(p["title"])}</{heading}><p>{esc(p["dek"])}</p></div>
+def cover_path(L, slug, variant=""):
+    sub = "" if L.code == "en" else f"{L.code}/"
+    return f"/assets/img/covers/{sub}{slug}{variant}"
+
+
+def post_card(L, q, heading="h3"):
+    return f'''<a class="post-card" href="{q["url"]}">
+ <img src="{cover_path(L, q["slug"], "-600.webp")}" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">{tx(L.cat(q["category"]))}</span><{heading}>{esc(q["title"])}</{heading}><p>{esc(q["dek"])}</p></div>
 </a>'''
 
 
@@ -242,7 +474,7 @@ def load_posts():
                 errors.append(f"{fn}: missing meta field {k}")
         if meta.get("slug") + ".html" != fn:
             errors.append(f"{fn}: slug {meta.get('slug')} does not match filename")
-        if meta.get("category") not in [c[0] for c in CATEGORIES]:
+        if meta.get("category") not in CAT_ANCHOR:
             errors.append(f"{fn}: unknown category {meta.get('category')}")
         meta["body"] = body
         posts.append(meta)
@@ -289,188 +521,232 @@ def validate_post(p, slugs):
         errors.append(f"{fn}: forbidden claim '{m}' (deprecated Meetily option)")
 
 
-def render_post(p, by_slug):
+def render_post(L, p, by_slug, langs, all_langs):
     slug = p["slug"]
-    url = f"{SITE}/blog/{slug}/"
-    body, toc = add_heading_ids(p["body"])
-    body = fix_links(body, slug)
-    words = word_count(body)
+    q = localized_post(L, p)
+    url = SITE + q["url"]
+    en_ids = None if L.code == "en" else heading_ids(p["body"])
+    body, toc = add_heading_ids(q["body"], en_ids)
+    body = localize_links(fix_links(body, slug), L, by_slug)
+    words = word_count(body, L.code)
     minutes = max(3, round(words / 230))
-    p["words"], p["minutes"] = words, minutes
-    cover_jpg = f"{SITE}/assets/img/covers/{slug}.jpg"
+    p.setdefault("words_by_lang", {})[L.code] = words
+    if L.code == "en":
+        p["words"], p["minutes"] = words, minutes
+    cover_jpg = SITE + cover_path(L, slug, ".jpg")
+    alts = alternates("post", p, langs)
 
-    takeaways = "".join(f"<li>{esc(t)}</li>" for t in p["takeaways"])
+    takeaways = "".join(f"<li>{esc(t)}</li>" for t in q["takeaways"])
     toc_items = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc)
-    toc_items += '<li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li>'
-    faq_html = "".join(f"<details><summary>{esc(f['q'])}</summary><p>{fix_links(f['a'], slug)}</p></details>" for f in p["faq"])
+    toc_items += f'<li><a href="#faq">{tx(L.t("post.faq_short"))}</a></li><li><a href="#sources">{tx(L.t("post.sources"))}</a></li>'
+    faq_html = "".join(f"<details><summary>{esc(f['q'])}</summary><p>{localize_links(fix_links(f['a'], slug), L, by_slug)}</p></details>" for f in q["faq"])
     src_items = []
     for s in sorted(p["sources"], key=lambda s: s["id"]):
         host = urlparse(s["url"]).netloc.lower()
         rel = "nofollow noopener" if (s.get("competitor") or is_competitor(host)) and host not in MEETILY_HOSTS else "noopener"
         date = f", {esc(s['date'])}" if s.get("date") else ""
-        src_items.append(f'<li id="src-{s["id"]}">{esc(s["publisher"])}, <a href="{esc(s["url"])}" target="_blank" rel="{rel}">{esc(s["title"])}</a>{date}. Accessed {fmt_date(s.get("accessed", TODAY))}.</li>')
-    related = "".join(post_card(by_slug[r]) for r in p["related"] if r in by_slug)
+        src_items.append(f'<li id="src-{s["id"]}">{esc(s["publisher"])}, <a href="{esc(s["url"])}" target="_blank" rel="{rel}">{esc(s["title"])}</a>{date}. {tx(L.t("post.accessed", date=L.date(s.get("accessed", TODAY))))}</li>')
+    related = "".join(post_card(L, localized_post(L, by_slug[r])) for r in p["related"] if r in by_slug)
 
     faq_ld = {"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
-        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", f["a"])}}
-        for f in p["faq"]]}
+        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", f["a"]))}}
+        for f in q["faq"]]}
     schema = {"@context": "https://schema.org", "@graph": [
-        {"@type": "BlogPosting", "@id": f"{url}#article", "headline": p["title"], "description": p["description"],
+        {"@type": "BlogPosting", "@id": f"{url}#article", "headline": q["title"], "description": q["description"],
          "image": {"@type": "ImageObject", "url": cover_jpg, "width": 1200, "height": 630},
-         "datePublished": iso(p["published"]), "dateModified": iso(p["updated"]), "inLanguage": "en-US",
+         "datePublished": iso(p["published"]), "dateModified": iso(p["updated"]), "inLanguage": L.m["schema"],
          "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"},
-         "mainEntityOfPage": url, "url": url, "articleSection": p["category"], "wordCount": words,
-         "keywords": ", ".join([p["primary_keyword"]] + p.get("secondary_keywords", [])),
-         "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#website", "name": SITE_NAME, "url": f"{SITE}/"},
+         "mainEntityOfPage": url, "url": url, "articleSection": L.cat(p["category"]), "wordCount": words,
+         "keywords": ", ".join([tr_field(L, p, "kw", p["primary_keyword"])] + (p.get("secondary_keywords", []) if L.code == "en" else [])),
+         "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Meetily Enterprise Guide", "url": f"{SITE}/"},
          "citation": [s["url"] for s in p["sources"]]},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
-            {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"{SITE}/blog/"},
-            {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]},
-        faq_ld, org_node()]}
+            {"@type": "ListItem", "position": 1, "name": L.t("crumb.home"), "item": SITE + L.home()},
+            {"@type": "ListItem", "position": 2, "name": L.t("crumb.guides"), "item": SITE + L.blog()},
+            {"@type": "ListItem", "position": 3, "name": q["title"], "item": url}]},
+        faq_ld, org_node(L)]}
+    if L.code != "en":
+        schema["@graph"][0]["translationOfWork"] = {"@id": f"{SITE}/blog/{slug}/#article"}
     extra = (f'<meta property="article:published_time" content="{iso(p["published"])}">\n'
              f'<meta property="article:modified_time" content="{iso(p["updated"])}">\n'
-             f'<meta property="article:section" content="{esc(p["category"])}">\n'
-             f'<link rel="preload" as="image" href="/assets/img/covers/{slug}.webp" imagesrcset="/assets/img/covers/{slug}-600.webp 600w, /assets/img/covers/{slug}.webp 1200w" imagesizes="(max-width: 860px) 100vw, 860px" fetchpriority="high">\n')
+             f'<meta property="article:section" content="{esc(L.cat(p["category"]))}">\n'
+             f'<link rel="preload" as="image" href="{cover_path(L, slug, ".webp")}" imagesrcset="{cover_path(L, slug, "-600.webp")} 600w, {cover_path(L, slug, ".webp")} 1200w" imagesizes="(max-width: 860px) 100vw, 860px" fetchpriority="high">\n')
     updated = ""
     if p["updated"] != p["published"]:
-        updated = f'<span>Updated <time datetime="{p["updated"]}">{fmt_date(p["updated"])}</time></span>'
-    page = head(p["seo_title"], p["description"], url, cover_jpg, "article", extra, schema) + f'''
-<body>
-{header(current="blog")}
+        updated = f'<span>{tx(L.t("post.updated"))} <time datetime="{p["updated"]}">{L.date(p["updated"])}</time></span>'
+    notes = ""
+    if L.code != "en":
+        tn = L.t("post.translated_note")
+        us = L.t("post.us_note") if p.get("us_focus") else ""
+        bits = [x for x in (us, tn) if x]
+        if bits:
+            notes = '<div class="callout lang-note"><p>' + " ".join(esc(b) for b in bits) + "</p></div>"
+    region = f'<aside class="region-box" aria-labelledby="region-h">{q["region"]}</aside>' if q["region"] else ""
+    page = head(L, q["seo_title"], q["description"], url, cover_jpg, alts, "article", extra, schema) + f'''
+{body_open(L, alts, all_langs)}
+{header(L, alts, current="blog")}
 <main id="main">
 <div class="wrap">
- <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li><a href="/blog/#{dict((c[0], c[1]) for c in CATEGORIES)[p["category"]]}">{esc(p["category"])}</a></li></ol></nav>
+ <nav class="crumbs" aria-label="{esc(L.t("crumb.aria"))}"><ol><li><a href="{L.home()}">{tx(L.t("crumb.home"))}</a></li><li><a href="{L.blog()}">{tx(L.t("crumb.guides"))}</a></li><li><a href="{L.blog()}#{CAT_ANCHOR[p["category"]]}">{tx(L.cat(p["category"]))}</a></li></ol></nav>
  <header class="post-head">
-  <div class="kicker">{esc(p["category"])}</div>
-  <h1>{esc(p["title"])}</h1>
-  <p class="dek">{esc(p["dek"])}</p>
-  <div class="post-meta"><span>By the {SITE_NAME} editors</span><span>Published <time datetime="{p["published"]}">{fmt_date(p["published"])}</time></span>{updated}<span>{minutes} min read</span><span>{len(p["sources"])} sources</span></div>
+  <div class="kicker">{tx(L.cat(p["category"]))}</div>
+  <h1>{esc(q["title"])}</h1>
+  <p class="dek">{esc(q["dek"])}</p>
+  <div class="post-meta"><span>{tx(L.t("post.by"))}</span><span>{tx(L.t("post.published"))} <time datetime="{p["published"]}">{L.date(p["published"])}</time></span>{updated}<span>{tx(L.t("post.min_read", n=minutes))}</span><span>{tx(L.t("post.sources_count", n=len(p["sources"])))}</span></div>
  </header>
- <figure class="cover"><img src="/assets/img/covers/{slug}.webp" srcset="/assets/img/covers/{slug}-600.webp 600w, /assets/img/covers/{slug}.webp 1200w" sizes="(max-width: 860px) 100vw, 860px" alt="Cover: {esc(p["cover_title"])}" width="1200" height="630" fetchpriority="high" decoding="async"></figure>
+ <figure class="cover"><img src="{cover_path(L, slug, ".webp")}" srcset="{cover_path(L, slug, "-600.webp")} 600w, {cover_path(L, slug, ".webp")} 1200w" sizes="(max-width: 860px) 100vw, 860px" alt="{esc(L.t("post.cover_alt", title=q["cover_title"]))}" width="1200" height="630" fetchpriority="high" decoding="async"></figure>
  <div class="post-layout">
   <article class="prose">
-   <section class="takeaways" aria-labelledby="kt"><h2 id="kt">Key takeaways</h2><ul>{takeaways}</ul></section>
-   <details class="toc-mobile"><summary>On this page</summary><ol>{toc_items}</ol></details>
+   <section class="takeaways" aria-labelledby="kt"><h2 id="kt">{tx(L.t("post.takeaways"))}</h2><ul>{takeaways}</ul></section>
+   <details class="toc-mobile"><summary>{tx(L.t("post.on_this_page"))}</summary><ol>{toc_items}</ol></details>
+   {notes}
    {body}
-   <section class="post-section" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><div class="faq">{faq_html}</div></section>
-   <section class="post-section sources" aria-labelledby="sources"><h2 id="sources">Sources</h2><ol>{"".join(src_items)}</ol></section>
-   <section class="post-section"><p class="disclosure"><strong>Disclosure.</strong> This guide is published on an unofficial site maintained by a member of the Meetily team. Facts about other products come from their own public pages, checked on the dates shown in the sources. If something has changed, the vendor's current documentation wins.</p></section>
+   {region}
+   <section class="post-section" aria-labelledby="faq"><h2 id="faq">{tx(L.t("post.faq"))}</h2><div class="faq">{faq_html}</div></section>
+   <section class="post-section sources" aria-labelledby="sources"><h2 id="sources">{tx(L.t("post.sources"))}</h2><ol>{"".join(src_items)}</ol></section>
+   <section class="post-section"><p class="disclosure">{L.rich("post.disclosure")}</p></section>
   </article>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ol>{toc_items}</ol></aside>
+  <aside class="toc" aria-label="{esc(L.t("post.on_this_page"))}"><h2>{tx(L.t("post.on_this_page"))}</h2><ol>{toc_items}</ol></aside>
  </div>
 </div>
-<section class="wrap related" aria-labelledby="rel"><h2 id="rel">Related guides</h2><div class="post-grid">{related}</div></section>
-<section class="section"><div class="wrap"><div class="cta"><div class="eyebrow" style="background:#ffffff12;border-color:#66558d;color:#e2d9ff">MEETILY ENTERPRISE</div><h2>Meeting notes without a bot, on infrastructure you control.</h2><p>Meetily records on each user's computer and can run fully inside your network. Talk to the Meetily team about a self-hosted pilot, or try the free Community Edition first.</p><div class="cta-links"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Scope an Enterprise pilot ↗</a><a class="btn secondary" href="https://meetily.ai/downloads" target="_blank" rel="noopener">Download Community (free) ↗</a></div></div></div></section>
+<section class="wrap related" aria-labelledby="rel"><h2 id="rel">{tx(L.t("post.related"))}</h2><div class="post-grid">{related}</div></section>
+<section class="section"><div class="wrap"><div class="cta"><div class="eyebrow" style="background:#ffffff12;border-color:#66558d;color:#e2d9ff">{tx(L.t("cta.post.eyebrow"))}</div><h2>{tx(L.t("cta.post.h"))}</h2><p>{tx(L.t("cta.post.p"))}</p><div class="cta-links"><a class="btn" href="{esc(L.meetily("https://meetily.ai/enterprise"))}" target="_blank" rel="noopener">{tx(L.t("cta.post.pilot"))}</a><a class="btn secondary" href="{esc(L.meetily("https://meetily.ai/downloads"))}" target="_blank" rel="noopener">{tx(L.t("cta.download"))}</a></div></div></div></section>
 </main>
-{footer()}
+{footer(L, alts)}
 </body>
 </html>
 '''
-    write(f"blog/{slug}/index.html", page)
+    write(q["url"].lstrip("/") + "index.html", page)
+    return q
 
 
 # ---------------------------------------------------------------- other pages
 
-def render_home(posts):
+def render_home(L, posts, by_slug, langs, all_langs):
     meta, body = parse_fragment(os.path.join(SRC, "pages", "home.html"))
-    featured = [p for p in posts if p["slug"] in meta["featured"]]
-    featured.sort(key=lambda p: meta["featured"].index(p["slug"]))
-    body = body.replace("<!--FEATURED-->", "".join(post_card(p) for p in featured))
-    body = fix_links(body, "home")
-    url = f"{SITE}/"
+    title = meta["title"] if L.code == "en" else L.s.get("home.title", meta["title"])
+    desc = meta["description"] if L.code == "en" else L.s.get("home.description", meta["description"])
+    body = tr_body(L, "home", body)
+    featured = [by_slug[s] for s in meta["featured"] if s in by_slug]
+    body = body.replace("<!--FEATURED-->", "".join(post_card(L, localized_post(L, p)) for p in featured))
+    body = localize_links(fix_links(body, "home"), L, by_slug)
+    url = SITE + L.home()
+    alts = alternates("home", None, langs)
     faq = []
     for q, a in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", body, re.S):
         faq.append({"@type": "Question", "name": html.unescape(re.sub(r"<[^>]+>", "", q)),
                     "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", a)).strip()}})
     schema = {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebSite", "@id": f"{SITE}/#website", "name": SITE_NAME, "url": url, "inLanguage": "en-US",
+        {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Meetily Enterprise Guide", "url": f"{SITE}/", "inLanguage": [LANGS[x.code]["schema"] for x in langs] if len(langs) > 1 else "en-US",
          "publisher": {"@id": f"{SITE}/#org"}, "about": {"@id": f"{SITE}/#meetily"}},
-        {"@type": "WebPage", "@id": f"{url}#webpage", "url": url, "name": meta["title"], "description": meta["description"],
+        {"@type": "WebPage", "@id": f"{url}#webpage", "url": url, "name": title, "description": desc, "inLanguage": L.m["schema"],
          "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#meetily"}, "dateModified": TODAY},
         {"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": faq},
-        org_node(), meetily_node()]}
-    page = head(meta["title"], meta["description"], url, f"{SITE}/assets/img/og-home.jpg", schema=schema) + f'''
-<body>
-{header(on_home=True)}
+        org_node(L), meetily_node()]}
+    if L.code == "en" and len(langs) == 1:
+        del schema["@graph"][1]["inLanguage"]
+    og = f"{SITE}/assets/img/og-home.jpg" if L.code == "en" else f"{SITE}/assets/img/og-home-{L.code}.jpg"
+    page = head(L, title, desc, url, og, alts, schema=schema) + f'''
+{body_open(L, alts, all_langs)}
+{header(L, alts, on_home=True)}
 <main id="main">
 {body}
 </main>
-{footer()}
+{footer(L, alts)}
 </body>
 </html>
 '''
-    write("index.html", page)
+    write(L.home().lstrip("/") + "index.html", page)
 
 
-def render_blog_index(posts):
-    url = f"{SITE}/blog/"
+def render_blog_index(L, posts, by_slug, langs, all_langs):
+    url = SITE + L.blog()
+    alts = alternates("blog", None, langs)
+    loc = [localized_post(L, p) for p in posts]
     blocks = []
-    for name, anchor, desc in CATEGORIES:
-        items = [p for p in posts if p["category"] == name]
+    for name, anchor in CATEGORIES:
+        items = [q for q in loc if q["category"] == name]
         if not items:
             continue
-        blocks.append(f'<section class="cat-block" id="{anchor}" aria-labelledby="h-{anchor}"><h2 id="h-{anchor}">{esc(name)}</h2><p>{esc(desc)}</p><div class="post-grid">{"".join(post_card(p) for p in items)}</div></section>')
-    cats = "".join(f'<a href="#{c[1]}">{c[0]}</a>' for c in CATEGORIES if any(p["category"] == c[0] for p in posts))
-    title = "Guides for evaluating AI meeting note takers | Meetily Enterprise Guide"
-    desc = "Sourced guides for IT, security and compliance teams: removing meeting bots, HIPAA and GDPR checks, lawsuits, on-premise options and fair comparisons."
+        blocks.append(f'<section class="cat-block" id="{anchor}" aria-labelledby="h-{anchor}"><h2 id="h-{anchor}">{tx(L.t("cat." + anchor))}</h2><p>{tx(L.t("catdesc." + anchor))}</p><div class="post-grid">{"".join(post_card(L, q) for q in items)}</div></section>')
+    cats = "".join(f'<a href="#{a}">{tx(L.t("cat." + a))}</a>' for n, a in CATEGORIES if any(p["category"] == n for p in posts))
+    title, desc = L.t("blog.title"), L.t("blog.desc")
     schema = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "@id": f"{url}#page", "url": url, "name": "Guides", "description": desc,
-         "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#website", "name": SITE_NAME, "url": f"{SITE}/"},
+        {"@type": "CollectionPage", "@id": f"{url}#page", "url": url, "name": L.t("crumb.guides"), "description": desc,
+         "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Meetily Enterprise Guide", "url": f"{SITE}/"},
          "mainEntity": {"@type": "ItemList", "itemListElement": [
-             {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/blog/{p['slug']}/", "name": p["title"]} for i, p in enumerate(posts)]}},
+             {"@type": "ListItem", "position": i + 1, "url": SITE + q["url"], "name": q["title"]} for i, q in enumerate(loc)]}},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
-            {"@type": "ListItem", "position": 2, "name": "Guides", "item": url}]},
-        org_node()]}
-    page = head(title, desc, url, f"{SITE}/assets/img/og-home.jpg", schema=schema) + f'''
-<body>
-{header(current="blog")}
+            {"@type": "ListItem", "position": 1, "name": L.t("crumb.home"), "item": SITE + L.home()},
+            {"@type": "ListItem", "position": 2, "name": L.t("crumb.guides"), "item": url}]},
+        org_node(L)]}
+    if L.code != "en":
+        schema["@graph"][0]["inLanguage"] = L.m["schema"]
+    og = f"{SITE}/assets/img/og-home.jpg" if L.code == "en" else f"{SITE}/assets/img/og-home-{L.code}.jpg"
+    page = head(L, title, desc, url, og, alts, schema=schema) + f'''
+{body_open(L, alts, all_langs)}
+{header(L, alts, current="blog")}
 <main id="main">
 <div class="wrap">
- <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Guides</li></ol></nav>
+ <nav class="crumbs" aria-label="{esc(L.t("crumb.aria"))}"><ol><li><a href="{L.home()}">{tx(L.t("crumb.home"))}</a></li><li>{tx(L.t("crumb.guides"))}</li></ol></nav>
  <header class="page-head">
-  <div class="kicker">Guides</div>
-  <h1>Evaluate AI meeting note takers with facts, not badges.</h1>
-  <p>{len(posts)} guides for IT, security, legal and compliance teams. Every vendor fact links to its source and the date we checked it. Competitors are named plainly, including where they are the better fit.</p>
-  <nav class="cat-nav" aria-label="Guide categories">{cats}</nav>
+  <div class="kicker">{tx(L.t("blog.kicker"))}</div>
+  <h1>{tx(L.t("blog.h1"))}</h1>
+  <p>{tx(L.t("blog.intro", n=len(posts)))}</p>
+  <nav class="cat-nav" aria-label="{esc(L.t("blog.cat_nav"))}">{cats}</nav>
  </header>
  {"".join(blocks)}
 </div>
-<section class="section"><div class="wrap"><div class="cta"><h2>Ready to test it on your own network?</h2><p>Meetily Enterprise runs inside your perimeter. Start with the free Community Edition on a few laptops, then scope a pilot.</p><div class="cta-links"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Talk to Meetily ↗</a><a class="btn secondary" href="https://meetily.ai/downloads" target="_blank" rel="noopener">Download Community (free) ↗</a></div></div></div></section>
+<section class="section"><div class="wrap"><div class="cta"><h2>{tx(L.t("cta.blog.h"))}</h2><p>{tx(L.t("cta.blog.p"))}</p><div class="cta-links"><a class="btn" href="{esc(L.meetily("https://meetily.ai/enterprise"))}" target="_blank" rel="noopener">{tx(L.t("cta.talk"))}</a><a class="btn secondary" href="{esc(L.meetily("https://meetily.ai/downloads"))}" target="_blank" rel="noopener">{tx(L.t("cta.download"))}</a></div></div></div></section>
 </main>
-{footer()}
+{footer(L, alts)}
 </body>
 </html>
 '''
-    write("blog/index.html", page)
+    write(L.blog().lstrip("/") + "index.html", page)
 
 
-def render_404():
-    page = head("Page not found | " + SITE_NAME, "This page does not exist. Browse the guides or go back to the home page.",
-                f"{SITE}/404.html", f"{SITE}/assets/img/og-home.jpg", robots="noindex,follow") + f'''
+def render_404(L, langs):
+    alts = {x.code: SITE + x.home() for x in langs}
+    page = head(L, L.t("404.title"), L.t("404.desc"), f"{SITE}/404.html", f"{SITE}/assets/img/og-home.jpg", {}, robots="noindex,follow") + f'''
 <body>
-{header()}
-<main id="main"><div class="wrap notfound"><div class="kicker">404</div><h1>That page isn't here.</h1><p class="dek" style="margin:0 auto 24px">It may have moved. The guides are a good place to start.</p><a class="btn" href="/blog/">Browse all guides</a></div></main>
-{footer()}
+{header(L, alts)}
+<main id="main"><div class="wrap notfound"><div class="kicker">404</div><h1>{tx(L.t("404.h1"))}</h1><p class="dek" style="margin:0 auto 24px">{tx(L.t("404.p"))}</p><a class="btn" href="{L.blog()}">{tx(L.t("404.btn"))}</a></div></main>
+{footer(L, alts)}
 </body>
 </html>
 '''
     write("404.html", page)
 
 
-def render_feeds(posts):
-    def rfc822(iso):
-        return dt.datetime.fromisoformat(iso).strftime("%a, %d %b %Y 09:00:00 +0000")
-    items = "".join(f'''<item><title>{esc(p["title"])}</title><link>{SITE}/blog/{p["slug"]}/</link><guid isPermaLink="true">{SITE}/blog/{p["slug"]}/</guid><pubDate>{rfc822(p["published"])}</pubDate><category>{esc(p["category"])}</category><description>{esc(p["description"])}</description></item>''' for p in posts)
-    write("feed.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{SITE_NAME}</title><link>{SITE}/</link><atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/><description>Sourced guides for evaluating AI meeting note takers in regulated and security-conscious organizations.</description><language>en-us</language><lastBuildDate>{rfc822(TODAY)}</lastBuildDate>{items}</channel></rss>
+def rfc822(iso_date):
+    return dt.datetime.fromisoformat(iso_date).strftime("%a, %d %b %Y 09:00:00 +0000")
+
+
+def render_feed(L, posts):
+    loc = [localized_post(L, p) for p in posts]
+    items = "".join(f'''<item><title>{esc(q["title"])}</title><link>{SITE}{q["url"]}</link><guid isPermaLink="true">{SITE}{q["url"]}</guid><pubDate>{rfc822(q["published"])}</pubDate><category>{tx(L.cat(q["category"]))}</category><description>{esc(q["description"])}</description></item>''' for q in loc)
+    write(f"{L.prefix.lstrip('/')}/feed.xml".lstrip("/"), f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{tx(L.t("site_name"))}</title><link>{SITE}{L.home()}</link><atom:link href="{SITE}{L.prefix}/feed.xml" rel="self" type="application/rss+xml"/><description>{tx(L.t("feed.desc"))}</description><language>{"en-us" if L.code == "en" else L.m["html"].lower()}</language><lastBuildDate>{rfc822(TODAY)}</lastBuildDate>{items}</channel></rss>
 ''')
-    urls = [(f"{SITE}/", TODAY), (f"{SITE}/blog/", TODAY)] + [(f"{SITE}/blog/{p['slug']}/", p["updated"]) for p in posts]
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-          "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
+
+
+def render_site_files(posts, langs):
+    multi = len(langs) > 1
+    ns = ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' if multi else ""
+    entries = []
+    groups = [alternates("home", None, langs), alternates("blog", None, langs)] + [alternates("post", p, langs) for p in posts]
+    dates = [TODAY, TODAY] + [p["updated"] for p in posts]
+    for alts, d in zip(groups, dates):
+        for c, u in alts.items():
+            links = ""
+            if multi:
+                links = "".join(f'<xhtml:link rel="alternate" hreflang="{LANGS[x]["html"]}" href="{v}"/>' for x, v in alts.items())
+                links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{alts["en"]}"/>'
+            entries.append(f"<url><loc>{u}</loc><lastmod>{d}</lastmod>{links}</url>\n")
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"{ns}>\n' + "".join(entries) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    lines = [f"# {SITE_NAME}", "",
+    lines = ["# Meetily Enterprise Guide", "",
              "> Unofficial, source-linked guides for IT, security, legal and compliance teams evaluating AI meeting note takers, "
              "with a focus on Meetily Enterprise (self-hosted, bot-free meeting transcription by Zackriya Solutions). "
              "Maintained by a member of the Meetily team. Official product information: https://meetily.ai/enterprise", "",
@@ -482,7 +758,10 @@ def render_feeds(posts):
              "- Audio stays on the device when transcription runs locally (the default). If a cloud summary provider is chosen with the user's own key, transcript text (not audio) goes to that provider.",
              "", "## Pages", f"- [Home: Meetily Enterprise evaluation guide]({SITE}/): comparison matrix, deployment, consent, pilot plan, FAQ",
              f"- [All guides]({SITE}/blog/)", ""]
-    for name, _, _ in CATEGORIES:
+    if multi:
+        lines += ["## Other languages"] + [f"- [{LANGS[x.code]['name']}]({SITE}{x.home()}): all guides in {LANGS[x.code]['name']}" for x in langs if x.code != "en"] + [""]
+    en = langs[0]
+    for name, anchor in CATEGORIES:
         items = [p for p in posts if p["category"] == name]
         if items:
             lines.append(f"## {name}")
@@ -509,8 +788,8 @@ MOTIFS = {
 }
 
 
-def cover_html(title, sub, label, motif, font):
-    return f'''<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+def cover_html(title, sub, label, motif, font, brand, lang="en", direction="ltr"):
+    return f'''<!DOCTYPE html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><style>
 @font-face{{font-family:InterC;src:url("file://{font}") format("truetype");font-weight:100 900}}
 *{{margin:0;box-sizing:border-box}}
 html,body{{width:1200px;height:630px}}
@@ -526,30 +805,35 @@ p{{margin-top:24px;font-weight:400;font-size:26px;line-height:1.4;letter-spacing
 </style></head><body>
 <div class="pill"><i></i>{esc(label)}</div>
 <div class="text"><h1>{esc(title).replace("-", "&#8209;")}</h1><p>{esc(sub)}</p></div>
-<div class="brand"><b>meetily</b> enterprise guide</div>
+<div class="brand">{brand}</div>
 <div class="card"><svg width="300" height="300" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">{MOTIFS[motif]}</svg></div>
 </body></html>'''
 
 
-def render_cover(name, title, sub, label, motif):
+def render_cover(L, name, title, sub, label, motif):
     font = os.environ.get("COVER_FONT")
     chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
     tmp = os.environ.get("COVER_TMP", "/tmp")
     if motif not in MOTIFS:
         errors.append(f"cover {name}: unknown motif {motif}")
         return
-    src = os.path.join(tmp, f"cover-{name}.html")
-    png = os.path.join(tmp, f"cover-{name}.png")
-    open(src, "w").write(cover_html(title, sub, label, motif, font))
+    tag = f"{L.code}-{name}"
+    src = os.path.join(tmp, f"cover-{tag}.html")
+    png = os.path.join(tmp, f"cover-{tag}.png")
+    open(src, "w").write(cover_html(title, sub, label, motif, font, L.rich("cover.brand").replace("<strong>", "<b>").replace("</strong>", "</b>"),
+                                    L.m["html"], L.m["dir"]))
     subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                     "--window-size=1200,630", f"--screenshot={png}", f"file://{src}"], check=True, capture_output=True)
     out = os.path.join(ROOT, "assets", "img")
-    dest = os.path.join(out, "covers") if name != "og-home" else out
+    if name == "og-home":
+        dest, fname = out, ("og-home" if L.code == "en" else f"og-home-{L.code}")
+    else:
+        dest, fname = os.path.join(out, "covers", *([] if L.code == "en" else [L.code])), name
     os.makedirs(dest, exist_ok=True)
-    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", png, "--out", os.path.join(dest, f"{name}.jpg")], check=True, capture_output=True)
+    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", png, "--out", os.path.join(dest, f"{fname}.jpg")], check=True, capture_output=True)
     if name != "og-home":
-        subprocess.run(["cwebp", "-quiet", "-q", "82", png, "-o", os.path.join(dest, f"{name}.webp")], check=True)
-        subprocess.run(["cwebp", "-quiet", "-q", "80", "-resize", "600", "0", png, "-o", os.path.join(dest, f"{name}-600.webp")], check=True)
+        subprocess.run(["cwebp", "-quiet", "-q", "82", png, "-o", os.path.join(dest, f"{fname}.webp")], check=True)
+        subprocess.run(["cwebp", "-quiet", "-q", "80", "-resize", "600", "0", png, "-o", os.path.join(dest, f"{fname}-600.webp")], check=True)
 
 
 # ---------------------------------------------------------------- main
@@ -561,6 +845,33 @@ def write(rel, content):
         f.write(content)
 
 
+def load_strings(code):
+    """Translated segments for a language, or None if the language is not built yet."""
+    path = os.path.join(SRC, "locales", code, "strings.json")
+    if not os.path.exists(path):
+        return None
+    return json.load(open(path, encoding="utf-8"))
+
+
+def validate_lang(L, posts):
+    """A translated page must cover every English segment and keep slugs a-z."""
+    missing = 0
+    for p in posts:
+        n = p["post_no"]
+        for sid, *_ in i18n.segments(p["body"], f"p{n}"):
+            if sid not in L.s:
+                missing += 1
+        if L.m["latin"]:
+            sl = L.s.get(f"p{n}.slug", "")
+            if sl and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", sl):
+                errors.append(f"{L.code}: slug for p{n} is not plain a-z: {sl!r}")
+    if missing:
+        warnings.append(f"{L.code}: {missing} body segments still in English")
+    slugs = [L.slug(p) for p in posts]
+    if len(set(slugs)) != len(slugs):
+        errors.append(f"{L.code}: duplicate slugs")
+
+
 def main():
     posts = load_posts()
     by_slug = {p["slug"]: p for p in posts}
@@ -569,26 +880,38 @@ def main():
     if errors:
         print("ERRORS:\n  " + "\n  ".join(errors))
         sys.exit(1)
-    for p in posts:
-        render_post(p, by_slug)
-    render_home(posts)
-    render_blog_index(posts)
-    render_404()
-    render_feeds(posts)
-    if "--covers" in sys.argv:
+    live = ["en"] + [c for c in LANGS if c != "en" and load_strings(c) is not None]
+    langs = [Lang(c, load_strings(c) or {}, live) for c in live]
+    for L in langs[1:]:
+        validate_lang(L, posts)
+    for L in langs:
         for p in posts:
-            render_cover(p["slug"], p["cover_title"], p["cover_sub"], f"Guide · {p['category']}", p["cover_motif"])
-        render_cover("og-home", "Meetily Enterprise, evaluated with facts", "Bot-free, self-hosted meeting notes for regulated teams",
-                     "Unofficial evaluation guide", "network")
+            render_post(L, p, by_slug, langs, langs)
+        render_home(L, posts, by_slug, langs, langs)
+        render_blog_index(L, posts, by_slug, langs, langs)
+        render_feed(L, posts)
+    render_404(langs[0], langs)
+    render_site_files(posts, langs)
+    if "--covers" in sys.argv:
+        only = os.environ.get("COVER_LANGS")
+        for L in langs:
+            if only and L.code not in only.split(","):
+                continue
+            for p in posts:
+                q = localized_post(L, p)
+                render_cover(L, p["slug"], q["cover_title"], q["cover_sub"], L.t("cover.label", category=L.cat(p["category"])), p["cover_motif"])
+            render_cover(L, "og-home", L.t("og_home.title"), L.t("og_home.sub"), L.t("og_home.label"), "network")
     # stale output check: blog folders with no source
-    bdir = os.path.join(ROOT, "blog")
-    for d in os.listdir(bdir):
-        if os.path.isdir(os.path.join(bdir, d)) and d not in by_slug:
-            warnings.append(f"blog/{d}/ has no source post (stale output)")
+    for L in langs:
+        bdir = os.path.join(ROOT, L.blog().strip("/"))
+        known = {L.slug(p) for p in posts}
+        for d in os.listdir(bdir):
+            if os.path.isdir(os.path.join(bdir, d)) and d not in known:
+                warnings.append(f"{L.blog()}{d}/ has no source post (stale output)")
     if errors:
         print("ERRORS:\n  " + "\n  ".join(errors))
         sys.exit(1)
-    print(f"Built {len(posts)} posts.")
+    print(f"Built {len(posts)} posts in {len(langs)} language(s): {', '.join(live)}.")
     for p in posts:
         print(f"  {p.get('post_no', '?'):>2} {p['slug']}: {p['words']} words, {len(p['sources'])} sources, {len(p['faq'])} FAQs")
     if warnings:
