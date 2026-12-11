@@ -15,6 +15,7 @@ Key facts about Meetily (checked 10 Dec 2026):
 
 ## Other languages
 - [Español](https://meetilyenterprise.localplayer.dev/es/): all guides in Español
+- [Français](https://meetilyenterprise.localplayer.dev/fr/): all guides in Français
 
 ## IT & Security
 - [How to Block AI Meeting Bots in Teams and Zoom Without Shadow AI](https://meetilyenterprise.localplayer.dev/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/): An admin playbook to block AI meeting bots in Microsoft Teams and Zoom: Entra consent, Teams app and lobby policies, Zoom Marketplace, and a 30-day pilot.
