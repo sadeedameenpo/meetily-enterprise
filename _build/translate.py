@@ -49,6 +49,8 @@ Lines: {count}. Words: about {words:,}.
    No accents (á → a, ñ → n, ç → c). Keep it short and keyword-led.
 6. `kw` lines are the search phrase people type in your language for that page.
 7. Lines starting with `ui.` are buttons, menus and labels. Keep them short.
+   `ui.lang.suggest` and `ui.lang.suggest_go` must name YOUR language ("This page is available in Spanish"):
+   the bar shows them to readers of your language who land on a page in another language.
 8. If a line should stay in English, copy it unchanged.
 
 ---
