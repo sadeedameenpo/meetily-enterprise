@@ -309,4 +309,4 @@ h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;letter-spacing:-.05em;margin
 @media(max-width:480px){.navlinks .btn.small{white-space:nowrap}}
 @media(max-width:430px){.nav .brand{font-size:0;gap:0}.navlinks{gap:10px}.nav .btn.small{padding:8px 10px;font-size:.78rem}}
 .region-box .region-src{margin:8px 0 0;padding-inline-start:20px;font-size:.8rem;color:var(--muted)}
-.region-box .region-src a{overflow-wrap:anywhere}
+.region-box .region-src a{overflow-wrap:anywhere;word-break:break-all}

@@ -49,6 +49,8 @@ Lines: {count}. Words: about {words:,}.
    No accents (á → a, ñ → n, ç → c). Keep it short and keyword-led.
 6. `kw` lines are the search phrase people type in your language for that page.
 7. Lines starting with `ui.` are buttons, menus and labels. Keep them short.
+   `ui.lang.suggest` and `ui.lang.suggest_go` must name YOUR language ("This page is available in Spanish"):
+   the bar shows them to readers of your language who land on a page in another language.
 8. If a line should stay in English, copy it unchanged.
 
 ---
@@ -137,6 +139,23 @@ def check(code, path):
     return tr, probs, missing
 
 
+NBSP = "\u00a0"
+
+
+def typo(code, text):
+    """French typography: no-break space before : ; ! ? and » and after «. Code spans are left alone."""
+    if code != "fr":
+        return text
+    parts = re.split(r"(`[^`]*`)", text)
+    for i in range(0, len(parts), 2):
+        p = re.sub(r" ([:;!?»])", NBSP + r"\1", parts[i])
+        p = re.sub(r"(?<=[\w)])([;!?])(?=\s|$|\{|\[)", NBSP + r"\1", p)
+        p = re.sub(r"« ?", "«" + NBSP, p)
+        p = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", NBSP, p)
+        parts[i] = re.sub(r"(?<!" + NBSP + r")»", NBSP + "»", p)
+    return "".join(parts)
+
+
 def do_import(code, path, write=True):
     tr, probs, missing = check(code, path)
     for p in probs:
@@ -148,6 +167,7 @@ def do_import(code, path, write=True):
         sys.exit(1)
     if not write:
         return
+    tr = {k: (v if k.endswith((".slug", ".kw")) else typo(code, v)) for k, v in tr.items()}
     if not build.LANGS[code]["latin"]:
         tr = {k: v for k, v in tr.items() if not k.endswith(".slug")}
     months = [tr.pop(f"ui.months.{i}", None) for i in range(1, 13)]
@@ -159,7 +179,8 @@ def do_import(code, path, write=True):
     print(f"Wrote {d}/strings.json")
 
 
-COUNTRY_CODES = {"México": "mx", "España": "es", "Colombia": "co", "Argentina": "ar"}
+COUNTRY_CODES = {"México": "mx", "España": "es", "Colombia": "co", "Argentina": "ar",
+                 "France": "fr", "Maroc": "ma", "Côte d'Ivoire": "ci", "Sénégal": "sn"}
 
 
 def regional(code, path):
@@ -201,7 +222,7 @@ def regional(code, path):
         parts = [f'<h2 id="region-h">{h.escape(label)}</h2>']
         for c in countries:
             cc = COUNTRY_CODES.get(c["name"], re.sub(r"[^a-z]", "", c["name"].lower())[:3])
-            text = h.escape(" ".join(c["text"]), quote=False)
+            text = h.escape(typo(code, " ".join(c["text"])), quote=False)
             nums = set(re.findall(r"\[(\d+)\]", text))
             srcnums = {n for n, _ in c["src"]}
             if nums - srcnums:
@@ -209,13 +230,15 @@ def regional(code, path):
             text = re.sub(r"\[(\d+)\]", lambda m: f'<a class="ref" href="#rs-{pid}-{cc}-{m.group(1)}">[{m.group(1)}]</a>', text)
             items = []
             for n, src in c["src"]:
-                um = re.search(r"https?://\S+?(?=,?\s|,?$)", src)
-                url = um.group(0).rstrip(".,") if um else ""
                 body = h.escape(src, quote=False)
-                if url:
-                    eu = h.escape(url)
-                    body = body.replace(eu, f'<a href="{eu}" target="_blank" rel="noopener">{eu}</a>')
-                else:
+
+                def link(m):
+                    url = m.group(0).rstrip(".,;)")
+                    return f'<a href="{url}" target="_blank" rel="noopener">{url}</a>' + m.group(0)[len(url):]
+
+                # one pass, so an archive URL that contains another URL stays one link
+                body, found = re.subn(r"https?://[^\s<]+", link, body)
+                if not found:
                     problems.append(f"{pid} {c['name']} source {n}: no URL")
                 items.append(f'<li id="rs-{pid}-{cc}-{n}">{body}</li>')
             parts.append(f'<h3>{h.escape(c["name"])}</h3><p>{text}</p><ol class="region-src">{"".join(items)}</ol>')

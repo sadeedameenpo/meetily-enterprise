@@ -27,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_build")
 SITE = "https://meetilyenterprise.localplayer.dev"
 LOGO = "https://meetily.ai/icon_512x512@2x.png"
-CSS_VERSION = "20261210b"
+CSS_VERSION = "20261211"
 TODAY = "2026-12-10"
 
 # Order here is the order in the language switcher.
@@ -205,7 +205,8 @@ class Lang:
 
     def date(self, iso):
         d = dt.date.fromisoformat(iso)
-        return self.t("date_format", month=self.ui["months"][d.month - 1], day=d.day, year=d.year)
+        day = "1er" if self.code == "fr" and d.day == 1 else d.day
+        return self.t("date_format", month=self.ui["months"][d.month - 1], day=day, year=d.year)
 
     def cat(self, en_name):
         return self.t("cat." + CAT_ANCHOR[en_name])
