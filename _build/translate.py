@@ -143,7 +143,14 @@ NBSP = "\u00a0"
 
 
 def typo(code, text):
-    """French typography: no-break space before : ; ! ? and » and after «. Code spans are left alone."""
+    """French: no-break space before : ; ! ? and » and after «. Russian: no-break space in thousands
+    and before a dash. Code spans are left alone."""
+    if code == "ru":
+        parts = re.split(r"(`[^`]*`)", text)
+        for i in range(0, len(parts), 2):
+            p = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", NBSP, parts[i])
+            parts[i] = re.sub(r" (?=— )", NBSP, p)
+        return "".join(parts)
     if code != "fr":
         return text
     parts = re.split(r"(`[^`]*`)", text)
@@ -180,7 +187,8 @@ def do_import(code, path, write=True):
 
 
 COUNTRY_CODES = {"México": "mx", "España": "es", "Colombia": "co", "Argentina": "ar",
-                 "France": "fr", "Maroc": "ma", "Côte d'Ivoire": "ci", "Sénégal": "sn"}
+                 "France": "fr", "Maroc": "ma", "Côte d'Ivoire": "ci", "Sénégal": "sn",
+                 "Россия": "ru", "Казахстан": "kz", "Беларусь": "by"}
 
 
 def regional(code, path):
