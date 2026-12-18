@@ -29,6 +29,12 @@ SITE = "https://meetilyenterprise.localplayer.dev"
 LOGO = "https://meetily.ai/icon_512x512@2x.png"
 CSS_VERSION = "20261211"
 TODAY = "2026-12-10"
+ANALYTICS = '''<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VSCQZGR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>'''
 
 # Order here is the order in the language switcher.
 LANGS = {
@@ -423,7 +429,7 @@ def head(L, title, description, canonical, og_image, alts, og_type="website", ex
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{og_image}">
 {extra}<link rel="stylesheet" href="/assets/css/site.css?v={CSS_VERSION}">
-{ld}
+{f"{ld}\n" if ld else ""}{ANALYTICS}
 </head>'''
 
 
