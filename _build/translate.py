@@ -188,7 +188,7 @@ def do_import(code, path, write=True):
 
 COUNTRY_CODES = {"México": "mx", "España": "es", "Colombia": "co", "Argentina": "ar",
                  "France": "fr", "Maroc": "ma", "Côte d'Ivoire": "ci", "Sénégal": "sn",
-                 "Россия": "ru", "Казахстан": "kz", "Беларусь": "by"}
+                 "Россия": "ru", "Казахстан": "kz", "Беларусь": "by", "Türkiye": "tr"}
 
 
 def regional(code, path):

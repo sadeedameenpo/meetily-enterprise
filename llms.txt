@@ -16,6 +16,7 @@ Key facts about Meetily (checked 10 Dec 2026):
 ## Other languages
 - [Español](https://meetilyenterprise.localplayer.dev/es/): all guides in Español
 - [Français](https://meetilyenterprise.localplayer.dev/fr/): all guides in Français
+- [Türkçe](https://meetilyenterprise.localplayer.dev/tr/): all guides in Türkçe
 - [Русский](https://meetilyenterprise.localplayer.dev/ru/): all guides in Русский
 
 ## IT & Security
