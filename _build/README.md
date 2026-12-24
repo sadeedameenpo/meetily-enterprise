@@ -87,7 +87,9 @@ Slugs for Latin-script languages are plain a–z. Other scripts keep the English
 
 `310bfe81e8bde8b438b54fdade8104f8.txt` at the repo root is the IndexNow key. Bing and the other IndexNow engines check it to confirm a URL submission came from this site. Don't delete or rename it. Google doesn't use IndexNow.
 
-After publishing or changing pages, submit only those URLs:
+`.github/workflows/indexnow.yml` does this automatically. When GitHub Pages finishes deploying a commit on `main`, it submits every page whose `index.html` that commit added or changed. To submit the whole sitemap, run the workflow by hand from the Actions tab with **all** ticked.
+
+To submit by hand instead, send only the changed URLs:
 
 ```sh
 curl -s -H "Content-Type: application/json" https://api.indexnow.org/indexnow -d '{
