@@ -1,0 +1,65 @@
+name: IndexNow
+
+# After GitHub Pages finishes deploying a commit on main, tell IndexNow engines
+# (Bing, Yandex, Naver, Seznam and others) which pages changed. Google does not use IndexNow.
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every URL in sitemap.xml, not only changed pages"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+
+      - name: Submit changed pages
+        env:
+          SUBMIT_ALL: ${{ inputs.all && '1' || '' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.request
+
+          host = open("CNAME").read().strip()
+          key = "310bfe81e8bde8b438b54fdade8104f8"
+          base = f"https://{host}"
+
+          if os.environ.get("SUBMIT_ALL"):
+              urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf-8").read())
+          else:
+              changed = subprocess.run(
+                  ["git", "diff", "--name-only", "--diff-filter=AM", "HEAD^1", "HEAD"],
+                  capture_output=True, text=True, check=True).stdout.split()
+              urls = []
+              for path in changed:
+                  if not path.endswith("index.html") or path.startswith(("_", ".")):
+                      continue
+                  urls.append(base + "/" + path[: -len("index.html")])
+
+          urls = sorted(set(urls))
+          print(f"{len(urls)} URL(s) to submit")
+          for u in urls:
+              print(" ", u)
+          if not urls:
+              raise SystemExit(0)
+
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"{base}/{key}.txt",
+                             "urlList": urls[:10000]}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              print("IndexNow replied", r.status)
+          PY
