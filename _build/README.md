@@ -83,6 +83,10 @@ COVER_LANGS=es COVER_FONT=... COVER_TMP=... python3 _build/build.py --covers
 Covers for a language go to `assets/img/covers/<code>/`, and the home card is saved as `assets/img/og-home-<code>.jpg`.
 Slugs for Latin-script languages are plain a–z. Other scripts keep the English slug.
 
+## Search engine verification files
+
+`google5f5b45fc7fc54ba4.html` (Google Search Console) and `yandex_21e99df9c4b3cd9b.html` (Yandex Webmaster) at the repo root prove site ownership. The build doesn't touch them and they stay out of the sitemap. Don't delete or rename them, or the console loses verification.
+
 ## IndexNow
 
 `310bfe81e8bde8b438b54fdade8104f8.txt` at the repo root is the IndexNow key. Bing and the other IndexNow engines check it to confirm a URL submission came from this site. Don't delete or rename it. Google doesn't use IndexNow.
