@@ -587,7 +587,8 @@ def render_post(L, p, by_slug, langs, all_langs):
         us = L.t("post.us_note") if p.get("us_focus") else ""
         bits = [x for x in (us, tn) if x]
         if bits:
-            notes = '<div class="callout lang-note"><p>' + " ".join(esc(b) for b in bits) + "</p></div>"
+            sep = "" if L.code in ("ja", "zh") else " "
+            notes = '<div class="callout lang-note"><p>' + sep.join(esc(b) for b in bits) + "</p></div>"
     region = f'<aside class="region-box" aria-labelledby="region-h">{q["region"]}</aside>' if q["region"] else ""
     page = head(L, q["seo_title"], q["description"], url, cover_jpg, alts, "article", extra, schema) + f'''
 {body_open(L, alts, all_langs)}
@@ -796,6 +797,7 @@ MOTIFS = {
 
 
 def cover_html(title, sub, label, motif, font, brand, lang="en", direction="ltr"):
+    cjk = "h1,p,.pill{letter-spacing:0;word-break:auto-phrase;line-break:strict}h1{line-height:1.25;font-size:54px}" if lang in ("ja", "zh-Hans", "ko") else ""
     return f'''<!DOCTYPE html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><style>
 @font-face{{font-family:InterC;src:url("file://{font}") format("truetype");font-weight:100 900}}
 *{{margin:0;box-sizing:border-box}}
@@ -809,7 +811,7 @@ p{{margin-top:24px;font-weight:400;font-size:26px;line-height:1.4;letter-spacing
 .brand{{position:absolute;left:72px;bottom:56px;font-size:19px;font-weight:500;letter-spacing:-.01em;color:#6b6280}}
 .brand b{{font-weight:600;color:#1f1b3a}}
 .card{{position:absolute;right:70px;top:120px;width:380px;height:390px;background:#ffffffd9;border:1px solid #e6ddf1;border-radius:34px;box-shadow:0 30px 80px #44336c1f;transform:rotate(-2deg);display:flex;align-items:center;justify-content:center}}
-</style></head><body>
+{cjk}</style></head><body>
 <div class="pill"><i></i>{esc(label)}</div>
 <div class="text"><h1>{esc(title).replace("-", "&#8209;")}</h1><p>{esc(sub)}</p></div>
 <div class="brand">{brand}</div>
