@@ -799,11 +799,17 @@ MOTIFS = {
 
 def cover_html(title, sub, label, motif, font, brand, lang="en", direction="ltr"):
     cjk = "h1,p,.pill{letter-spacing:0;word-break:auto-phrase;line-break:strict}h1{line-height:1.25;font-size:54px}" if lang in ("ja", "zh-Hans", "ko") else ""
+    if direction == "rtl":
+        cjk += ("*{letter-spacing:0!important}h1{line-height:1.35;font-size:56px}p{line-height:1.6}"
+                ".pill,.text,.brand{left:auto;right:72px}.card{right:auto;left:70px;transform:rotate(2deg)}"
+                "body{background:radial-gradient(circle at 14% 8%,#e5d9ff 0,transparent 34%),linear-gradient(215deg,#eae2f8 0%,#f8f4fc 55%,#d9f6ed 100%)}")
+    extra = os.environ.get("COVER_FONT_EXTRA")
+    face2 = f'@font-face{{font-family:CoverX;src:url("file://{extra}") format("truetype");font-weight:100 900}}' if extra else ""
     return f'''<!DOCTYPE html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><style>
-@font-face{{font-family:InterC;src:url("file://{font}") format("truetype");font-weight:100 900}}
+@font-face{{font-family:InterC;src:url("file://{font}") format("truetype");font-weight:100 900}}{face2}
 *{{margin:0;box-sizing:border-box}}
 html,body{{width:1200px;height:630px}}
-body{{font-family:InterC,sans-serif;background:radial-gradient(circle at 86% 8%,#e5d9ff 0,transparent 34%),linear-gradient(145deg,#eae2f8 0%,#f8f4fc 55%,#d9f6ed 100%);position:relative;overflow:hidden;color:#1f1b3a}}
+body{{font-family:InterC,CoverX,sans-serif;background:radial-gradient(circle at 86% 8%,#e5d9ff 0,transparent 34%),linear-gradient(145deg,#eae2f8 0%,#f8f4fc 55%,#d9f6ed 100%);position:relative;overflow:hidden;color:#1f1b3a}}
 .pill{{position:absolute;left:72px;top:64px;display:inline-flex;align-items:center;gap:10px;border:1px solid #ddd2f3;background:#ffffffb3;padding:9px 16px;border-radius:999px;font-size:17px;font-weight:500;letter-spacing:.06em;color:#57418f;text-transform:uppercase}}
 .pill i{{width:9px;height:9px;border-radius:50%;background:#26b995;display:block}}
 .text{{position:absolute;left:72px;top:150px;width:650px}}
