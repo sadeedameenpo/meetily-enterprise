@@ -87,6 +87,8 @@ Slugs for Latin-script languages are plain a–z. Other scripts keep the English
 
 `google5f5b45fc7fc54ba4.html` (Google Search Console) and `yandex_21e99df9c4b3cd9b.html` (Yandex Webmaster) at the repo root prove site ownership. The build doesn't touch them and they stay out of the sitemap. Don't delete or rename them, or the console loses verification.
 
+Bing Webmaster Tools is verified by the `msvalidate.01` meta tag in the page head template in `build.py`. It goes out on every page. Don't remove it, or Bing loses verification.
+
 ## IndexNow
 
 `310bfe81e8bde8b438b54fdade8104f8.txt` at the repo root is the IndexNow key. Bing and the other IndexNow engines check it to confirm a URL submission came from this site. Don't delete or rename it. Google doesn't use IndexNow.
