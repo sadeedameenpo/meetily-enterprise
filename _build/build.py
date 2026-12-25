@@ -406,6 +406,7 @@ def head(L, title, description, canonical, og_image, alts, og_type="website", ex
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="7FED7220EB9FE6A7B2532850C0921B28">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{canonical}">
