@@ -81,6 +81,7 @@ COVER_LANGS=es COVER_FONT=... COVER_TMP=... python3 _build/build.py --covers
 ```
 
 Covers for a language go to `assets/img/covers/<code>/`, and the home card is saved as `assets/img/og-home-<code>.jpg`.
+For a script Inter doesn't cover, add `COVER_FONT_EXTRA=<font.ttf>` (e.g. Noto Sans Arabic): Inter draws the Latin text and the extra font the rest. Right-to-left languages get a mirrored layout.
 Slugs for Latin-script languages are plain a–z. Other scripts keep the English slug.
 
 ## Search engine verification files
