@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI議事録のセキュリティ審査チェックリスト：12項目・30日</title>
+<meta name="description" content="AI議事録ツールのセキュリティ審査に使える12項目のチェックリストです。そのまま使える30日間のパイロット導入計画書と、macOSとWindowsのコマンドで行う5分のネットワークテストも紹介します。">
+<link rel="canonical" href="https://meetilyenterprise.localplayer.dev/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<link rel="alternate" hreflang="en" href="https://meetilyenterprise.localplayer.dev/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<link rel="alternate" hreflang="es" href="https://meetilyenterprise.localplayer.dev/es/blog/revision-seguridad-asistente-notas-ia-lista-verificacion/">
+<link rel="alternate" hreflang="fr" href="https://meetilyenterprise.localplayer.dev/fr/blog/securite-outil-prise-de-notes-ia/">
+<link rel="alternate" hreflang="tr" href="https://meetilyenterprise.localplayer.dev/tr/blog/yapay-zeka-not-alma-guvenlik-kontrol-listesi/">
+<link rel="alternate" hreflang="sw" href="https://meetilyenterprise.localplayer.dev/sw/blog/ukaguzi-usalama-madokezo-ai-siku-30/">
+<link rel="alternate" hreflang="ru" href="https://meetilyenterprise.localplayer.dev/ru/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<link rel="alternate" hreflang="ja" href="https://meetilyenterprise.localplayer.dev/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<link rel="alternate" hreflang="x-default" href="https://meetilyenterprise.localplayer.dev/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="sw_KE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/png" sizes="1024x1024" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="apple-touch-icon" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="alternate" type="application/rss+xml" title="Meetily Enterprise Guide" href="https://meetilyenterprise.localplayer.dev/ja/feed.xml">
+<meta property="og:site_name" content="Meetily Enterprise Guide">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI議事録のセキュリティ審査チェックリスト：12項目・30日">
+<meta property="og:description" content="AI議事録ツールのセキュリティ審査に使える12項目のチェックリストです。そのまま使える30日間のパイロット導入計画書と、macOSとWindowsのコマンドで行う5分のネットワークテストも紹介します。">
+<meta property="og:url" content="https://meetilyenterprise.localplayer.dev/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<meta property="og:image" content="https://meetilyenterprise.localplayer.dev/assets/img/covers/ja/30-day-enterprise-ai-notetaker-security-review-checklist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI議事録のセキュリティ審査チェックリスト：12項目・30日">
+<meta name="twitter:image:alt" content="AI議事録のセキュリティ審査チェックリスト：12項目・30日">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI議事録のセキュリティ審査チェックリスト：12項目・30日">
+<meta name="twitter:description" content="AI議事録ツールのセキュリティ審査に使える12項目のチェックリストです。そのまま使える30日間のパイロット導入計画書と、macOSとWindowsのコマンドで行う5分のネットワークテストも紹介します。">
+<meta name="twitter:image" content="https://meetilyenterprise.localplayer.dev/assets/img/covers/ja/30-day-enterprise-ai-notetaker-security-review-checklist.jpg">
+<meta property="article:published_time" content="2026-12-10T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-10T09:00:00+00:00">
+<meta property="article:section" content="IT・セキュリティ">
+<link rel="preload" as="image" href="/assets/img/covers/ja/30-day-enterprise-ai-notetaker-security-review-checklist.webp" imagesrcset="/assets/img/covers/ja/30-day-enterprise-ai-notetaker-security-review-checklist-600.webp 600w, /assets/img/covers/ja/30-day-enterprise-ai-notetaker-security-review-checklist.webp 1200w" imagesizes="(max-width: 860px) 100vw, 860px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261211">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://meetilyenterprise.localplayer.dev/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/#article","headline":"30日間のAI議事録ツールのセキュリティ審査：12項目のチェックリスト","description":"AI議事録ツールのセキュリティ審査に使える12項目のチェックリストです。そのまま使える30日間のパイロット導入計画書と、macOSとWindowsのコマンドで行う5分のネットワークテストも紹介します。","image":{"@type":"ImageObject","url":"https://meetilyenterprise.localplayer.dev/assets/img/covers/ja/30-day-enterprise-ai-notetaker-security-review-checklist.jpg","width":1200,"height":630},"datePublished":"2026-12-10T09:00:00+00:00","dateModified":"2026-12-10T09:00:00+00:00","inLanguage":"ja","author":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"publisher":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"mainEntityOfPage":"https://meetilyenterprise.localplayer.dev/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/","url":"https://meetilyenterprise.localplayer.dev/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/","articleSection":"IT・セキュリティ","wordCount":2876,"keywords":"AI 議事録 セキュリティ チェックリスト","isPartOf":{"@type":"WebSite","@id":"https://meetilyenterprise.localplayer.dev/#website","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/"},"citation":["https://learn.microsoft.com/microsoftteams/manage-external-bots","https://www.granola.ai/pricing","https://learn.microsoft.com/microsoftteams/plan-meetings","https://learn.microsoft.com/microsoftteams/settings-policies-reference","https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312","https://eur-lex.europa.eu/eli/reg/2016/679/oj","https://eur-lex.europa.eu/eli/reg/2024/1689/oj","https://meetily.ai/guides/enterprise-deployment","https://learn.microsoft.com/windows-server/administration/windows-commands/netstat","https://learn.microsoft.com/powershell/module/nettcpip/get-nettcpconnection","https://meetily.ai/enterprise","https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057960"],"translationOfWork":{"@id":"https://meetilyenterprise.localplayer.dev/blog/30-day-enterprise-ai-notetaker-security-review-checklist/#article"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://meetilyenterprise.localplayer.dev/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://meetilyenterprise.localplayer.dev/ja/blog/"},{"@type":"ListItem","position":3,"name":"30日間のAI議事録ツールのセキュリティ審査：12項目のチェックリスト","item":"https://meetilyenterprise.localplayer.dev/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/"}]},{"@type":"FAQPage","@id":"https://meetilyenterprise.localplayer.dev/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/#faq","mainEntity":[{"@type":"Question","name":"AI議事録ツールのセキュリティ質問票には何を含めるべきですか","acceptedAnswer":{"@type":"Answer","text":"最低限、次の項目を含めます。録音方法、再委託先とデータの保存地域、モデルの学習に関する条件、保持と削除、共有と要約の既定の設定、ID管理とオフボーディング、監査ログ、医療データを扱う場合のBAAの対象範囲、DPAと移転の仕組み、同意の扱い、EU AI法上の分類です。このガイドの12の確認項目は、これらのテーマに対応しています。"}},{"@type":"Question","name":"SOC 2レポートだけでAI会議ツールを承認してよいですか","acceptedAnswer":{"@type":"Answer","text":"いいえ。SOC 2レポートの対象は、監査人が一定期間にベンダーで検証した統制です。このレポートからは、要約が既定で社外のゲストにメールで送られるか、自社データがモデルの学習に使われるか、ユーザーが何を共有できるかはわかりません。製品の確認項目と並ぶ判断材料の1つとして使ってください。"}},{"@type":"Question","name":"デスクトップ型のAI議事録アプリが音声をアップロードしていないことは、どう確認できますか","acceptedAnswer":{"@type":"Answer","text":"アプリのネットワーク接続を一覧表示しながら、テスト会議を録音します。macOSではlsofかnettop、WindowsではGet-NetTCPConnection、netstat、Resource Monitorを使います。次に、ネットワークを切断して同じことを繰り返します。オフラインでも文字起こしができ、録音中の接続がローカルのものだけなら、音声はPCの外に出ていません。"}},{"@type":"Question","name":"パイロット導入中はAI会議ボットをブロックすべきですか","acceptedAnswer":{"@type":"Answer","text":"外部のボットについては、通常はブロックすべきです。Microsoft Teamsでは、管理者が会議ポリシーで、検出されたボットに承認を必須にしたり、ブロックしたりできます。承認済みの代替手段を用意せずにブロックすると、承認されていないツールに流れやすくなります。ブロックとパイロット導入は同時に進めてください。"}}]},{"@type":"Organization","@id":"https://meetilyenterprise.localplayer.dev/#org","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/","logo":{"@type":"ImageObject","url":"https://meetily.ai/icon_512x512@2x.png","width":1024,"height":1024}}]}</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VSCQZGR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<script>(function(){try{var ls=localStorage;if(ls.getItem('langPick')||ls.getItem('langSeen'))return;var cur='ja',alts={"en": ["/blog/30-day-enterprise-ai-notetaker-security-review-checklist/", "This page is available in English.", "View in English", "Dismiss", "ltr"], "es": ["/es/blog/revision-seguridad-asistente-notas-ia-lista-verificacion/", "Esta página está disponible en español.", "Ver en español", "Cerrar", "ltr"], "fr": ["/fr/blog/securite-outil-prise-de-notes-ia/", "Cette page est disponible en français.", "Voir en français", "Fermer", "ltr"], "tr": ["/tr/blog/yapay-zeka-not-alma-guvenlik-kontrol-listesi/", "Bu sayfa Türkçe olarak da okunabilir.", "Türkçe oku", "Kapat", "ltr"], "sw": ["/sw/blog/ukaguzi-usalama-madokezo-ai-siku-30/", "Ukurasa huu unapatikana kwa Kiswahili.", "Soma kwa Kiswahili", "Funga", "ltr"], "ru": ["/ru/blog/30-day-enterprise-ai-notetaker-security-review-checklist/", "Эта страница доступна на русском языке.", "Читать на русском", "Закрыть", "ltr"]};var bl=(navigator.languages||[navigator.language||'']).map(function(x){return (x||'').slice(0,2).toLowerCase()});for(var i=0;i<bl.length;i++){if(bl[i]===cur)return;var a=alts[bl[i]];if(a){ls.setItem('langSeen','1');var s=document.currentScript,e=function(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};s.insertAdjacentHTML('afterend','<div class="lang-bar" role="region" aria-label="'+e(a[1])+'" lang="'+bl[i]+'" dir="'+a[4]+'"><span>'+e(a[1])+'</span> <a href="'+e(a[0])+'" data-lang="'+bl[i]+'">'+e(a[2])+'</a><button type="button" aria-label="'+e(a[3])+'" onclick="localStorage.setItem(\'langPick\',\'1\');this.parentNode.remove()">✕</button></div>');return}}}catch(x){}})();document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-lang]');if(t)try{localStorage.setItem('langPick','1')}catch(x){}document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(ev.target))d.removeAttribute('open')})});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus()})});</script>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="wrap nav">
+  <a class="brand" href="/ja/" aria-label="Meetily Enterprise Guideホーム"><img class="mark" src="https://meetily.ai/icon_512x512@2x.png" alt="" width="34" height="34"> meetily <span class="brand-sub">enterpriseガイド</span></a>
+  <nav class="navlinks" aria-label="メインナビゲーション">
+    <a href="/ja/#why">Meetilyを選ぶ理由</a><a href="/ja/#compare">比較</a><a href="/ja/#deployment">導入方法</a><a href="/ja/#industries">対象業種</a><a class="keep" href="/ja/blog/" aria-current="page">ガイド</a><a href="/ja/#faq">FAQ</a><details class="lang-switch"><summary aria-label="言語: 日本語"><span aria-hidden="true">🌐</span> <span class="ls-name">日本語</span><span class="ls-code" aria-hidden="true">JA</span></summary><ul><li><a href="/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/blog/revision-seguridad-asistente-notas-ia-lista-verificacion/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/blog/securite-outil-prise-de-notes-ia/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/blog/yapay-zeka-not-alma-guvenlik-kontrol-listesi/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/blog/ukaguzi-usalama-madokezo-ai-siku-30/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li></ul></details>
+    <a class="btn small" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetilyに相談 ↗</a>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+ <nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/ja/">ホーム</a></li><li><a href="/ja/blog/">ガイド</a></li><li><a href="/ja/blog/#it-security">IT・セキュリティ</a></li></ol></nav>
+ <header class="post-head">
+  <div class="kicker">IT・セキュリティ</div>
+  <h1>30日間のAI議事録ツールのセキュリティ審査：12項目のチェックリスト</h1>
+  <p class="dek">どのAI議事録ツールのベンダーにも確認すべき12項目、終了日を決めたパイロット導入の計画、アプリが実際に何を送信しているかを確かめるコマンドを紹介します。</p>
+  <div class="post-meta"><span>Meetily Enterprise Guide編集部</span><span>公開日 <time datetime="2026-12-10">2026年12月10日</time></span><span>13分で読めます</span><span>出典12件</span></div>
+ </header>
+ <figure class="cover"><img src="/assets/img/covers/ja/30-day-enterprise-ai-notetaker-security-review-checklist.webp" srcset="/assets/img/covers/ja/30-day-enterprise-ai-notetaker-security-review-checklist-600.webp 600w, /assets/img/covers/ja/30-day-enterprise-ai-notetaker-security-review-checklist.webp 1200w" sizes="(max-width: 860px) 100vw, 860px" alt="カバー画像：30日間のAI議事録セキュリティ審査" width="1200" height="630" fetchpriority="high" decoding="async"></figure>
+ <div class="post-layout">
+  <article class="prose">
+   <section class="takeaways" aria-labelledby="kt"><h2 id="kt">要点</h2><ul><li>AI議事録ツールのセキュリティ審査では、音声の録音方法からEU AI法（AI Act）上の分類まで12項目を確認します。どの項目も、ベンダーのバッジではなく証拠で確かめます。</li><li>Microsoftは、外部の議事録ボットが会議データを組織のコンプライアンス境界の外にある第三者のシステムに保存するおそれがあると警告しています。そのため、録音方法を1つ目の確認項目にしています。</li><li>30日間のパイロット導入では、ユーザーを10〜20人に絞り、成功基準を文書にし、終了日を厳格に決めます。こうすれば、恒常的なシャドーITにならずに判断を下せます。</li><li>端末内で動くAI議事録ツールの通信は、macOSならlsofとnettop、WindowsならGet-NetTCPConnection、netstat、Resource Monitor（リソース モニター）を使って、約5分で確認できます。</li><li>Meetily Enterpriseは、セルフホスト（自社サーバーで運用）、録音方法、管理機能の項目には合格しますが、第三者によるSOC 2認証は取得していません。そのため導入企業は、ベンダーのレポートの代わりに、Meetilyのコードと自社のホスティング環境を評価することになります。</li></ul></section>
+   <details class="toc-mobile"><summary>目次</summary><ol><li><a href="#why-a-privacy-badge-is-not-a-security-review">プライバシーのバッジがセキュリティ審査の代わりにならない理由</a></li><li><a href="#the-12-point-ai-notetaker-security-checklist">AI議事録ツールのセキュリティチェックリスト（12項目）</a></li><li><a href="#a-30-day-pilot-charter-you-can-copy">そのまま使える30日間のパイロット導入計画書</a></li><li><a href="#the-5-minute-network-verification-test">5分でできるネットワーク検証テスト</a></li><li><a href="#worked-example-a-transparent-scorecard-for-meetily-enterprise">具体例：評価の根拠がわかるMeetily Enterpriseのスコアカード</a></li><li><a href="#after-day-30-making-the-call">30日後：判断を下す</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">出典</a></li></ol></details>
+   <div class="callout lang-note"><p>英語の原文を翻訳したものです。英語の資料からの引用は当サイトによる翻訳です。他社製品のメニュー名や設定名は、日本語の画面があるものは日本語の表示名で、ないものは英語のまま記載しています。</p></div>
+   <p class="lede">AI議事録ツールのセキュリティ審査チェックリストには、音声の録音方法からEU AI法上の分類まで、12の確認項目を含めるべきです。確認は終了日を決めた30日間のパイロット導入の中で行い、最後に、アプリが実際に何を送信しているかを示す5分のネットワークテストで締めくくります。</p>
+
+<p>確認項目は、録音方法、データの保存場所、モデルの学習、保持期間、要約の配布、ID管理、監査ログ、そしてHIPAA（米国の医療情報保護に関する法律）、EU一般データ保護規則（GDPR）、AI法に関する書類です。このガイドでは、チェックリスト、そのまま使えるパイロット導入計画書、macOSとWindows向けのネットワークテストのコマンドを紹介します。さらに具体例として、Meetily Enterpriseを評価したスコアカードを不足点も含めて掲載します。</p>
+
+<h2 id="why-a-privacy-badge-is-not-a-security-review">プライバシーのバッジがセキュリティ審査の代わりにならない理由</h2>
+<p>プライバシーのバッジはベンダーの主張であり、セキュリティ審査はその裏付けとなる証拠を確認するものです。ほとんどのAI会議ツールは、安全でコンプライアンスにも対応していると謳っています。Microsoft自身も、外部の議事録ボットについてのガイダンスで、こうしたボットが「参加者に気づかれることなく会議を記録または文字起こし」する可能性や、「会議のデータを、組織のコンプライアンス境界外にあるサード パーティ製システムに格納する」可能性があると警告しています<a class="ref" href="#src-1">[1]</a>。バッジを見ても、手元のツールにどちらが当てはまるかはわかりません。</p>
+<p>以下の各項目には、確認する質問、求めるべき証拠、合格の基準を記載しています。ベンダーが証拠を出せない場合は、推測で埋めずに指摘事項として記録してください。</p>
+
+<h2 id="the-12-point-ai-notetaker-security-checklist">AI議事録ツールのセキュリティチェックリスト（12項目）</h2>
+<p>すべてのベンダーにこの12の質問をし、それぞれの証拠を記録してください。</p>
+<ol class="steps">
+<li><strong>録音方法：ボットか端末内か。</strong>ツールは会議の参加者として参加しますか。それともユーザーのPCで音声を取り込みますか。証拠：アーキテクチャ図とテスト通話。ボットの場合は、ロビーと同意の問題が生じます。端末内で録音する場合、論点は音声がその後どこへ送られるかに移ります。あわせてボットもブロックする場合は、<a href="/ja/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">TeamsとZoomでAI会議ボットをブロックする</a>ガイドを参照してください。</li>
+<li><strong>再委託先（サブプロセッサー）とデータの保存地域。</strong>音声、文字起こし、要約に触れるのはどの企業で、どの国ですか。証拠：文字起こしとLLMの提供事業者を分けて記載した、日付入りの再委託先リスト。合格：すべての関係者と地域が明記され、自社で選択または制限できること。</li>
+<li><strong>AI学習の既定の設定と契約上の禁止。</strong>顧客のコンテンツは既定でモデルの学習に使われますか。契約で禁止できますか。証拠：プライバシーポリシーと契約条項。合格：既定でオフで、再委託先も対象にした書面での禁止があること。</li>
+<li><strong>保持期間と完全削除の範囲。</strong>管理者は保持期間を設定できますか。削除は音声、文字起こし、要約、バックアップ、ノートPC上のコピーにまで及びますか。証拠：管理画面のスクリーンショットと、パイロット導入中の削除テスト。取締役会や委員会の会議では特に注意が必要です。<a href="/ja/blog/ai-board-meeting-minutes-software-confidentiality/">逐語的な文字起こしが議事録より長く残ることがある理由</a>を参照してください。</li>
+<li><strong>ワークスペースとリンク共有の既定の設定。</strong>議事録は既定で非公開ですか。誰でも公開リンクを作れますか。証拠：共有の既定の設定と、公開リンクを無効にする管理者向けの設定。</li>
+<li><strong>要約メールの既定の設定。</strong>要約は誰に自動で届きますか。たとえばZoomでは、管理者が送信先を、ホストのみ、ホストと共同ホスト、社内の招待者、社外のゲストを含むすべての招待者から選べます<a class="ref" href="#src-12">[12]</a>。Teamsでは、インテリジェント要約は会議の終了後に開催者、共同開催者、発表者、参加者が利用できます。Microsoftの計画用の表には、開催者がこれを制御する設定は記載されていません<a class="ref" href="#src-3">[3]</a>。合格：展開前に配布先を制限できること。</li>
+<li><strong>LDAP/AD、退職者のアクセス停止（オフボーディング）、最低ライセンス数。</strong>ディレクトリからアカウントの発行（プロビジョニング）と削除ができますか。退職者の録音データはどうなりますか。ID関連の機能は最低ライセンス数を条件にしていませんか。たとえばGranolaは、SSOを50ライセンス以上のEnterpriseワークスペース向けとしています<a class="ref" href="#src-2">[2]</a>。合格：自社の規模で、アカウントの発行と削除をディレクトリから行えること。</li>
+<li><strong>監査ログの対象範囲。</strong>ログには、誰が何を録音、閲覧、エクスポート、削除したか、どのデバイスで行ったかが記録されますか。ログの保持期間はどれくらいで、SIEMにエクスポートできますか。医療データについては、HIPAAの技術的保護措置が、電子的な保護対象保健情報（ePHI）を含むシステムの操作を記録・調査する監査制御を求めています<a class="ref" href="#src-5">[5]</a>。</li>
+<li><strong>BAAの対象範囲。</strong>保護対象保健情報を扱う場合、ビジネスアソシエイト契約（BAA：ベンダーに医療データの保護を義務付けるHIPAA上の契約）を締結できますか。どのプランで締結でき、モバイルアプリ、連携、すべてのAI再委託先も対象になりますか。当サイトの<a href="/ja/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">HIPAA BAAの比較</a>で、よくある対象外の項目を紹介しています。</li>
+<li><strong>データ処理契約（DPA）と移転の仕組み。</strong>EUや英国の個人データについて、GDPR第28条を満たすデータ処理契約がありますか。また、標準契約条項など、欧州経済領域（EEA）外への移転を何で担保していますか<a class="ref" href="#src-6">[6]</a>。</li>
+<li><strong>多国籍での同意と事業所委員会（works council）の設定。</strong>録音前に同意を必須にしたり、国ごとに機能をオフにしたりできますか。Teamsには「レコーディングと文字起こしに参加者の同意を要求する」（Require participant agreement for recording and transcription）というポリシーがあり、既定ではオフです<a class="ref" href="#src-4">[4]</a>。ボット不要のツールの多くは、誰かがオンにしない限り会議中に通知を表示しません。そのため、負担の大部分は自社の同意手続きが担うことになります。</li>
+<li><strong>EU AI法のリスク分類。</strong>ツールは感情を推測したり、エンゲージメントをスコア化したりしますか。AI法第5条第1項(f)は、医療上または安全上の理由を除き、職場で感情を推測することを禁止しています。また附属書IIIは、労働者のパフォーマンスや行動の監視・評価に使うAIを高リスクとしています<a class="ref" href="#src-7">[7]</a>。ベンダー自身による分類を書面で求め、法務担当者に確認してもらってください。</li>
+</ol>
+
+<h2 id="a-30-day-pilot-charter-you-can-copy">そのまま使える30日間のパイロット導入計画書</h2>
+<p>パイロット導入は、規模を小さくし、終了日を明記した計画書を用意するとうまくいきます。Meetily自身の導入ガイドは、1つの部門の10〜20人のパワーユーザーから始めることを勧めており<a class="ref" href="#src-8">[8]</a>、これはどのツールにも妥当な規模です。</p>
+
+<figure class="diagram"><svg viewBox="0 0 800 200" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg"><title id="d1t">30日間のパイロット導入の流れ</title><desc id="d1d">第1週：範囲の決定、計画書への署名、ポリシーの設定。第2週：実際の会議での利用とネットワークテスト。第3週：削除、オフボーディング、監査ログのテスト。第4週：12項目を採点し、30日目に継続か中止かを判断。</desc>
+<rect x="20" y="40" width="175" height="120" rx="12" fill="#f0ecf8" stroke="#6d4ae0"/>
+<text x="107" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">第1週</text>
+<text x="107" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">計画書に署名</text>
+<text x="107" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">ポリシーを設定</text>
+<rect x="215" y="40" width="175" height="120" rx="12" fill="#f0ecf8" stroke="#6d4ae0"/>
+<text x="302" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">第2週</text>
+<text x="302" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">実際の会議</text>
+<text x="302" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">ネットワークテスト</text>
+<rect x="410" y="40" width="175" height="120" rx="12" fill="#f0ecf8" stroke="#6d4ae0"/>
+<text x="497" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">第3週</text>
+<text x="497" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">削除、オフボーディング</text>
+<text x="497" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">監査ログのテスト</text>
+<rect x="605" y="40" width="175" height="120" rx="12" fill="#e5faf3" stroke="#168b70"/>
+<text x="692" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">第4週</text>
+<text x="692" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">12項目を採点</text>
+<text x="692" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">30日目に継続か中止か</text>
+</svg><figcaption>判断日を固定した4週間のパイロット導入</figcaption></figure>
+
+<p>以下の項目を1ページの計画書にまとめ、事業部門の責任者とセキュリティ担当者の署名をもらってください。</p>
+<ul>
+<li><strong>範囲：</strong>1つの部門の、指名した10〜20人のユーザーとします。まず社内会議から始め、確認項目に合格するまでは、医療データ、秘匿特権（legal privilege）、取締役会の案件に関わる会議では使いません。</li>
+<li><strong>終了日：</strong>30日目。結論が出なければ、原則としてアクセス権を取り消します。</li>
+<li><strong>構成：</strong>パイロット導入中はローカルモデルまたは自社のLLMサーバーで要約し、検証するデータの経路を自社で管理できる範囲に限定します。</li>
+<li><strong>成功基準：</strong>初日を迎える前に文書化します。たとえば、パイロット導入の対象会議の大半で議事録が作成されたか、文字起こしの修正にどのくらい時間がかかったか、後述のテストで想定外の通信先がゼロだったかを確認します。</li>
+<li><strong>証跡ログ：</strong>確認項目ごとに1行とし、証拠へのリンクと、合格、不合格、未決のいずれかの状態を記録します。</li>
+<li><strong>終了時の計画：</strong>中止と判断した場合に、録音データをどうエクスポートまたは削除するかを決めておきます。</li>
+</ul>
+
+<h2 id="the-5-minute-network-verification-test">5分でできるネットワーク検証テスト</h2>
+<p>端末内で動くAI議事録ツールの場合、確認すべき主張は単純です。録音中に音声がPCの外に出ないことです。これは約5分で自分で確認できます。テストはネットワークをオンにした状態で1回、オフにした状態でもう1回行ってください。</p>
+<h3 id="macos">macOS</h3>
+<ol class="steps">
+<li><strong>プロセスを特定する。</strong>アプリを起動し、<code>pgrep -il meetily</code> を実行します（他のツールでは名前を置き換えてください）。音声モデルや言語モデルを動かすヘルパーも含め、すべてのプロセスIDを控えておきます。</li>
+<li><strong>ネットワークソケットを一覧表示する。</strong><code>sudo lsof -nP -i -a -p &lt;PID&gt;</code> を実行します。<code>-a</code> フラグで一覧をそのプロセスに限定し、<code>-nP</code> でアドレスとポートを名前解決せずにそのまま表示します。</li>
+<li><strong>録音中の通信をリアルタイムで監視する。</strong><code>nettop -P -p &lt;PID&gt;</code> を実行し、2分間のテスト録音を開始して、送信バイト数（bytes out）の列を確認します。ローカルの要約モデルを使っている場合は、<code>127.0.0.1</code> への接続が表示されます。たとえばOllamaは、既定でポート11434で待ち受けます。</li>
+<li><strong>オフラインで繰り返す。</strong>Wi-Fiをオフにしてイーサネットのケーブルを抜き、もう一度録音して、文字起こしが最後まで完了することを確認します。</li>
+</ol>
+<h3 id="windows">Windows</h3>
+<ol class="steps">
+<li><strong>プロセスを特定する。</strong>PowerShellで <code>Get-Process | Where-Object Name -like "*meetily*"</code> を実行し、<code>Id</code> の値を控えます。</li>
+<li><strong>接続を一覧表示する。</strong><code>Get-NetTCPConnection -OwningProcess &lt;PID&gt; | Select-Object LocalAddress,LocalPort,RemoteAddress,RemotePort,State</code> を実行します<a class="ref" href="#src-10">[10]</a>。コマンド プロンプトからは <code>netstat -ano | findstr &lt;PID&gt;</code> を実行します。<code>-o</code> を付けると、各接続にプロセスIDが表示されます<a class="ref" href="#src-9">[9]</a>。</li>
+<li><strong>録音中の通信をリアルタイムで監視する。</strong>「Resource Monitor」（リソース モニター、<code>resmon</code>）を開いて「Network」（ネットワーク）タブに移動し、アプリのプロセスにチェックを入れます。2分間のテスト録音中に、「Network Activity」（ネットワーク活動）と「TCP Connections」（TCP接続）を確認します。</li>
+<li><strong>オフラインで繰り返す。</strong>ネットワークアダプターを無効にし、もう一度録音して、文字起こしが最後まで完了することを確認します。</li>
+</ol>
+<div class="callout"><p><strong>合格の基準。</strong>録音中の接続先が <code>127.0.0.1</code> か自社のサーバーだけで、音声の文字起こし中に送信バイト数が増えないこと。初回セットアップ時のモデルのダウンロードや、定期的な更新確認は想定内です。表示される接続先のアドレスは、どれもベンダーが文書で説明しているものと対応している必要があります。説明できない通信は、指摘事項として証跡ログに記録してください。</p></div>
+<p>テストで確認できるのは、検証した構成で実際に起きたことだけです。後からユーザーが自分のAPIキーで要約の処理先をクラウドサービスに切り替えると、文字起こしのテキストがその事業者に渡ります。設定を変更できないようにするか、承認する構成ごとにテストを繰り返してください。</p>
+
+<h2 id="worked-example-a-transparent-scorecard-for-meetily-enterprise">具体例：評価の根拠がわかるMeetily Enterpriseのスコアカード</h2>
+<p>Meetily Enterpriseを12の確認項目で評価した結果を以下に示します。根拠は公開されているEnterprise向けページ<a class="ref" href="#src-11">[11]</a>と、2026年12月10日に確認したMeetilyの製品情報です。「要確認」は、結果が自社の要件によって変わるか、パイロット導入中にベンダーから証拠を得る必要があることを意味します。</p>
+<div class="table-wrap"><table><caption>Meetilyの公開ページに基づく、12項目のチェックリストによるMeetily Enterpriseの評価（2026年12月確認）</caption><thead><tr><th scope="col">確認項目</th><th scope="col">結果</th><th scope="col">備考</th></tr></thead><tbody>
+<tr><th scope="row">1.録音方法</th><td>合格</td><td>PC上でシステム音声とマイクを録音し、ボットは参加しない。文字起こしは既定でローカルで実行</td></tr>
+<tr><th scope="row">2.再委託先と地域</th><td>設定次第で合格</td><td>オンプレミス、自社のAWS/Azure/GCPアカウント、EU域内のデータセンター（Hetzner、OVH、LeaseWeb）でセルフホスト可能。ユーザーがクラウドの要約提供事業者を選ぶと処理者（processor）が増えるため、要約の送信先を自社のLLMサーバーにして回避</td></tr>
+<tr><th scope="row">3.学習の既定</th><td>合格（契約で要確認）</td><td>Meetilyの導入ガイドによると、既定では会議データは自社のインフラ内にとどまり、Meetilyのサーバーには一切送られない。それでも契約に学習利用禁止条項を入れる</td></tr>
+<tr><th scope="row">4.保持と削除</th><td>合格（範囲を要テスト）</td><td>管理ダッシュボードで保持ポリシーを設定可能。ノートPC上のコピーまで削除されるかをテスト</td></tr>
+<tr><th scope="row">5.共有の既定</th><td>合格</td><td>意図的にエクスポートする方式のデスクトップアプリ。公開リンクやコネクタは組み込まれていない</td></tr>
+<tr><th scope="row">6.要約メール</th><td>合格</td><td>出席者に要約をメール送信しない</td></tr>
+<tr><th scope="row">7. LDAP/AD、オフボーディング、最低ライセンス数</th><td>要確認</td><td>LDAP/Active Directory連携、ユーザーのプロビジョニング、ライセンス割り当てに対応し、最低ライセンス数はなし。SSOはないため、社内規程でSAMLが必要な場合は要確認</td></tr>
+<tr><th scope="row">8.監査ログ</th><td>合格（保持期間を要確認）</td><td>監査ログビューアーで、誰が何をいつ、どのデバイスで録音したかを確認可能。ログの保持期間は非公開のため、問い合わせが必要</td></tr>
+<tr><th scope="row">9. BAA</th><td>要確認</td><td>Enterpriseプランで要望に応じてBAAを締結可能。対象範囲を確認</td></tr>
+<tr><th scope="row">10. DPAと移転</th><td>要確認</td><td>公開ページには記載なし。セルフホストの場合、ベンダーが処理する個人データはわずかか皆無の可能性があるが、サポート時のアクセスについては条件の取り決めが必要</td></tr>
+<tr><th scope="row">11.同意と事業所委員会</th><td>自社の手順で対応</td><td>多くのボット不要のツールと同様、会議中の同意通知は文書化されていない。自社の同意手続きと事業所協定の手続きで対応する必要あり</td></tr>
+<tr><th scope="row">12. EU AI法</th><td>要確認</td><td>感情の推測やエンゲージメントのスコア化は文書化されていない。書面での分類を取得</td></tr>
+<tr><th scope="row">第三者認証</th><td>不足</td><td>第三者によるSOC 2やISO 27001の認証はなし。Meetilyは、GDPRとHIPAAを考慮して設計し、認証は取得せずに統制をISO 27001とSOC 2に対応付けているとしている</td></tr>
+</tbody></table></div>
+<p>SOC 2レポートがないことの影響は、セルフホスト型のツールでは小さくなりますが、それでも承認の妨げになることがあります。SOC 2レポートが説明するのは、ベンダー自身の環境（クラウド、従業員のアクセス、変更管理など）の統制です。Meetily Enterpriseをセルフホストする場合、サーバー、ネットワーク、バックアップ、管理者アクセスは自社のものなので、自社の監査範囲に含まれます。</p>
+<p>それでも評価が必要なのは、ソフトウェアそのものです。リリースプロセスを確認し、ビルドをスキャンし、ネットワークテストで承認していない接続がないことを確かめてください。ホスティングの形態にかかわらずベンダーのSOC 2レポートを求める調達規程がある場合、Meetily Enterpriseは現時点ではその規程を満たしません。</p>
+<aside class="inline-cta"><p>Meetilyは、Enterpriseの導入方法、管理機能、コンプライアンスに関する記載を1か所にまとめています。<a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily EnterpriseのセキュリティとFAQ</a></p></aside>
+
+<h2 id="after-day-30-making-the-call">30日後：判断を下す</h2>
+<p>各項目を合格、不合格、未決で採点します。項目1〜6で不合格があれば、通常は中止です。これらの項目は、データの送信先と閲覧者を決めるものだからです。項目7〜12の不合格は、多くの場合、本格展開の前に設定や契約条件で解消できます。</p>
+<p>展開そのものについては、Meetilyの<a href="https://meetily.ai/guides/enterprise-deployment" target="_blank" rel="noopener">Enterprise導入ガイド</a>でパイロット導入後の各段階を説明しています。パイロット導入の結果、セルフホスト型のツールが必要だとわかった場合は、当サイトの<a href="/ja/blog/on-premise-ai-meeting-assistant-enterprise/">オンプレミス型AI会議アシスタント</a>のガイドで選択肢を比較しています。Microsoft 365やGoogle WorkspaceにすでにあるAIと別のツールを比べている場合は、<a href="/ja/blog/teams-copilot-google-gemini-zoom-ai-vs-meetily-enterprise/">Copilot、Gemini、Zoom AIの費用とガバナンスの比較</a>を参照してください。</p>
+   <aside class="region-box" aria-labelledby="region-h"><h2 id="region-h">日本の場合</h2><h3>日本</h3><p>個人データを取り扱う事業者は、漏えい等を防ぐため必要かつ適切な安全管理措置を講じ、従業者と委託先を監督しなければなりません<a class="ref" href="#rs-p10-jp-1">[1]</a>。ガイドラインは、措置の内容として基本方針の策定、取扱いに係る規律の整備、組織的・人的・物理的・技術的安全管理措置、外国で取り扱う場合の外的環境の把握を挙げ、委託先については適切な選定、委託契約の締結、取扱状況の把握を求めています<a class="ref" href="#rs-p10-jp-2">[2]</a>。要配慮個人情報を含む漏えい、不正の目的によるおそれがある漏えい、本人の数が1,000人を超える漏えいなどが起きた場合は、委員会に速報（知った時点から概ね3〜5日以内）と確報（30日以内、不正目的の事態は60日以内）を行い、原則として本人にも通知しなければなりません<a class="ref" href="#rs-p10-jp-1">[1]</a><a class="ref" href="#rs-p10-jp-2">[2]</a><a class="ref" href="#rs-p10-jp-3">[3]</a>。2026年7月公布の改正法は、本人の権利利益の保護に欠けるおそれが少ない場合の本人通知義務の緩和や、委託された業務に必要な範囲を超えて委託先が個人データ等を扱うことの禁止などを盛り込んでいます<a class="ref" href="#rs-p10-jp-4">[4]</a>。施行は一部を除き公布日から2年以内の政令で定める日で、2026年12月時点では細目を定める政令・規則等を同委員会が検討中です<a class="ref" href="#rs-p10-jp-5">[5]</a>。</p><ol class="region-src"><li id="rs-p10-jp-1">e-Gov法令検索, 「個人情報の保護に関する法律」（平成15年法律第57号）第23条〜第26条, <a href="https://laws.e-gov.go.jp/law/415AC0000000057" target="_blank" rel="noopener">https://laws.e-gov.go.jp/law/415AC0000000057</a>, 2026年12月24日閲覧.</li><li id="rs-p10-jp-2">個人情報保護委員会, 「個人情報の保護に関する法律についてのガイドライン（通則編）」（令和8年6月一部改正）3-4-4、3-5-3-3、3-5-3-4、10, <a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/" target="_blank" rel="noopener">https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/</a>, 2026年12月24日閲覧.</li><li id="rs-p10-jp-3">e-Gov法令検索, 「個人情報の保護に関する法律施行規則」（平成28年個人情報保護委員会規則第3号）第7条・第8条・第10条, <a href="https://laws.e-gov.go.jp/law/428M60020000003" target="_blank" rel="noopener">https://laws.e-gov.go.jp/law/428M60020000003</a>, 2026年12月24日閲覧.</li><li id="rs-p10-jp-4">個人情報保護委員会, 「個人情報保護法等の一部を改正する法律について」, <a href="https://www.ppc.go.jp/files/pdf/260717_kaiseihounitsuite.pdf" target="_blank" rel="noopener">https://www.ppc.go.jp/files/pdf/260717_kaiseihounitsuite.pdf</a>, 2026年12月24日閲覧.</li><li id="rs-p10-jp-5">個人情報保護委員会, 「令和８年 改正個人情報保護法について」, <a href="https://www.ppc.go.jp/personalinfo/legal/r8kaiseihogohou/" target="_blank" rel="noopener">https://www.ppc.go.jp/personalinfo/legal/r8kaiseihogohou/</a>, 2026年12月24日閲覧.</li></ol></aside>
+   <section class="post-section" aria-labelledby="faq"><h2 id="faq">よくある質問</h2><div class="faq"><details><summary>AI議事録ツールのセキュリティ質問票には何を含めるべきですか</summary><p>最低限、次の項目を含めます。録音方法、再委託先とデータの保存地域、モデルの学習に関する条件、保持と削除、共有と要約の既定の設定、ID管理とオフボーディング、監査ログ、医療データを扱う場合のBAAの対象範囲、DPAと移転の仕組み、同意の扱い、EU AI法上の分類です。このガイドの12の確認項目は、これらのテーマに対応しています。</p></details><details><summary>SOC 2レポートだけでAI会議ツールを承認してよいですか</summary><p>いいえ。SOC 2レポートの対象は、監査人が一定期間にベンダーで検証した統制です。このレポートからは、要約が既定で社外のゲストにメールで送られるか、自社データがモデルの学習に使われるか、ユーザーが何を共有できるかはわかりません。製品の確認項目と並ぶ判断材料の1つとして使ってください。</p></details><details><summary>デスクトップ型のAI議事録アプリが音声をアップロードしていないことは、どう確認できますか</summary><p>アプリのネットワーク接続を一覧表示しながら、テスト会議を録音します。macOSではlsofかnettop、WindowsではGet-NetTCPConnection、netstat、Resource Monitorを使います。次に、ネットワークを切断して同じことを繰り返します。オフラインでも文字起こしができ、録音中の接続がローカルのものだけなら、音声はPCの外に出ていません。</p></details><details><summary>パイロット導入中はAI会議ボットをブロックすべきですか</summary><p>外部のボットについては、通常はブロックすべきです。Microsoft Teamsでは、管理者が会議ポリシーで、検出されたボットに承認を必須にしたり、ブロックしたりできます。承認済みの代替手段を用意せずにブロックすると、承認されていないツールに流れやすくなります。ブロックとパイロット導入は同時に進めてください。</p></details></div></section>
+   <section class="post-section sources" aria-labelledby="sources"><h2 id="sources">出典</h2><ol><li id="src-1">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/manage-external-bots" target="_blank" rel="nofollow noopener">Manage external bots and their access to meetings hosted in your organization</a>. 2026年12月10日閲覧。</li><li id="src-2">Granola, <a href="https://www.granola.ai/pricing" target="_blank" rel="nofollow noopener">Granola pricing</a>. 2026年12月10日閲覧。</li><li id="src-3">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/plan-meetings" target="_blank" rel="nofollow noopener">Plan for Teams meetings</a>. 2026年12月10日閲覧。</li><li id="src-4">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/settings-policies-reference" target="_blank" rel="nofollow noopener">Teams settings and policies reference</a>. 2026年12月10日閲覧。</li><li id="src-5">eCFR (US Government), <a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312" target="_blank" rel="noopener">45 CFR 164.312, Technical safeguards</a>. 2026年12月10日閲覧。</li><li id="src-6">EUR-Lex, <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Regulation (EU) 2016/679 (General Data Protection Regulation)</a>, 2016-04-27. 2026年12月10日閲覧。</li><li id="src-7">EUR-Lex, <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">Regulation (EU) 2024/1689 (Artificial Intelligence Act)</a>, 2024-07-12. 2026年12月10日閲覧。</li><li id="src-8">Zackriya Solutions, <a href="https://meetily.ai/guides/enterprise-deployment" target="_blank" rel="noopener">Enterprise deployment guide</a>. 2026年12月10日閲覧。</li><li id="src-9">Microsoft Learn, <a href="https://learn.microsoft.com/windows-server/administration/windows-commands/netstat" target="_blank" rel="nofollow noopener">netstat</a>. 2026年12月10日閲覧。</li><li id="src-10">Microsoft Learn, <a href="https://learn.microsoft.com/powershell/module/nettcpip/get-nettcpconnection" target="_blank" rel="nofollow noopener">Get-NetTCPConnection</a>. 2026年12月10日閲覧。</li><li id="src-11">Zackriya Solutions, <a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise</a>. 2026年12月10日閲覧。</li><li id="src-12">Zoom Support, <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0057960" target="_blank" rel="nofollow noopener">Enabling or disabling meeting summary with AI</a>. 2026年12月10日閲覧。</li></ol></section>
+   <section class="post-section"><p class="disclosure"><strong>開示事項</strong> このガイドは、Meetilyチームの一員が運営する非公式サイトに掲載しています。他社製品に関する情報は各社の公開ページに基づき、出典に記載した日付に確認したものです。内容が変わっている場合は、ベンダーの最新ドキュメントが優先されます。</p></section>
+  </article>
+  <aside class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#why-a-privacy-badge-is-not-a-security-review">プライバシーのバッジがセキュリティ審査の代わりにならない理由</a></li><li><a href="#the-12-point-ai-notetaker-security-checklist">AI議事録ツールのセキュリティチェックリスト（12項目）</a></li><li><a href="#a-30-day-pilot-charter-you-can-copy">そのまま使える30日間のパイロット導入計画書</a></li><li><a href="#the-5-minute-network-verification-test">5分でできるネットワーク検証テスト</a></li><li><a href="#worked-example-a-transparent-scorecard-for-meetily-enterprise">具体例：評価の根拠がわかるMeetily Enterpriseのスコアカード</a></li><li><a href="#after-day-30-making-the-call">30日後：判断を下す</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">出典</a></li></ol></aside>
+ </div>
+</div>
+<section class="wrap related" aria-labelledby="rel"><h2 id="rel">関連ガイド</h2><div class="post-grid"><a class="post-card" href="/ja/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+ <img src="/assets/img/covers/ja/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">IT・セキュリティ</span><h3>TeamsとZoomでAI議事録ボットをブロックし、シャドーAIを防ぐ</h3><p>TeamsとZoomから議事録ボットを締め出す設定、禁止だけでは逆効果になる理由、そして禁止に代わる30日間の計画。</p></div>
+</a><a class="post-card" href="/ja/blog/on-premise-ai-meeting-assistant-enterprise/">
+ <img src="/assets/img/covers/ja/on-premise-ai-meeting-assistant-enterprise-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">アーキテクチャ</span><h3>オンプレミスのAI会議アシスタント：2026年のセルフホスト型の全選択肢</h3><p>エンタープライズ向けのAI議事録ツールの大半は、今もベンダーのクラウドで動いています。ここでは、自社のネットワーク内で動く選択肢を取り上げます。</p></div>
+</a><a class="post-card" href="/ja/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">
+ <img src="/assets/img/covers/ja/hipaa-baa-ai-meeting-assistants-fine-print-comparison-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">コンプライアンス・法務</span><h3>HIPAA対応のAI議事録ツールとは？ベンダー別のBAAの細則</h3><p>BAA（HIPAAに基づくビジネスアソシエイト契約）があるという表示だけでは、わかることは多くありません。保護対象保健情報（PHI）が守られるかどうかは、プラン、デバイス、ストレージの構成、自社の保護措置で決まります。</p></div>
+</a></div></section>
+<section class="section"><div class="wrap"><div class="cta"><div class="eyebrow" style="background:#ffffff12;border-color:#66558d;color:#e2d9ff">MEETILY ENTERPRISE</div><h2>ボット不要の議事録を、自社で管理するインフラで</h2><p>Meetilyは各ユーザーのPCで録音し、すべてを自社のネットワーク内で運用することもできます。セルフホスト型のパイロット導入についてMeetilyチームに相談するか、まずは無料のCommunity Editionをお試しください。</p><div class="cta-links"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Enterpriseのパイロット導入を相談 ↗</a><a class="btn secondary" href="https://meetily.ai/downloads" target="_blank" rel="noopener">Communityを無料でダウンロード ↗</a></div></div></div></section>
+</main>
+<div class="footer-wrap"><footer class="wrap footer full">
+ <div class="footer-cols">
+  <div><h2>ガイド</h2><ul><li><a href="/ja/blog/">ガイド一覧</a></li><li><a href="/ja/blog/#it-security">IT・セキュリティ</a></li><li><a href="/ja/blog/#compliance-legal">コンプライアンス・法務</a></li><li><a href="/ja/blog/#comparisons">比較</a></li><li><a href="/ja/blog/#how-to">手順</a></li><li><a href="/ja/blog/#architecture">アーキテクチャ</a></li></ul></div>
+  <div><h2>このページ</h2><ul><li><a href="/ja/#compare">比較</a></li><li><a href="/ja/#pilot">30日間のパイロット導入</a></li><li><a href="/ja/#faq">FAQ</a></li><li><a href="/ja/feed.xml">RSSフィード</a></li></ul></div>
+  <div><h2>Meetily公式</h2><ul><li><a href="https://meetily.ai/" target="_blank" rel="noopener">Meetily公式サイト ↗</a></li><li><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise ↗</a></li><li><a href="https://meetily.ai/pricing" target="_blank" rel="noopener">料金 ↗</a></li><li><a href="https://meetily.ai/security" target="_blank" rel="noopener">セキュリティ ↗</a></li><li><a href="https://meetily.ai/privacy" target="_blank" rel="noopener">プライバシー ↗</a></li></ul></div>
+  <div><h2>言語</h2><ul><li><a href="/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/blog/revision-seguridad-asistente-notas-ia-lista-verificacion/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/blog/securite-outil-prise-de-notes-ia/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/blog/yapay-zeka-not-alma-guvenlik-kontrol-listesi/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/blog/ukaguzi-usalama-madokezo-ai-siku-30/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li></ul></div>
+ </div>
+ <p class="footer-note"><strong>当サイトについて</strong> Meetily Enterprise Guideは非公式の情報サイトで、Meetilyの公式ウェブサイトではありません。Meetilyチームの一員が運営しているため、比較はその点を踏まえてお読みください。他社製品に関する情報は、各社の公開ドキュメントと裁判記録に基づき、それぞれの確認日を記載しています。ライセンス、価格、契約、SLAは <a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai</a> でのみ扱っています。製品名はそれぞれの所有者に帰属します。</p>
+ <span style="font-size:.8rem;color:#6e6585">© 2026 Meetily Enterprise Guide</span>
+</footer></div>
+</body>
+</html>
