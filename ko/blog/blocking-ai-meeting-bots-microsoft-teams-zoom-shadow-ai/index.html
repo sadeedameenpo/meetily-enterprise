@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="7FED7220EB9FE6A7B2532850C0921B28">
+<title>AI 회의 봇 차단: Teams·Zoom 관리자 운영 가이드</title>
+<meta name="description" content="Teams와 Zoom에서 AI 회의 봇을 차단하는 관리자용 운영 가이드입니다. Entra 동의, Teams 앱·로비 정책, Zoom Marketplace, 30일 파일럿 도입을 다룹니다.">
+<link rel="canonical" href="https://meetilyenterprise.localplayer.dev/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="en" href="https://meetilyenterprise.localplayer.dev/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="es" href="https://meetilyenterprise.localplayer.dev/es/blog/bloquear-bots-reuniones-ia-teams-zoom/">
+<link rel="alternate" hreflang="fr" href="https://meetilyenterprise.localplayer.dev/fr/blog/bloquer-bots-reunion-ia-teams-zoom-ia-fantome/">
+<link rel="alternate" hreflang="tr" href="https://meetilyenterprise.localplayer.dev/tr/blog/yapay-zeka-not-alma-botlarini-engelleme/">
+<link rel="alternate" hreflang="sw" href="https://meetilyenterprise.localplayer.dev/sw/blog/zuia-boti-ai-mikutano-teams-zoom/">
+<link rel="alternate" hreflang="ru" href="https://meetilyenterprise.localplayer.dev/ru/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="ar" href="https://meetilyenterprise.localplayer.dev/ar/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="ja" href="https://meetilyenterprise.localplayer.dev/ja/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="ko" href="https://meetilyenterprise.localplayer.dev/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="x-default" href="https://meetilyenterprise.localplayer.dev/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="sw_KE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/png" sizes="1024x1024" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="apple-touch-icon" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="alternate" type="application/rss+xml" title="Meetily Enterprise Guide" href="https://meetilyenterprise.localplayer.dev/ko/feed.xml">
+<meta property="og:site_name" content="Meetily Enterprise Guide">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 회의 봇 차단: Teams·Zoom 관리자 운영 가이드">
+<meta property="og:description" content="Teams와 Zoom에서 AI 회의 봇을 차단하는 관리자용 운영 가이드입니다. Entra 동의, Teams 앱·로비 정책, Zoom Marketplace, 30일 파일럿 도입을 다룹니다.">
+<meta property="og:url" content="https://meetilyenterprise.localplayer.dev/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<meta property="og:image" content="https://meetilyenterprise.localplayer.dev/assets/img/covers/ko/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 회의 봇 차단: Teams·Zoom 관리자 운영 가이드">
+<meta name="twitter:image:alt" content="AI 회의 봇 차단: Teams·Zoom 관리자 운영 가이드">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 회의 봇 차단: Teams·Zoom 관리자 운영 가이드">
+<meta name="twitter:description" content="Teams와 Zoom에서 AI 회의 봇을 차단하는 관리자용 운영 가이드입니다. Entra 동의, Teams 앱·로비 정책, Zoom Marketplace, 30일 파일럿 도입을 다룹니다.">
+<meta name="twitter:image" content="https://meetilyenterprise.localplayer.dev/assets/img/covers/ko/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.jpg">
+<meta property="article:published_time" content="2026-12-10T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-10T09:00:00+00:00">
+<meta property="article:section" content="IT·보안">
+<link rel="preload" as="image" href="/assets/img/covers/ko/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.webp" imagesrcset="/assets/img/covers/ko/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai-600.webp 600w, /assets/img/covers/ko/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.webp 1200w" imagesizes="(max-width: 860px) 100vw, 860px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261211">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://meetilyenterprise.localplayer.dev/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/#article","headline":"섀도 AI 없이 Teams와 Zoom에서 AI 회의 봇 차단하기","description":"Teams와 Zoom에서 AI 회의 봇을 차단하는 관리자용 운영 가이드입니다. Entra 동의, Teams 앱·로비 정책, Zoom Marketplace, 30일 파일럿 도입을 다룹니다.","image":{"@type":"ImageObject","url":"https://meetilyenterprise.localplayer.dev/assets/img/covers/ko/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.jpg","width":1200,"height":630},"datePublished":"2026-12-10T09:00:00+00:00","dateModified":"2026-12-10T09:00:00+00:00","inLanguage":"ko","author":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"publisher":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"mainEntityOfPage":"https://meetilyenterprise.localplayer.dev/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/","url":"https://meetilyenterprise.localplayer.dev/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/","articleSection":"IT·보안","wordCount":1773,"keywords":"AI 회의 봇 차단","isPartOf":{"@type":"WebSite","@id":"https://meetilyenterprise.localplayer.dev/#website","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/"},"citation":["https://learn.microsoft.com/microsoftteams/manage-external-bots","https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent","https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow","https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions","https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal","https://learn.microsoft.com/microsoftteams/manage-apps","https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby","https://learn.microsoft.com/microsoftteams/anonymous-users-in-meetings","https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0089123","https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062300","https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0088381","https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0059359","https://devforum.zoom.us/t/updates-to-meeting-sdk-authorization-faq/139269","https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part","https://help.otter.ai/hc/en-us/articles/45163325141911-Why-can-t-Otter-Notetaker-join-my-Zoom-meeting-that-requires-sign-in","https://support.read.ai/hc/en-us/articles/55230715960467-Why-is-Read-AI-recording-my-meeting","https://storage.courtlistener.com/recap/gov.uscourts.cand.454675/gov.uscourts.cand.454675.68.0.pdf"],"translationOfWork":{"@id":"https://meetilyenterprise.localplayer.dev/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/#article"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://meetilyenterprise.localplayer.dev/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://meetilyenterprise.localplayer.dev/ko/blog/"},{"@type":"ListItem","position":3,"name":"섀도 AI 없이 Teams와 Zoom에서 AI 회의 봇 차단하기","item":"https://meetilyenterprise.localplayer.dev/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/"}]},{"@type":"FAQPage","@id":"https://meetilyenterprise.localplayer.dev/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/#faq","mainEntity":[{"@type":"Question","name":"Teams에서 봇을 차단하면 Copilot도 막힙니까?","acceptedAnswer":{"@type":"Answer","text":"아니요. 외부 봇 정책은 회의에 참가하는 외부 회의록 봇에 적용됩니다. Microsoft Copilot과 진행자(Facilitator)는 Teams 모임 정책의 별도 Copilot 설정과 요약 설정으로 관리합니다."}},{"@type":"Question","name":"사용자 동의를 꺼도 기존 앱 동의는 남아 있습니까?","acceptedAnswer":{"@type":"Answer","text":"예. Microsoft에 따르면 사용자 동의 설정을 바꿔도 앞으로의 동의에만 적용됩니다. 이미 권한이 있는 앱은 각 엔터프라이즈 앱의 권한(Permissions) 페이지에서 검토하고 철회할 때까지 권한을 유지합니다."}},{"@type":"Question","name":"Teams 모임 정책 변경이 적용되기까지 얼마나 걸립니까?","acceptedAnswer":{"@type":"Answer","text":"Microsoft의 로비 문서에 따르면 변경 사항이 적용되기까지 최대 24시간이 걸릴 수 있습니다. 이를 고려해 파일럿 일정을 잡고, 넓게 적용하기 전에 작은 그룹으로 테스트하세요."}},{"@type":"Question","name":"외부 게스트가 여전히 조직의 회의에 봇을 데려올 수 있습니까?","acceptedAnswer":{"@type":"Answer","text":"예, 모임 설정이 허용한다면 가능합니다. Entra 통제는 조직의 사용자에게만 적용됩니다. 조직이 주최하는 모임에서는 외부 봇 정책, 로비 규칙, 익명 참가 설정이 게스트의 봇을 들일지 결정합니다."}},{"@type":"Question","name":"봇 없는 도구가 DLP나 eDiscovery 도구를 대체합니까?","acceptedAnswer":{"@type":"Answer","text":"아니요. 로컬 또는 자체 호스팅 회의록 도구는 회의 오디오와 녹취록이 처리되고 저장되는 위치를 바꿀 뿐입니다. Microsoft Purview, 데이터 손실 방지, eDiscovery 절차는 대체하지 않으며, 나머지 데이터에는 여전히 이런 도구와 절차가 필요합니다."}}]},{"@type":"Organization","@id":"https://meetilyenterprise.localplayer.dev/#org","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/","logo":{"@type":"ImageObject","url":"https://meetily.ai/icon_512x512@2x.png","width":1024,"height":1024}}]}</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VSCQZGR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<script>(function(){try{var ls=localStorage;if(ls.getItem('langPick')||ls.getItem('langSeen'))return;var cur='ko',alts={"en": ["/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/", "This page is available in English.", "View in English", "Dismiss", "ltr"], "es": ["/es/blog/bloquear-bots-reuniones-ia-teams-zoom/", "Esta página está disponible en español.", "Ver en español", "Cerrar", "ltr"], "fr": ["/fr/blog/bloquer-bots-reunion-ia-teams-zoom-ia-fantome/", "Cette page est disponible en français.", "Voir en français", "Fermer", "ltr"], "tr": ["/tr/blog/yapay-zeka-not-alma-botlarini-engelleme/", "Bu sayfa Türkçe olarak da okunabilir.", "Türkçe oku", "Kapat", "ltr"], "sw": ["/sw/blog/zuia-boti-ai-mikutano-teams-zoom/", "Ukurasa huu unapatikana kwa Kiswahili.", "Soma kwa Kiswahili", "Funga", "ltr"], "ru": ["/ru/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/", "Эта страница доступна на русском языке.", "Читать на русском", "Закрыть", "ltr"], "ar": ["/ar/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/", "هذه الصفحة متاحة باللغة العربية.", "اقرأ بالعربية", "إغلاق", "rtl"], "ja": ["/ja/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/", "このページは日本語でもお読みいただけます。", "日本語で読む", "閉じる", "ltr"]};var bl=(navigator.languages||[navigator.language||'']).map(function(x){return (x||'').slice(0,2).toLowerCase()});for(var i=0;i<bl.length;i++){if(bl[i]===cur)return;var a=alts[bl[i]];if(a){ls.setItem('langSeen','1');var s=document.currentScript,e=function(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};s.insertAdjacentHTML('afterend','<div class="lang-bar" role="region" aria-label="'+e(a[1])+'" lang="'+bl[i]+'" dir="'+a[4]+'"><span>'+e(a[1])+'</span> <a href="'+e(a[0])+'" data-lang="'+bl[i]+'">'+e(a[2])+'</a><button type="button" aria-label="'+e(a[3])+'" onclick="localStorage.setItem(\'langPick\',\'1\');this.parentNode.remove()">✕</button></div>');return}}}catch(x){}})();document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-lang]');if(t)try{localStorage.setItem('langPick','1')}catch(x){}document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(ev.target))d.removeAttribute('open')})});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus()})});</script>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="wrap nav">
+  <a class="brand" href="/ko/" aria-label="Meetily Enterprise Guide 홈"><img class="mark" src="https://meetily.ai/icon_512x512@2x.png" alt="" width="34" height="34"> meetily <span class="brand-sub">enterprise 가이드</span></a>
+  <nav class="navlinks" aria-label="주 메뉴">
+    <a href="/ko/#why">Meetily 선택 이유</a><a href="/ko/#compare">비교</a><a href="/ko/#deployment">도입 방식</a><a href="/ko/#industries">대상 업종</a><a class="keep" href="/ko/blog/" aria-current="page">가이드</a><a href="/ko/#faq">FAQ</a><details class="lang-switch"><summary aria-label="언어: 한국어"><span aria-hidden="true">🌐</span> <span class="ls-name">한국어</span><span class="ls-code" aria-hidden="true">KO</span></summary><ul><li><a href="/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/blog/bloquear-bots-reuniones-ia-teams-zoom/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/blog/bloquer-bots-reunion-ia-teams-zoom-ia-fantome/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/blog/yapay-zeka-not-alma-botlarini-engelleme/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/blog/zuia-boti-ai-mikutano-teams-zoom/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/ja/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <a class="btn small" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily에 문의 ↗</a>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+ <nav class="crumbs" aria-label="이동 경로"><ol><li><a href="/ko/">홈</a></li><li><a href="/ko/blog/">가이드</a></li><li><a href="/ko/blog/#it-security">IT·보안</a></li></ol></nav>
+ <header class="post-head">
+  <div class="kicker">IT·보안</div>
+  <h1>섀도 AI 없이 Teams와 Zoom에서 AI 회의 봇 차단하기</h1>
+  <p class="dek">Teams와 Zoom에서 회의록 봇을 막는 설정, 금지만으로는 역효과가 나는 이유, 금지를 대체할 30일 계획을 정리했습니다.</p>
+  <div class="post-meta"><span>Meetily Enterprise Guide 편집부</span><span>게시일 <time datetime="2026-12-10">2026년 12월 10일</time></span><span>8분 분량</span><span>출처 17개</span></div>
+ </header>
+ <figure class="cover"><img src="/assets/img/covers/ko/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.webp" srcset="/assets/img/covers/ko/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai-600.webp 600w, /assets/img/covers/ko/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.webp 1200w" sizes="(max-width: 860px) 100vw, 860px" alt="표지: 섀도 AI 없이 AI 회의 봇 차단하기" width="1200" height="630" fetchpriority="high" decoding="async"></figure>
+ <div class="post-layout">
+  <article class="prose">
+   <section class="takeaways" aria-labelledby="kt"><h2 id="kt">핵심 요약</h2><ul><li>Microsoft Teams에는 이제 외부 봇 및 모임에 대한 액세스 관리(Manage external bots and their access to meetings)라는 모임 정책이 있고, 검색된 모든 봇 차단(Block all detected bots) 옵션도 있습니다. 다만 Microsoft는 모든 봇이 차단된다고 보장하지 않는다고 밝힙니다.</li><li>AI 회의록 도구는 대부분 캘린더 권한으로 들어옵니다. 따라서 첫 번째 통제 수단은 모임 로비가 아니라 Microsoft Entra의 사용자 동의 설정과 관리자 동의 워크플로입니다.</li><li>Zoom 관리자는 게시된 앱에 Marketplace 관리자 승인을 요구할 수 있고, Marketplace Management(Marketplace 관리)에서 이미 승인된 앱을 계정 전체에서 비활성화할 수 있습니다.</li><li>봇 차단은 기기에서 오디오를 녹음하는 데스크톱·모바일 녹음 앱에는 미치지 않습니다. 승인된 대안 없이 금지만 하면 회의록 작성이 IT 부서가 볼 수 없는 도구로 옮겨 갑니다.</li><li>차단과 승인된 회의록 도구를 함께 도입하는 30일 파일럿을 운영하면 IT 부서는 감사 기록을 얻고, 직원은 IT 통제를 우회하는 방법을 그만 쓸 이유가 생깁니다.</li></ul></section>
+   <details class="toc-mobile"><summary>이 페이지의 내용</summary><ol><li><a href="#why-it-teams-are-blocking-ai-meeting-bots">IT 부서가 AI 회의 봇을 차단하는 이유</a></li><li><a href="#step-1-control-app-consent-in-microsoft-entra-id">1단계: Microsoft Entra ID에서 앱 동의 통제</a></li><li><a href="#step-2-block-notetaker-apps-in-the-teams-admin-center">2단계: Teams 관리 센터에서 회의록 앱 차단</a></li><li><a href="#step-3-set-teams-external-bot-lobby-and-anonymous-join-policies">3단계: Teams 외부 봇, 로비, 익명 참가 정책 설정</a></li><li><a href="#step-4-lock-down-zoom-marketplace-and-meeting-access">4단계: Zoom Marketplace와 회의 접근 잠그기</a></li><li><a href="#why-a-bot-ban-alone-creates-shadow-ai">봇 금지만으로는 섀도 AI가 생기는 이유</a></li><li><a href="#what-an-approved-alternative-should-look-like">바람직한 승인 대안의 조건</a></li><li><a href="#a-30-day-pilot-to-block-ai-meeting-bots-without-losing-notes">회의록을 잃지 않고 AI 회의 봇을 차단하는 30일 파일럿</a></li><li><a href="#tell-people-how-to-remove-bots-themselves">직원이 직접 봇을 제거하는 방법 안내하기</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">출처</a></li></ol></details>
+   <div class="callout lang-note"><p>영어 원문을 번역한 글입니다. 영어 자료의 인용문은 본 사이트에서 번역했습니다. 다른 제품의 메뉴와 설정 이름은 한국어 화면이 있으면 한국어 표시 이름으로, 없으면 영어 그대로 적었습니다.</p></div>
+   <p class="lede">Microsoft Teams와 Zoom에서 AI 회의 봇을 차단하려면 Microsoft Entra에서 앱 동의를 통제하고, Teams와 Zoom Marketplace에서 앱을 차단하고, Teams의 외부 봇 정책과 로비 정책을 설정하세요. 이런 통제 수단은 효과가 있지만, 누군가의 노트북에서 실행되는 녹음 앱은 하나도 잡아내지 못합니다. 차단과 함께 승인된 회의록 도구를 제공하지 않으면 회의록 수요는 IT 부서가 볼 수 없는 도구로 옮겨 갑니다.</p>
+
+<h2 id="why-it-teams-are-blocking-ai-meeting-bots">IT 부서가 AI 회의 봇을 차단하는 이유</h2>
+<p>IT 부서가 AI 회의 봇을 차단하는 이유는 한 사람의 선택 때문에 통화 참가자 전원이 녹음되기 때문입니다. Otter, Read AI, Fireflies 같은 회의록 도구는 참가자로 회의에 들어오며, 보통 누군가 자신의 캘린더를 연결한 것이 계기입니다. Microsoft의 관리자 문서도 이제 이런 외부 봇이 “참가자가 모르는 사이에 모임을 녹음/녹화하거나 내용을 기록”할 수 있고 회의 데이터를 “조직의 규정 준수 경계 외부”에 저장할 수 있다고 설명합니다<a class="ref" href="#src-1">[1]</a>.</p>
+<p>법적 압박도 있습니다. 2026년 8월, 캘리포니아의 한 연방법원은 Otter Notetaker가 모든 참가자의 동의 없이 회의를 녹음했다고 주장하는 집단소송(class action)에서 Otter의 소송 기각 신청(motion to dismiss)을 일부 받아들이지 않았습니다<a class="ref" href="#src-17">[17]</a>. 이 사건과 다른 사건은 본 사이트의 <a href="/ko/blog/ai-notetaker-lawsuits-privacy-audits-otter-granola-read-ai/">AI 회의록 도구 소송 요약</a>에서 다룹니다.</p>
+<p>아래 운영 가이드는 4개 계층으로 나뉩니다. 누가 앱에 접근 권한을 줄 수 있는지, 어떤 앱을 허용하는지, 어떤 봇이 회의에 들어오는지, 사람들이 대신 무엇을 쓰는지입니다.</p>
+
+<h2 id="step-1-control-app-consent-in-microsoft-entra-id">1단계: Microsoft Entra ID에서 앱 동의 통제</h2>
+<p>회의 봇은 대부분 회의 링크가 아니라 캘린더 접근 권한으로 들어옵니다. 사용자가 회사 계정으로 공급업체 서비스에 로그인하고 자신의 캘린더를 읽도록 동의하는 방식입니다. 이 문부터 닫으세요.</p>
+<ol class="steps">
+<li><strong>사용자 동의를 제한하세요.</strong> Microsoft Entra 관리 센터에서 엔터프라이즈 응용 프로그램(Enterprise applications) &gt; 동의 및 권한 &gt; 사용자 동의 설정(User consent settings)으로 이동하세요. Do not allow user consent(사용자 동의 허용 안 함)나 선택한 권한에 대해 확인된 게시자의 앱에 대한 사용자 동의 허용(Allow user consent for apps from verified publishers, for selected permissions)을 고르세요<a class="ref" href="#src-2">[2]</a>.</li>
+<li><strong>관리자 동의 워크플로를 켜세요.</strong> 동의 및 권한 &gt; Admin consent settings(관리자 동의 설정)에서 사용자가 동의할 수 없는 앱에 대한 관리자 동의를 요청할 수 있음(Users can request admin consent to apps they are unable to consent to)을 예(Yes)로 설정하고 검토자를 지정하세요<a class="ref" href="#src-3">[3]</a>. 그러면 사용자에게 막다른 화면 대신 요청 버튼이 표시됩니다. Microsoft는 이 설정이 적용되기까지 최대 1시간이 걸릴 수 있다고 안내합니다.</li>
+<li><strong>이미 있는 권한 부여를 검토하세요.</strong> 동의 설정을 바꿔도 앞으로의 동의에만 적용됩니다<a class="ref" href="#src-2">[2]</a>. 엔터프라이즈 응용 프로그램 &gt; 모든 애플리케이션에서 회의록 앱마다 권한(Permissions)을 여세요. 관리자 동의는 포털에서 철회할 수 있지만, 사용자 동의로 부여된 권한은 Microsoft Graph나 PowerShell로 철회해야 합니다<a class="ref" href="#src-4">[4]</a>.</li>
+<li><strong>특정 앱을 비활성화하세요.</strong> 앱을 완전히 막으려면 앱을 열고 속성으로 이동해 사용자가 로그인할 수 있도록 설정하시겠습니까?(Enabled for users to sign-in?)를 아니요(No)로 설정하세요. Microsoft는 이렇게 하면 해당 앱에 토큰이 발급되지 않는다고 설명합니다<a class="ref" href="#src-5">[5]</a>.</li>
+</ol>
+<div class="callout"><p><strong>철회는 차단이 아닙니다.</strong> Microsoft는 권한을 철회해도 사용자가 다시 동의하는 것은 막지 못한다고 지적합니다<a class="ref" href="#src-4">[4]</a>. 오래된 권한 부여를 정리하기 전에 위 1, 2번 항목의 동의 설정부터 하세요.</p></div>
+
+<h2 id="step-2-block-notetaker-apps-in-the-teams-admin-center">2단계: Teams 관리 센터에서 회의록 앱 차단</h2>
+<p>일부 회의록 도구는 Teams 앱도 제공합니다. Teams 관리 센터에서 Teams 앱 &gt; 앱 관리(Teams apps &gt; Manage apps)로 이동해 앱을 선택하고 차단(Block)을 고르세요<a class="ref" href="#src-6">[6]</a>. 모든 타사 앱의 기본값을 바꾸려면 작업 &gt; 조직 전체 앱 설정(Actions &gt; Org-wide app settings)을 여세요. Microsoft에 따르면 이제 타사 앱(Third-party apps) 아래의 컨트롤 하나로 신규·기존 타사 앱과 에이전트의 사용 가능 여부를 관리합니다<a class="ref" href="#src-6">[6]</a>.</p>
+<p>Teams 앱을 차단해도 캘린더 초대로 참가하는 봇은 막지 못합니다. 그런 봇은 게스트로 참가하기 때문입니다. 그래서 3단계가 필요합니다.</p>
+
+<h2 id="step-3-set-teams-external-bot-lobby-and-anonymous-join-policies">3단계: Teams 외부 봇, 로비, 익명 참가 정책 설정</h2>
+<p>이 설정은 조직이 주최하는 모임에 봇이 들어오려 할 때 어떻게 처리할지 정합니다.</p>
+<h3 id="manage-external-bots">외부 봇 관리</h3>
+<p>Teams 관리 센터에서 모임 &gt; 모임 정책 &gt; 모임 참가 &amp; 로비(Meeting join &amp; lobby)로 이동해 외부 봇 및 모임에 대한 액세스 관리를 찾으세요. 옵션은 3가지입니다<a class="ref" href="#src-1">[1]</a>.</p>
+<ul>
+<li><strong>봇 검색 안 함(Do not detect bots).</strong> 봇을 다른 참가자와 똑같이 취급합니다.</li>
+<li><strong>감지된 경우 참가하기 전에 승인 필요(When detected, require approval before joining).</strong> 기본값입니다. 감지된 봇은 로비에서 대기하며, 이끌이가 판단할 수 있도록 봇으로 표시됩니다.</li>
+<li><strong>검색된 모든 봇 차단.</strong> 감지된 봇은 참가할 수 없고, 이끌이도 입장을 허용할 수 없습니다.</li>
+</ul>
+<p>PowerShell에서는 Teams 모임 정책의 <code>-ExternalBotAccessMode</code> 매개변수로 설정합니다. Microsoft는 조직 전체에 적용하기 전에 선택한 그룹으로 차단 옵션을 테스트할 것을 권장합니다<a class="ref" href="#src-1">[1]</a>.</p>
+<p>한계도 알아 두세요. Microsoft에 따르면 감지되지 않는 봇이 있을 수 있고, 사람이 봇으로 잘못 표시될 수도 있으며, 차단 옵션에 대해서는 “모든 외부 봇이 차단된다는 보장은 없습니다”<a class="ref" href="#src-1">[1]</a>.</p>
+<h3 id="tighten-the-lobby-and-anonymous-join">로비와 익명 참가 강화</h3>
+<ul>
+<li><strong>로비에서 허용할 수 있는 사람(Who can admit from lobby).</strong> Microsoft는 승인 옵션을 쓸 때 참석자가 봇을 들여보내지 못하도록 이끌이와 공동 이끌이만 입장을 허용하게 할 것을 제안합니다<a class="ref" href="#src-1">[1]</a>.</li>
+<li><strong>누가 로비를 통과할 수 있나요?(Who can bypass the lobby?)</strong> 기본값은 People in my org and guests(내 조직의 사용자 및 게스트)입니다. 더 좁은 옵션으로 People who were invited(초대받은 사용자)와 이끌이 및 공동 이끌이만(Only organizers and co-organizers)이 있습니다<a class="ref" href="#src-7">[7]</a>.</li>
+<li><strong>Anonymous users can join a meeting unverified(익명 사용자가 확인 없이 모임에 참가 가능).</strong> 회사 또는 학교 계정으로 로그인하지 않고 참가하는 사람은 모두 익명 사용자로 간주되며, 게스트 봇 상당수가 여기에 해당합니다. 이 모임 정책을 끄거나, 익명 사용자에게 이메일 코드로 확인을 요구하면(Teams Premium 기능) 확인되지 않은 참가자를 막을 수 있습니다. Microsoft는 기존의 조직 전체 설정인 Anonymous users can join a meeting(익명 사용자가 모임에 참가 가능)은 없어질 예정이라고 밝힙니다<a class="ref" href="#src-8">[8]</a>.</li>
+</ul>
+<p>이끌이는 모임마다 로비 기본값을 바꿀 수 있습니다. 이를 강제하려면 모임 템플릿이나 민감도 레이블이 필요하며, 둘 다 Teams Premium 기능입니다. 정책 변경이 적용되기까지 최대 24시간이 걸릴 수 있습니다<a class="ref" href="#src-7">[7]</a>.</p>
+
+<h2 id="step-4-lock-down-zoom-marketplace-and-meeting-access">4단계: Zoom Marketplace와 회의 접근 잠그기</h2>
+<p>Zoom에서는 많은 회의록 도구가 Marketplace 앱으로 연결됩니다. Zoom의 관리자 통제 기능은 Marketplace Management에 있습니다.</p>
+<ol class="steps">
+<li><strong>앱에 승인을 요구하세요.</strong> 관리자로 Zoom Marketplace에 로그인해 왼쪽 아래의 Marketplace admin(Marketplace 관리자)을 클릭한 다음 Marketplace Management &gt; Permissions(권한)로 이동하세요. Require published apps to be approved by Marketplace admin(게시된 앱은 Marketplace 관리자 승인 필요)을 켜세요. 개발 중인 앱과 베타 앱에도 같은 옵션이 있습니다<a class="ref" href="#src-9">[9]</a>.</li>
+<li><strong>요청을 검토하세요.</strong> Marketplace Management &gt; App requests(앱 요청)의 Active requests(활성 요청) 탭에서 사용자가 요청한 앱을 볼 수 있습니다<a class="ref" href="#src-10">[10]</a>.</li>
+<li><strong>이미 승인된 앱을 비활성화하세요.</strong> Marketplace Management &gt; App on the account(계정의 앱)에서 Approved Apps(승인된 앱)를 열고 Action(작업) 아래의 토글로 조직 사용자에게 앱을 비활성화하세요<a class="ref" href="#src-10">[10]</a>.</li>
+<li><strong>회의 단위 보호 기능을 쓰세요.</strong> Zoom의 봇 차단 가이드는 Meeting SDK 차단·허용 목록, 참가 시 로그인 요구, 특정 도메인 차단, 게스트를 대기실에 대기시키기, 봇 차단 대시보드를 소개합니다. Zoom Web App에 내장된 봇 보호 기능은 모든 계정에서 켜져 있으며 끌 수 없습니다<a class="ref" href="#src-11">[11]</a>. Zoom 가이드는 기능마다 메뉴 경로를 알려 주지 않습니다. 예를 들어 대기실은 Admin Center &gt; Settings &gt; Meeting &gt; Security(관리 센터 &gt; 설정 &gt; 회의 &gt; 보안)에 있습니다<a class="ref" href="#src-12">[12]</a>.</li>
+</ol>
+<p>Zoom은 봇 관련 규칙도 바꿨습니다. 2026년 3월 2일부터 자기 계정 밖의 회의에 참가하는 Meeting SDK 앱은 앱을 승인했고 회의에 참석 중인 사용자의 “On Behalf Of” 토큰이 필요합니다. 그 사용자가 나가면 세션이 끝납니다<a class="ref" href="#src-13">[13]</a>. 예를 들어 Otter는 이제 Otter Notetaker가 로그인이 필요한 Zoom 회의에는 참가할 수 없다고 안내합니다<a class="ref" href="#src-15">[15]</a>.</p>
+
+<div class="table-wrap"><table><caption>Teams와 Zoom의 봇 차단 통제 수단: 각각 막는 것과 놓치는 것. 2026년 12월 확인.</caption>
+<thead><tr><th scope="col">통제 수단</th><th scope="col">위치</th><th scope="col">막는 것</th><th scope="col">놓치는 것</th></tr></thead>
+<tbody>
+<tr><th scope="row">사용자 동의 끄기, 관리자 워크플로 켜기</th><td>Microsoft Entra</td><td>조직 사용자가 회의록 앱에 새로 주는 캘린더 권한</td><td>이미 부여된 권한, 개인 계정</td></tr>
+<tr><th scope="row">앱 로그인 비활성화</th><td>Microsoft Entra</td><td>조직 사용자가 회사 계정으로 해당 앱에 로그인하는 것</td><td>다른 회사의 게스트가 데려오는 봇</td></tr>
+<tr><th scope="row">Teams 앱 차단</th><td>Teams 관리 센터</td><td>Teams 안의 공급업체 앱</td><td>회의 링크로 참가하는 봇</td></tr>
+<tr><th scope="row">검색된 모든 봇 차단</th><td>Teams 모임 정책</td><td>조직이 주최하는 모임에서 감지된 봇</td><td>감지되지 않은 봇, 다른 회사가 주최하는 모임</td></tr>
+<tr><th scope="row">Marketplace 관리자 승인</th><td>Zoom Marketplace</td><td>검토 없는 신규 Zoom 앱 설치</td><td>게스트로 참가하는 캘린더 연동 방식 봇</td></tr>
+<tr><th scope="row">로그인 요구, 대기실</th><td>Zoom 설정</td><td>상당수 게스트 봇</td><td>실제 게스트에게도 불편 발생</td></tr>
+<tr><th scope="row">위의 어떤 수단이든</th><td>어디서든</td><td>봇</td><td>기기에서 녹음하는 데스크톱·휴대폰 앱</td></tr>
+</tbody></table></div>
+
+<h2 id="why-a-bot-ban-alone-creates-shadow-ai">봇 금지만으로는 섀도 AI가 생기는 이유</h2>
+<p>금지만 하면 봇은 사라지지만, 사람들은 여전히 회의록이 필요하므로 다른 도구를 찾습니다. 섀도 AI는 IT 부서가 모르거나 승인하지 않은 상태로 업무에 쓰는 AI 도구를 말합니다. 회의록은 흔한 사례입니다. Microsoft의 2024 Work Trend Index에서 AI 사용자의 78%가 직장에 자신의 AI 도구를 가져와 쓴다고 답했고, 중소기업에서는 그 비율이 80%였습니다<a class="ref" href="#src-14">[14]</a>.</p>
+<p>IT 통제를 우회하는 방법은 이미 제품에 들어 있습니다. Read AI는 사용자가 데스크톱 앱이나 모바일 앱으로 녹음하면 회의에 참가하지도, 채팅에 글을 올리지도 않는다고 밝힙니다<a class="ref" href="#src-16">[16]</a>. Otter는 봇이 Zoom 회의에 들어가지 못하면 데스크톱 앱으로 전환하라고 사용자에게 안내합니다<a class="ref" href="#src-15">[15]</a>. 둘 다 조직의 로비, Entra 동의 로그, Zoom Marketplace에 나타나지 않습니다. 개인 이메일로 가입하면 Entra를 완전히 벗어날 수도 있습니다.</p>
+<figure class="diagram"><svg viewBox="0 0 800 300" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><title id="d1t">금지만 할 때와 금지와 승인된 대안을 함께 쓸 때</title><desc id="d1d">금지만 하면 회의록 수요는 IT 부서가 볼 수 없는 데스크톱 앱과 개인 계정으로 옮겨 갑니다. 금지와 함께 승인된 도구를 제공하면 회의록은 보존 정책과 감사 로그가 있는 알려진 도구로 옮겨 갑니다.</desc>
+<text x="20" y="34" font-size="16" font-weight="600" fill="#b45309">금지만</text>
+<rect x="20" y="48" width="220" height="80" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="130" y="84" font-size="15" text-anchor="middle" fill="#1f1b3a">봇 차단</text><text x="130" y="106" font-size="14" text-anchor="middle" fill="#6b6280">Teams·Zoom에서</text>
+<line x1="240" y1="88" x2="282" y2="88" stroke="#6b6280" stroke-width="2"/><polygon points="282,82 292,88 282,94" fill="#6b6280"/>
+<rect x="292" y="48" width="220" height="80" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="402" y="84" font-size="15" text-anchor="middle" fill="#1f1b3a">회의록 수요는 그대로</text><text x="402" y="106" font-size="14" text-anchor="middle" fill="#6b6280">승인된 대안 없음</text>
+<line x1="512" y1="88" x2="554" y2="88" stroke="#6b6280" stroke-width="2"/><polygon points="554,82 564,88 554,94" fill="#6b6280"/>
+<rect x="564" y="48" width="216" height="80" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="672" y="84" font-size="15" text-anchor="middle" fill="#1f1b3a">데스크톱 앱, 개인</text><text x="672" y="106" font-size="14" text-anchor="middle" fill="#6b6280">계정, 감사 기록 없음</text>
+<text x="20" y="184" font-size="16" font-weight="600" fill="#168b70">금지와 승인된 대안</text>
+<rect x="20" y="198" width="220" height="80" rx="12" fill="#e5faf3" stroke="#168b70"/><text x="130" y="234" font-size="15" text-anchor="middle" fill="#1f1b3a">봇 차단</text><text x="130" y="256" font-size="14" text-anchor="middle" fill="#6b6280">Teams·Zoom에서</text>
+<line x1="240" y1="238" x2="282" y2="238" stroke="#6b6280" stroke-width="2"/><polygon points="282,232 292,238 282,244" fill="#6b6280"/>
+<rect x="292" y="198" width="220" height="80" rx="12" fill="#e5faf3" stroke="#168b70"/><text x="402" y="234" font-size="15" text-anchor="middle" fill="#1f1b3a">승인된 도구 제공</text><text x="402" y="256" font-size="14" text-anchor="middle" fill="#6b6280">명확한 안내와 함께</text>
+<line x1="512" y1="238" x2="554" y2="238" stroke="#6b6280" stroke-width="2"/><polygon points="554,232 564,238 554,244" fill="#6b6280"/>
+<rect x="564" y="198" width="216" height="80" rx="12" fill="#e5faf3" stroke="#168b70"/><text x="672" y="234" font-size="15" text-anchor="middle" fill="#1f1b3a">알려진 도구, 보존 정책</text><text x="672" y="256" font-size="14" text-anchor="middle" fill="#6b6280">감사 로그</text>
+</svg><figcaption>봇을 차단하면 사람들이 쓰는 도구가 바뀔 뿐, 회의록 작성은 계속됩니다.</figcaption></figure>
+<p>차단은 유지하세요. 같은 주에 승인된 대안을 내놓으세요.</p>
+
+<h2 id="what-an-approved-alternative-should-look-like">바람직한 승인 대안의 조건</h2>
+<p>승인된 대안에는 알려진 데이터 경로, 관리자 통제, 감사 기록, 동의 관행이 있는 것이 좋습니다. 도구를 고르기 전에 이 조건을 문서로 정리하세요. 대부분의 보안팀은 다음 짧은 목록에 동의할 수 있습니다.</p>
+<ul>
+<li><strong>알려진 데이터 경로.</strong> 오디오, 녹취록, 요약이 어디로 가는지, 어떤 AI 공급업체가 보는지 설명할 수 있음.</li>
+<li><strong>관리자 통제.</strong> 중앙 계정 발급(프로비저닝), 역할, 조직이 정하는 보존 정책.</li>
+<li><strong>감사 기록.</strong> 누가, 언제, 어느 기기에서 어떤 회의를 녹음했는지에 대한 기록.</li>
+<li><strong>관행으로 자리 잡은 동의.</strong> 녹음하는 통화를 시작할 때 알리는 표준 고지.</li>
+</ul>
+<p>Microsoft Copilot과 Teams Premium 요약 라이선스가 이미 있다면, 데이터가 Microsoft 365 안에 머무르므로 이 기능부터 검토하는 것이 자연스럽습니다. 본 사이트의 <a href="/ko/blog/does-microsoft-teams-have-ai-note-taker/">Teams에 AI 회의록 기능이 있는지</a> 다룬 가이드에 라이선스별 비용이 정리되어 있습니다.</p>
+<p>또 다른 선택지는 조직이 직접 호스팅하는 <a href="https://meetily.ai/bot-free" target="_blank" rel="noopener">봇 없는 데스크톱 녹음</a>입니다. <a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise</a>는 사용자의 컴퓨터에서 시스템 오디오와 마이크를 녹음하므로 통화에 아무것도 참가하지 않습니다. 운영 위치는 조직의 서버, AWS·Azure·GCP, EU 내 데이터 센터이며, 폐쇄망(인터넷과 완전히 분리된 환경) 옵션도 있습니다. 관리자 대시보드에서 계정 발급, 라이선스 할당, 역할, 보존 정책을 관리하고, 감사 로그 뷰어로 누가, 언제, 어느 기기에서 무엇을 녹음했는지 볼 수 있습니다. Meetily 배포 가이드에 따르면 자체 호스팅(직접 운영하는 서버) 설치는 기본적으로 회의 데이터를 조직의 인프라 안에 두며, Meetily 서버로는 전혀 보내지 않습니다.</p>
+<p>한계도 알아 두세요. Meetily Enterprise는 Microsoft Purview, DLP, eDiscovery 절차를 대체하지 않습니다. 바뀌는 것은 회의 오디오와 회의록이 처리되는 위치입니다.</p>
+<aside class="inline-cta"><p>자체 호스팅 회의록 도구의 파일럿 도입을 계획하고 있습니까? Meetily의 <a href="https://meetily.ai/guides/enterprise-deployment" target="_blank" rel="noopener">엔터프라이즈 배포 가이드</a>에서 설정 방법을 다룹니다.</p></aside>
+
+<h2 id="a-30-day-pilot-to-block-ai-meeting-bots-without-losing-notes">회의록을 잃지 않고 AI 회의 봇을 차단하는 30일 파일럿</h2>
+<p>Microsoft도 먼저 선택한 그룹으로 차단을 테스트하라고 권장합니다<a class="ref" href="#src-1">[1]</a>. 이를 4주 계획으로 바꿔 보세요.</p>
+<ol class="steps">
+<li><strong>1주 차: 현황 파악.</strong> Entra 엔터프라이즈 응용 프로그램과 Zoom의 Approved Apps에서 회의록 앱 목록을 만드세요. 누가 어떤 회의에 쓰는지 기록하세요. 1~2개 팀으로 파일럿 그룹을 정하세요.</li>
+<li><strong>2주 차: 파일럿 그룹 정책.</strong> 검색된 모든 봇 차단과 더 엄격한 로비 규칙을 적용한 Teams 모임 정책을 파일럿 그룹에만 할당하세요. Entra 관리자 동의 워크플로를 켜세요. Teams 변경 사항이 적용되기까지 최대 24시간을 잡아 두세요.</li>
+<li><strong>3주 차: 승인된 대안 배포.</strong> 같은 날 파일럿 그룹에 승인된 도구를 제공하고, 도입 이유와 녹음 고지 방법을 한 단락으로 정리한 안내문을 함께 보내세요.</li>
+<li><strong>4주 차: 검토와 확대.</strong> 로비 보고서, 동의 요청, 승인된 도구의 사용 현황을 확인하세요. 문제가 생긴 부분을 고치고 나서 다음 그룹으로 정책을 확대하세요.</li>
+</ol>
+<p>공급업체 자체를 검토할 때는 본 사이트의 <a href="/ko/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">30일 엔터프라이즈 AI 회의록 도구 보안 검토 체크리스트</a>를 쓰세요.</p>
+
+<h2 id="tell-people-how-to-remove-bots-themselves">직원이 직접 봇을 제거하는 방법 안내하기</h2>
+<p>회의록 도구를 설치할 생각이 없었던 직원도 많습니다. 요약 링크를 클릭했다가 캘린더를 연결한 경우입니다. 헬프데스크가 유일한 창구가 되지 않도록 직접 따라 할 수 있는 단계를 알려 주세요. 본 사이트의 <a href="/ko/blog/how-to-remove-otter-ai-from-zoom-calendar/">Zoom과 캘린더에서 Otter 제거하기</a>와 <a href="/ko/blog/turn-off-remove-read-ai-microsoft-teams/">Teams에서 Read AI 끄기</a> 가이드가 오래된 녹음 삭제를 포함해 사용자 쪽 절차를 다룹니다.</p>
+   
+   <section class="post-section" aria-labelledby="faq"><h2 id="faq">자주 묻는 질문</h2><div class="faq"><details><summary>Teams에서 봇을 차단하면 Copilot도 막힙니까?</summary><p>아니요. 외부 봇 정책은 회의에 참가하는 외부 회의록 봇에 적용됩니다. Microsoft Copilot과 진행자(Facilitator)는 Teams 모임 정책의 별도 Copilot 설정과 요약 설정으로 관리합니다.</p></details><details><summary>사용자 동의를 꺼도 기존 앱 동의는 남아 있습니까?</summary><p>예. Microsoft에 따르면 사용자 동의 설정을 바꿔도 앞으로의 동의에만 적용됩니다. 이미 권한이 있는 앱은 각 엔터프라이즈 앱의 권한(Permissions) 페이지에서 검토하고 철회할 때까지 권한을 유지합니다.</p></details><details><summary>Teams 모임 정책 변경이 적용되기까지 얼마나 걸립니까?</summary><p>Microsoft의 로비 문서에 따르면 변경 사항이 적용되기까지 최대 24시간이 걸릴 수 있습니다. 이를 고려해 파일럿 일정을 잡고, 넓게 적용하기 전에 작은 그룹으로 테스트하세요.</p></details><details><summary>외부 게스트가 여전히 조직의 회의에 봇을 데려올 수 있습니까?</summary><p>예, 모임 설정이 허용한다면 가능합니다. Entra 통제는 조직의 사용자에게만 적용됩니다. 조직이 주최하는 모임에서는 외부 봇 정책, 로비 규칙, 익명 참가 설정이 게스트의 봇을 들일지 결정합니다.</p></details><details><summary>봇 없는 도구가 DLP나 eDiscovery 도구를 대체합니까?</summary><p>아니요. 로컬 또는 자체 호스팅 회의록 도구는 회의 오디오와 녹취록이 처리되고 저장되는 위치를 바꿀 뿐입니다. Microsoft Purview, 데이터 손실 방지, eDiscovery 절차는 대체하지 않으며, 나머지 데이터에는 여전히 이런 도구와 절차가 필요합니다.</p></details></div></section>
+   <section class="post-section sources" aria-labelledby="sources"><h2 id="sources">출처</h2><ol><li id="src-1">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/manage-external-bots" target="_blank" rel="nofollow noopener">Manage external bots and their access to meetings hosted in your organization</a>, 2026-11-24. 2026년 12월 10일 확인.</li><li id="src-2">Microsoft Learn, <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent" target="_blank" rel="nofollow noopener">Configure how users consent to applications</a>, 2026-12-07. 2026년 12월 10일 확인.</li><li id="src-3">Microsoft Learn, <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow" target="_blank" rel="nofollow noopener">Configure the admin consent workflow</a>, 2026-02-19. 2026년 12월 10일 확인.</li><li id="src-4">Microsoft Learn, <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions" target="_blank" rel="nofollow noopener">Review permissions granted to enterprise applications</a>, 2026-12-07. 2026년 12월 10일 확인.</li><li id="src-5">Microsoft Learn, <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal" target="_blank" rel="nofollow noopener">Disable user sign-in for application</a>, 2026-12-07. 2026년 12월 10일 확인.</li><li id="src-6">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/manage-apps" target="_blank" rel="nofollow noopener">Manage your apps in the Microsoft Teams admin center</a>, 2026-08-18. 2026년 12월 10일 확인.</li><li id="src-7">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby" target="_blank" rel="nofollow noopener">IT Admins - Manage lobby options in Microsoft Teams</a>, 2026-07-09. 2026년 12월 10일 확인.</li><li id="src-8">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/anonymous-users-in-meetings" target="_blank" rel="nofollow noopener">Manage anonymous participant access to Teams meetings and events (IT admins)</a>, 2026-11-07. 2026년 12월 10일 확인.</li><li id="src-9">Zoom Support, <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0089123" target="_blank" rel="nofollow noopener">Managing permissions for the Zoom Marketplace</a>. 2026년 12월 10일 확인.</li><li id="src-10">Zoom Support, <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0062300" target="_blank" rel="nofollow noopener">Managing app requests and pre-approvals</a>. 2026년 12월 10일 확인.</li><li id="src-11">Zoom Support, <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0088381" target="_blank" rel="nofollow noopener">Blocking bots from joining meetings and webinars</a>. 2026년 12월 10일 확인.</li><li id="src-12">Zoom Support, <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0059359" target="_blank" rel="nofollow noopener">Enabling and customizing the waiting room</a>. 2026년 12월 10일 확인.</li><li id="src-13">Zoom Developer Forum, <a href="https://devforum.zoom.us/t/updates-to-meeting-sdk-authorization-faq/139269" target="_blank" rel="nofollow noopener">Updates to Meeting SDK Authorization FAQ</a>, 2025-12-05. 2026년 12월 10일 확인.</li><li id="src-14">Microsoft WorkLab, <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part" target="_blank" rel="nofollow noopener">AI at Work Is Here. Now Comes the Hard Part (2024 Work Trend Index)</a>, 2024-05-08. 2026년 12월 10일 확인.</li><li id="src-15">Otter.ai Help Center, <a href="https://help.otter.ai/hc/en-us/articles/45163325141911-Why-can-t-Otter-Notetaker-join-my-Zoom-meeting-that-requires-sign-in" target="_blank" rel="nofollow noopener">Why can&#x27;t Otter Notetaker join my Zoom meeting that requires sign-in?</a>, 2026-11-19. 2026년 12월 10일 확인.</li><li id="src-16">Read AI Support, <a href="https://support.read.ai/hc/en-us/articles/55230715960467-Why-is-Read-AI-recording-my-meeting" target="_blank" rel="nofollow noopener">Why is Read AI recording my meeting?</a>, 2026-12-01. 2026년 12월 10일 확인.</li><li id="src-17">U.S. District Court, Northern District of California (via CourtListener), <a href="https://storage.courtlistener.com/recap/gov.uscourts.cand.454675/gov.uscourts.cand.454675.68.0.pdf" target="_blank" rel="noopener">In re Otter.AI Privacy Litigation, No. 25-cv-06911-EKL, Order Granting Motion to Dismiss in Part (Dkt. 68)</a>, 2026-08-13. 2026년 12월 10일 확인.</li></ol></section>
+   <section class="post-section"><p class="disclosure"><strong>공개 사항.</strong> 이 가이드는 Meetily 팀의 구성원이 운영하는 비공식 사이트에 게시됩니다. 다른 제품에 관한 사실은 해당 제품의 공개 페이지에서 가져왔으며, 출처에 적힌 날짜에 확인했습니다. 내용이 바뀌었다면 해당 공급업체의 최신 문서가 우선합니다.</p></section>
+  </article>
+  <aside class="toc" aria-label="이 페이지의 내용"><h2>이 페이지의 내용</h2><ol><li><a href="#why-it-teams-are-blocking-ai-meeting-bots">IT 부서가 AI 회의 봇을 차단하는 이유</a></li><li><a href="#step-1-control-app-consent-in-microsoft-entra-id">1단계: Microsoft Entra ID에서 앱 동의 통제</a></li><li><a href="#step-2-block-notetaker-apps-in-the-teams-admin-center">2단계: Teams 관리 센터에서 회의록 앱 차단</a></li><li><a href="#step-3-set-teams-external-bot-lobby-and-anonymous-join-policies">3단계: Teams 외부 봇, 로비, 익명 참가 정책 설정</a></li><li><a href="#step-4-lock-down-zoom-marketplace-and-meeting-access">4단계: Zoom Marketplace와 회의 접근 잠그기</a></li><li><a href="#why-a-bot-ban-alone-creates-shadow-ai">봇 금지만으로는 섀도 AI가 생기는 이유</a></li><li><a href="#what-an-approved-alternative-should-look-like">바람직한 승인 대안의 조건</a></li><li><a href="#a-30-day-pilot-to-block-ai-meeting-bots-without-losing-notes">회의록을 잃지 않고 AI 회의 봇을 차단하는 30일 파일럿</a></li><li><a href="#tell-people-how-to-remove-bots-themselves">직원이 직접 봇을 제거하는 방법 안내하기</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">출처</a></li></ol></aside>
+ </div>
+</div>
+<section class="wrap related" aria-labelledby="rel"><h2 id="rel">관련 가이드</h2><div class="post-grid"><a class="post-card" href="/ko/blog/turn-off-remove-read-ai-microsoft-teams/">
+ <img src="/assets/img/covers/ko/turn-off-remove-read-ai-microsoft-teams-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">사용 방법</span><h3>Teams에서 Read AI를 끄고 제거하는 방법(사용자 및 관리자)</h3><p>Read AI는 요약 메일을 타고 퍼집니다. 직접 끄는 방법과 함께, 사람들이 IT 통제를 우회하는 방법을 찾지 않게 하면서 IT 부서가 차단하는 방법을 정리했습니다.</p></div>
+</a><a class="post-card" href="/ko/blog/how-to-remove-otter-ai-from-zoom-calendar/">
+ <img src="/assets/img/covers/ko/how-to-remove-otter-ai-from-zoom-calendar-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">사용 방법</span><h3>Zoom, Google Meet, 캘린더에서 Otter.ai를 제거하는 방법</h3><p>올바른 순서로 따라 하는 5단계와 함께, 통화 중에 호스트가 Otter 봇을 내보내는 방법과 녹음을 삭제하는 방법을 정리했습니다.</p></div>
+</a><a class="post-card" href="/ko/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+ <img src="/assets/img/covers/ko/30-day-enterprise-ai-notetaker-security-review-checklist-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">IT·보안</span><h3>AI 회의록 도구 30일 보안 검토: 12개 항목 체크리스트</h3><p>어떤 AI 회의록 도구 공급업체에든 물어볼 12가지 점검 질문, 종료일이 정해진 파일럿 계획, 앱이 실제로 무엇을 보내는지 확인하는 명령을 담았습니다.</p></div>
+</a></div></section>
+<section class="section"><div class="wrap"><div class="cta"><div class="eyebrow" style="background:#ffffff12;border-color:#66558d;color:#e2d9ff">MEETILY ENTERPRISE</div><h2>봇 없는 회의록을 조직이 통제하는 인프라에서.</h2><p>Meetily는 각 사용자의 컴퓨터에서 녹음하며, 사내 네트워크 안에서만 운영할 수도 있습니다. 자체 호스팅 파일럿 도입은 Meetily 팀에 문의하세요. 먼저 무료 Community Edition을 써 볼 수도 있습니다.</p><div class="cta-links"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Enterprise 파일럿 범위 정하기 ↗</a><a class="btn secondary" href="https://meetily.ai/downloads" target="_blank" rel="noopener">Community 다운로드(무료) ↗</a></div></div></div></section>
+</main>
+<div class="footer-wrap"><footer class="wrap footer full">
+ <div class="footer-cols">
+  <div><h2>가이드</h2><ul><li><a href="/ko/blog/">전체 가이드</a></li><li><a href="/ko/blog/#it-security">IT·보안</a></li><li><a href="/ko/blog/#compliance-legal">규정 준수·법무</a></li><li><a href="/ko/blog/#comparisons">비교</a></li><li><a href="/ko/blog/#how-to">사용 방법</a></li><li><a href="/ko/blog/#architecture">아키텍처</a></li></ul></div>
+  <div><h2>이 페이지</h2><ul><li><a href="/ko/#compare">비교</a></li><li><a href="/ko/#pilot">30일 파일럿 도입</a></li><li><a href="/ko/#faq">FAQ</a></li><li><a href="/ko/feed.xml">RSS 피드</a></li></ul></div>
+  <div><h2>Meetily 공식 사이트</h2><ul><li><a href="https://meetily.ai/" target="_blank" rel="noopener">Meetily 웹사이트 ↗</a></li><li><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise ↗</a></li><li><a href="https://meetily.ai/pricing" target="_blank" rel="noopener">가격 ↗</a></li><li><a href="https://meetily.ai/security" target="_blank" rel="noopener">보안 ↗</a></li><li><a href="https://meetily.ai/privacy" target="_blank" rel="noopener">개인정보 보호 ↗</a></li></ul></div>
+  <div><h2>언어</h2><ul><li><a href="/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/blog/bloquear-bots-reuniones-ia-teams-zoom/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/blog/bloquer-bots-reunion-ia-teams-zoom-ia-fantome/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/blog/yapay-zeka-not-alma-botlarini-engelleme/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/blog/zuia-boti-ai-mikutano-teams-zoom/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/ja/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul></div>
+ </div>
+ <p class="footer-note"><strong>이 사이트 소개.</strong> Meetily Enterprise Guide는 Meetily 공식 웹사이트가 아닌 비공식 자료입니다. Meetily 팀의 구성원이 운영하므로 비교 내용은 이 점을 감안해 읽으세요. 다른 제품에 관한 사실은 각 제품의 공개 문서와 법원 기록에서 가져왔으며, 각각 확인한 날짜를 적었습니다. 라이선스, 가격, 계약, SLA는 <a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai</a>에서만 다룹니다. 제품 이름은 각 소유자의 것입니다.</p>
+ <span style="font-size:.8rem;color:#6e6585">© 2026 Meetily Enterprise Guide</span>
+</footer></div>
+</body>
+</html>

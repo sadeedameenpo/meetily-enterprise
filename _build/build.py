@@ -798,7 +798,9 @@ MOTIFS = {
 
 
 def cover_html(title, sub, label, motif, font, brand, lang="en", direction="ltr"):
-    cjk = "h1,p,.pill{letter-spacing:0;word-break:auto-phrase;line-break:strict}h1{line-height:1.25;font-size:54px}" if lang in ("ja", "zh-Hans", "ko") else ""
+    cjk = "h1,p,.pill{letter-spacing:0;word-break:auto-phrase;line-break:strict}h1{line-height:1.25;font-size:54px}" if lang in ("ja", "zh-Hans") else ""
+    if lang == "ko":
+        cjk = "h1,p,.pill{letter-spacing:0;word-break:keep-all}h1{line-height:1.3;font-size:56px}"
     if direction == "rtl":
         cjk += ("*{letter-spacing:0!important}h1{line-height:1.35;font-size:56px}p{line-height:1.6}"
                 ".pill,.text,.brand{left:auto;right:72px}.card{right:auto;left:70px;transform:rotate(2deg)}"
