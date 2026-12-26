@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="7FED7220EB9FE6A7B2532850C0921B28">
+<title>Meetily Enterprise: 봇 없는 자체 호스팅 AI 회의록</title>
+<meta name="description" content="Meetily Enterprise 비공식 가이드: 봇 없는 AI 회의록의 로컬 텍스트 변환, 자체 호스팅, Otter·Copilot과의 출처 기반 비교, 30일 파일럿 도입까지 정리했습니다.">
+<link rel="canonical" href="https://meetilyenterprise.localplayer.dev/ko/">
+<link rel="alternate" hreflang="en" href="https://meetilyenterprise.localplayer.dev/">
+<link rel="alternate" hreflang="es" href="https://meetilyenterprise.localplayer.dev/es/">
+<link rel="alternate" hreflang="fr" href="https://meetilyenterprise.localplayer.dev/fr/">
+<link rel="alternate" hreflang="tr" href="https://meetilyenterprise.localplayer.dev/tr/">
+<link rel="alternate" hreflang="sw" href="https://meetilyenterprise.localplayer.dev/sw/">
+<link rel="alternate" hreflang="ru" href="https://meetilyenterprise.localplayer.dev/ru/">
+<link rel="alternate" hreflang="ar" href="https://meetilyenterprise.localplayer.dev/ar/">
+<link rel="alternate" hreflang="ja" href="https://meetilyenterprise.localplayer.dev/ja/">
+<link rel="alternate" hreflang="ko" href="https://meetilyenterprise.localplayer.dev/ko/">
+<link rel="alternate" hreflang="x-default" href="https://meetilyenterprise.localplayer.dev/">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="sw_KE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/png" sizes="1024x1024" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="apple-touch-icon" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="alternate" type="application/rss+xml" title="Meetily Enterprise Guide" href="https://meetilyenterprise.localplayer.dev/ko/feed.xml">
+<meta property="og:site_name" content="Meetily Enterprise Guide">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meetily Enterprise: 봇 없는 자체 호스팅 AI 회의록">
+<meta property="og:description" content="Meetily Enterprise 비공식 가이드: 봇 없는 AI 회의록의 로컬 텍스트 변환, 자체 호스팅, Otter·Copilot과의 출처 기반 비교, 30일 파일럿 도입까지 정리했습니다.">
+<meta property="og:url" content="https://meetilyenterprise.localplayer.dev/ko/">
+<meta property="og:image" content="https://meetilyenterprise.localplayer.dev/assets/img/og-home-ko.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meetily Enterprise: 봇 없는 자체 호스팅 AI 회의록">
+<meta name="twitter:image:alt" content="Meetily Enterprise: 봇 없는 자체 호스팅 AI 회의록">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meetily Enterprise: 봇 없는 자체 호스팅 AI 회의록">
+<meta name="twitter:description" content="Meetily Enterprise 비공식 가이드: 봇 없는 AI 회의록의 로컬 텍스트 변환, 자체 호스팅, Otter·Copilot과의 출처 기반 비교, 30일 파일럿 도입까지 정리했습니다.">
+<meta name="twitter:image" content="https://meetilyenterprise.localplayer.dev/assets/img/og-home-ko.jpg">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261211">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://meetilyenterprise.localplayer.dev/#website","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/","inLanguage":["en-US","es","fr","tr","sw","ru","ar","ja","ko"],"publisher":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"about":{"@id":"https://meetilyenterprise.localplayer.dev/#meetily"}},{"@type":"WebPage","@id":"https://meetilyenterprise.localplayer.dev/ko/#webpage","url":"https://meetilyenterprise.localplayer.dev/ko/","name":"Meetily Enterprise: 봇 없는 자체 호스팅 AI 회의록","description":"Meetily Enterprise 비공식 가이드: 봇 없는 AI 회의록의 로컬 텍스트 변환, 자체 호스팅, Otter·Copilot과의 출처 기반 비교, 30일 파일럿 도입까지 정리했습니다.","inLanguage":"ko","isPartOf":{"@id":"https://meetilyenterprise.localplayer.dev/#website"},"about":{"@id":"https://meetilyenterprise.localplayer.dev/#meetily"},"dateModified":"2026-12-10"},{"@type":"FAQPage","@id":"https://meetilyenterprise.localplayer.dev/ko/#faq","mainEntity":[{"@type":"Question","name":"회의 오디오가 기기 밖으로 나갑니까?","acceptedAnswer":{"@type":"Answer","text":"아니요, 기본적으로는 나가지 않습니다. 모든 Meetily 에디션에서 오디오는 사용자의 컴퓨터에서 수집되고 텍스트로 변환됩니다. Pro에는 오디오를 업로드하는 클라우드 텍스트 변환 설정이 선택 사항으로 있지만, 누군가 켜기 전까지는 꺼져 있습니다. 자체 호스팅 Enterprise 배포에서 요약도 로컬 모델이나 자체 호스팅 모델로 실행하면 오디오, 녹취록, 요약이 모두 사내 네트워크 안에 머뭅니다."}},{"@type":"Question","name":"AI 요약을 생성하는 방식을 선택할 수 있습니까?","acceptedAnswer":{"@type":"Answer","text":"예. Meetily 요약은 로컬 모델, 조직이 직접 운영하는 자체 호스팅 LLM 서버(Enterprise), 또는 조직의 API 키를 쓰는 Claude, OpenAI, Groq 같은 클라우드 공급업체로 실행할 수 있습니다. 클라우드 공급업체를 쓰면 Meetily는 오디오가 아닌 녹취록 텍스트를 보내며, 해당 공급업체의 데이터 정책이 적용됩니다."}},{"@type":"Question","name":"통화에 봇이 참가하지 않는다면 녹음 동의 법률은 어떻게 지킵니까?","acceptedAnswer":{"@type":"Answer","text":"녹음할 때마다 알리세요. 통화에 봇이 없으면 아무도 녹음 신호를 보지 못하기 때문입니다. 캘린더 초대장에 녹음 문구를 넣고, 통화를 시작할 때 말하고, 반대하는 사람이 있으면 멈추세요. 미국의 여러 주는 모든 당사자의 동의를 요구하고 GDPR은 참가자에게 알리도록 요구하므로, 조직의 상황에 맞는 법률 자문을 받으세요."}},{"@type":"Question","name":"IT 부서는 왜 Otter, Fireflies, Read AI를 차단합니까? Meetily는 캘린더 접근 권한이 필요합니까?","acceptedAnswer":{"@type":"Answer","text":"관리자는 Otter, Fireflies, Read AI 같은 봇 방식 도구의 주된 문제로 2가지를 꼽습니다. 사용자가 캘린더를 연결하면 봇이 자동으로 통화에 참가하고, 요약 메일이 외부 참석자에게 전달되어 가입을 권유합니다. Meetily는 사용자의 컴퓨터에서 오디오를 수집하므로 녹음에 캘린더나 회의 플랫폼 접근 권한이 필요하지 않습니다."}},{"@type":"Question","name":"Community, Pro, Enterprise의 차이는 무엇입니까?","acceptedAnswer":{"@type":"Answer","text":"Meetily Community는 무료이며 MIT 라이선스 오픈 소스입니다. Windows, macOS, Linux(x64)에서 쓸 수 있고 로컬 텍스트 변환, 요약, Markdown 내보내기를 지원합니다. Pro는 사용자 1인당 월 10달러(연간 결제, 얼리버드 가격, 정가 25달러)이며 Windows와 macOS에서 쓸 수 있습니다. 화자 식별, 맞춤 템플릿, PDF·DOCX 내보내기, MCP 서버, CLI, 로컬 API, 웹훅이 추가됩니다. Enterprise는 자체 호스팅, 관리자 대시보드, RBAC, LDAP, 보존 정책, 감사 로그, 지원이 추가되며 가격은 개별 견적입니다."}},{"@type":"Question","name":"로컬 텍스트 변환에는 어떤 하드웨어가 필요합니까?","acceptedAnswer":{"@type":"Answer","text":"Meetily의 로컬 텍스트 변환에는 최소 8GB RAM, 4코어 CPU, 10GB 여유 디스크 공간이 필요합니다. 특히 큰 Whisper 모델을 쓰려면 16GB RAM, 8코어 CPU, 50GB 디스크, GPU를 권장합니다. 오래된 노트북에서는 작은 모델이 더 가볍게 돌아가지만 정확도가 다소 떨어집니다."}},{"@type":"Question","name":"Meetily는 SOC 2 Type II나 ISO 27001 인증서를 보유하고 있습니까?","acceptedAnswer":{"@type":"Answer","text":"아니요. Meetily는 통제 항목을 ISO 27001과 SOC 2에 매핑했지만 보유한 인증은 없다고 밝힙니다. Meetily는 자체 호스팅 배포가 고객의 보안 경계 안에서 운영되므로 감사 대상은 고객의 환경이라고 설명합니다. 사내 정책상 공급업체 인증서가 필요하다면 파일럿 전에 이 점을 짚고 넘어가세요."}},{"@type":"Question","name":"Meetily는 오픈 소스입니까?","acceptedAnswer":{"@type":"Answer","text":"예. Meetily Community Edition은 MIT 라이선스 오픈 소스이며 코드가 GitHub에 공개되어 있습니다. Pro와 Enterprise는 같은 텍스트 변환 엔진을 쓰면서 기능을 더한 유료 에디션입니다."}},{"@type":"Question","name":"Meetily를 쓰면 자동으로 규정을 준수하게 됩니까?","acceptedAnswer":{"@type":"Answer","text":"아니요. 다른 소프트웨어와 마찬가지로 Meetily도 그 자체로 조직을 규정 준수 상태로 만들지는 않습니다. 로컬 처리는 회의 데이터를 다루는 제3자의 수를 줄이지만, 정책, 동의, 접근 통제, 보존 규칙은 여전히 필요합니다. HIPAA의 경우 위험 분석과, 해당되는 경우 BAA도 필요합니다."}},{"@type":"Question","name":"엔터프라이즈 상담은 어떻게 시작합니까?","acceptedAnswer":{"@type":"Answer","text":"meetily.ai/enterprise에 있는 연락 방법으로 Meetily 팀에 문의하세요. Meetily Enterprise의 라이선스, 가격, 계약, SLA는 이 사이트가 아니라 그곳에서 다룹니다."}}]},{"@type":"Organization","@id":"https://meetilyenterprise.localplayer.dev/#org","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/","logo":{"@type":"ImageObject","url":"https://meetily.ai/icon_512x512@2x.png","width":1024,"height":1024}},{"@type":"SoftwareApplication","@id":"https://meetilyenterprise.localplayer.dev/#meetily","name":"Meetily","url":"https://meetily.ai/","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Community Edition: free, MIT open source"},"operatingSystem":"Windows, macOS, Linux","sameAs":["https://meetily.ai/","https://github.com/Zackriya-Solutions/meetily"],"publisher":{"@type":"Organization","name":"Zackriya Solutions","url":"https://www.zackriya.com/"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VSCQZGR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<script>(function(){try{var ls=localStorage;if(ls.getItem('langPick')||ls.getItem('langSeen'))return;var cur='ko',alts={"en": ["/", "This page is available in English.", "View in English", "Dismiss", "ltr"], "es": ["/es/", "Esta página está disponible en español.", "Ver en español", "Cerrar", "ltr"], "fr": ["/fr/", "Cette page est disponible en français.", "Voir en français", "Fermer", "ltr"], "tr": ["/tr/", "Bu sayfa Türkçe olarak da okunabilir.", "Türkçe oku", "Kapat", "ltr"], "sw": ["/sw/", "Ukurasa huu unapatikana kwa Kiswahili.", "Soma kwa Kiswahili", "Funga", "ltr"], "ru": ["/ru/", "Эта страница доступна на русском языке.", "Читать на русском", "Закрыть", "ltr"], "ar": ["/ar/", "هذه الصفحة متاحة باللغة العربية.", "اقرأ بالعربية", "إغلاق", "rtl"], "ja": ["/ja/", "このページは日本語でもお読みいただけます。", "日本語で読む", "閉じる", "ltr"]};var bl=(navigator.languages||[navigator.language||'']).map(function(x){return (x||'').slice(0,2).toLowerCase()});for(var i=0;i<bl.length;i++){if(bl[i]===cur)return;var a=alts[bl[i]];if(a){ls.setItem('langSeen','1');var s=document.currentScript,e=function(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};s.insertAdjacentHTML('afterend','<div class="lang-bar" role="region" aria-label="'+e(a[1])+'" lang="'+bl[i]+'" dir="'+a[4]+'"><span>'+e(a[1])+'</span> <a href="'+e(a[0])+'" data-lang="'+bl[i]+'">'+e(a[2])+'</a><button type="button" aria-label="'+e(a[3])+'" onclick="localStorage.setItem(\'langPick\',\'1\');this.parentNode.remove()">✕</button></div>');return}}}catch(x){}})();document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-lang]');if(t)try{localStorage.setItem('langPick','1')}catch(x){}document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(ev.target))d.removeAttribute('open')})});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus()})});</script>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="wrap nav">
+  <a class="brand" href="/ko/" aria-label="Meetily Enterprise Guide 홈"><img class="mark" src="https://meetily.ai/icon_512x512@2x.png" alt="" width="34" height="34"> meetily <span class="brand-sub">enterprise 가이드</span></a>
+  <nav class="navlinks" aria-label="주 메뉴">
+    <a href="#why">Meetily 선택 이유</a><a href="#compare">비교</a><a href="#deployment">도입 방식</a><a href="#industries">대상 업종</a><a class="keep" href="/ko/blog/">가이드</a><a href="#faq">FAQ</a><details class="lang-switch"><summary aria-label="언어: 한국어"><span aria-hidden="true">🌐</span> <span class="ls-name">한국어</span><span class="ls-code" aria-hidden="true">KO</span></summary><ul><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></li></ul></details>
+    <a class="btn small" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily에 문의 ↗</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow"><span class="dot"></span> 조직을 위한 프라이버시 우선 AI</div>
+   <h1>회의는 조직의 것.<br><span>인프라도 조직의 것.</span></h1>
+   <p class="lead">AI 회의록 도구 Meetily는 회의에 봇을 들이지 않고, 누구의 캘린더 접근 권한도 요청하지 않고 통화 내용을 녹취록, 요약, 작업 항목으로 만듭니다. 녹음은 사용자의 컴퓨터에서 하고, 텍스트 변환도 기본적으로 그 컴퓨터에서 합니다. Meetily Enterprise는 사내 네트워크 안에서만 운영할 수도 있습니다.</p>
+   <div class="actions"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">엔터프라이즈 배포 상담하기 <span>↗</span></a><a class="btn secondary" href="#compare">Otter, Fireflies, Copilot과 비교하기 ↓</a></div>
+   <ul class="trust" aria-label="Meetily에 관한 사실">
+    <li>GitHub 스타 33,000개 이상</li><li>다운로드 739,000회 이상</li><li><a class="link" href="https://meetily.ai/open-source" target="_blank" rel="noopener">MIT 라이선스 오픈 소스 코어</a></li><li>회의 봇 없음</li><li>설정 후 오프라인 작동</li>
+   </ul>
+   <p class="alt-path">소규모 팀에서 먼저 테스트하시겠습니까? <a class="link" href="https://meetily.ai/downloads" target="_blank" rel="noopener">무료 Community Edition</a>이나 <a class="link" href="https://meetily.ai/pricing" target="_blank" rel="noopener">14일 Pro 체험판</a>(사용자 1인당 월 10달러, 연간 결제, 얼리버드 가격)을 써 보세요.</p>
+  </div>
+  <div class="visual" role="img" aria-label="Meetily 회의 작업 공간 예시: 통화에 봇 없음, 기기 내 텍스트 변환, 로컬 요약 모델, 감사 로그 켜짐">
+   <div class="window">
+    <div class="window-top"><span class="circle"></span><span class="circle"></span><span class="circle"></span><span class="window-label">Meetily · 회의 작업 공간(예시)</span></div>
+    <div class="appbody">
+     <div class="app-head"><strong>제품·보안 검토</strong><span class="tag">통화에 봇 없음</span></div>
+     <div style="font-size:.76rem;color:#6e6585">실시간 녹취록 · 기기 내 처리(WHISPER) <span style="float:right">00:18:42</span></div>
+     <div class="wave" aria-hidden="true">
+      <i style="--h:15px"></i><i style="--h:28px"></i><i style="--h:18px"></i><i style="--h:43px"></i><i style="--h:31px"></i><i style="--h:22px"></i><i style="--h:50px"></i><i style="--h:35px"></i><i style="--h:20px"></i><i style="--h:42px"></i><i style="--h:28px"></i><i style="--h:55px"></i><i style="--h:31px"></i><i style="--h:18px"></i><i style="--h:38px"></i><i style="--h:24px"></i><i style="--h:46px"></i><i style="--h:30px"></i><i style="--h:16px"></i><i style="--h:35px"></i><i style="--h:24px"></i><i style="--h:44px"></i><i style="--h:19px"></i><i style="--h:33px"></i>
+     </div>
+     <div class="transcript"><small>녹취록 · 보안 책임자</small><p>“도입하기 전에 녹음과 녹취록이 어디에서 처리되고 저장되는지부터 확인합시다.”</p></div>
+     <div class="summary"><b>✦ 요약 · 로컬 모델</b><ul><li>데이터 처리 요구 사항 검토</li><li>배포 방식과 AI 공급업체 선택 확정</li><li>다음 단계별 담당자 지정</li></ul></div>
+     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><span class="tag">오디오는 기기 안에</span><span class="tag" style="color:#57418f;background:#f0ecf8">감사 로그 켜짐</span></div>
+    </div>
+   </div>
+   <div class="privacy-pill"><span class="shield">✓</span><span>민감한 대화를<br>조직의 통제 아래에</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section white" id="why">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">데이터를 내주지 않는 AI</div><h2>회의 인텔리전스를 조직의 조건대로.</h2><p>봇 방식 회의록 도구와 Meetily를 가르는 차이는 4가지입니다. 모두 보안팀이 직접 확인할 수 있는 항목입니다.</p></div>
+  <div class="cards four">
+   <article class="card"><div class="icon" aria-hidden="true">⌂</div><h3>로컬 우선 텍스트 변환</h3><p>음성은 사용자의 컴퓨터에서 Whisper나 Parakeet 모델로 실시간으로 텍스트가 됩니다. 99개 이상의 언어를 지원합니다. 모델을 한 번 내려받은 뒤에는 인터넷 연결 없이 작동합니다. GPU 가속은 macOS에서 Metal을, Windows에서 CUDA나 Vulkan을 사용합니다.</p><a class="more" href="https://meetily.ai/ai-transcription" target="_blank" rel="noopener">로컬 텍스트 변환 자세히 보기 ↗</a></article>
+   <article class="card"><div class="icon" aria-hidden="true">⛨</div><h3>AI 요약을 직접 통제</h3><p>기본 설정인 로컬 텍스트 변환을 쓰면 오디오는 기기 안에 머뭅니다. 로컬 모델이나 조직이 직접 운영하는 LLM 서버(자체 호스팅)를 쓰면 요약도 기기 안에 머뭅니다. Claude나 Groq 같은 클라우드 공급업체를 조직의 키로 쓰면, 녹취록 텍스트가 해당 공급업체로 전송됩니다(오디오는 전송되지 않습니다).</p><a class="more" href="https://meetily.ai/llm-privacy" target="_blank" rel="noopener">AI 공급업체별 데이터 처리 방식 보기 ↗</a></article>
+   <article class="card"><div class="icon" aria-hidden="true">⌘</div><h3>오픈 소스의 투명성</h3><p>Community Edition은 MIT 라이선스입니다. 설치하기 전에 엔지니어가 오디오를 수집하고 처리하는 코드를 직접 읽을 수 있습니다. 프라이버시 배지에 기댈 필요가 없습니다.</p><a class="more" href="https://meetily.ai/open-source" target="_blank" rel="noopener">오픈 소스 코어 소개 ↗</a></article>
+   <article class="card"><div class="icon" aria-hidden="true">⊘</div><h3>통화에 아무것도 참가하지 않음</h3><p>회의 주최자가 로비에서 허용하거나 차단할 봇이 없습니다. 시작할 때 캘린더를 연결할 필요가 없고, 외부 참석자에게 요약 메일이 발송되지도 않습니다. 녹음한다는 사실은 여전히 참석자에게 알려야 합니다.</p><a class="more" href="https://meetily.ai/bot-free" target="_blank" rel="noopener">봇 없는 녹음 방식 보기 ↗</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="deployment">
+ <div class="wrap split">
+  <div><div class="kicker">데이터 통제를 위한 설계</div><h2>회의 데이터가 갈 곳을 직접 정하세요.</h2><p class="sub">모든 에디션은 사용자의 기기에서 녹음합니다. 달라지는 것은 요약이 실행되는 곳과 배포를 관리하는 주체입니다.</p>
+   <ul class="checklist">
+    <li><span class="check">✓</span><span><strong>오디오는 로컬에</strong><br>텍스트 변환은 기본적으로 기기에서 실행되므로 회의 오디오가 외부 서비스로 업로드되지 않습니다. Pro의 클라우드 텍스트 변환은 선택 사항이며, 누군가 켜기 전까지는 꺼져 있습니다.</span></li>
+    <li><span class="check">✓</span><span><strong>요약 워크플로 선택</strong><br>로컬 모델이나 조직의 LLM 서버를 사용합니다. 사내 정책이 허용하면 조직의 API 키로 클라우드 공급업체를 쓸 수도 있습니다.</span></li>
+    <li><span class="check">✓</span><span><strong>조직의 보안 경계 안에서 운영</strong><br>Meetily Enterprise는 온프레미스, 조직의 AWS·Azure·GCP 계정, EU 내 데이터 센터에 배포할 수 있습니다. Meetily 배포 가이드에 따르면 기본적으로 회의 데이터는 조직의 인프라 안에 머물며, Meetily 서버로는 전혀 전송되지 않습니다.</span></li>
+   </ul>
+   <a class="btn" href="https://meetily.ai/security" target="_blank" rel="noopener">보안 아키텍처 읽기 ↗</a>
+  </div>
+  <div class="architecture"><div style="font-size:.76rem;letter-spacing:.13em;color:#b9a8ff;font-weight:800;margin-bottom:10px">유연한 워크플로</div><h3>회의도, 선택도 조직의 것.</h3><p>로컬 우선 워크플로를 단순화한 그림입니다.</p>
+   <div class="layer"><strong>01 · 회의 오디오</strong><span>마이크와 시스템 오디오를 사용자의 기기에서 수집합니다. Zoom, Teams, Meet, Slack, Discord에 봇이 참가하지 않습니다.</span></div><div class="arrow">↓</div>
+   <div class="layer"><strong>02 · 로컬 텍스트 변환</strong><span>기기에서 Whisper나 Parakeet 실행, 가능하면 GPU 가속</span></div><div class="arrow">↓</div>
+   <div class="layer"><strong>03 · 요약 방식 선택</strong><span>로컬 모델, 조직의 LLM 서버, 또는 직접 명시적으로 설정한 공급업체</span></div><div class="arrow">↓</div>
+   <div class="layer" style="border-color:#6c58a5;background:#3a2c65"><strong>04 · 쓸모 있는 회의 결과물</strong><span>녹취록, 요약, 작업 항목을 Markdown으로 내보내기(Pro는 PDF, DOCX도 가능)</span>
+    <div class="dev-strip" aria-label="Pro·Enterprise 연동"><span>MCP 서버</span><span>CLI</span><span>로컬 API</span><span>서명된 웹훅</span></div></div>
+   <p class="disclaimer" style="color:#bcb3d2">연동은 Pro와 Enterprise 기능이며 기본적으로 꺼져 있습니다. 켜면 회의록을 Claude, Cursor, 조직의 자체 도구로 보내거나, 같은 컴퓨터에서 실행 중인 n8n을 거쳐 Notion으로 보낼 수 있습니다. <a href="https://meetily.ai/mcp" style="color:#d9ccff;text-decoration:underline" target="_blank" rel="noopener">MCP 서버</a>와 <a href="https://meetily.ai/workflows" style="color:#d9ccff;text-decoration:underline" target="_blank" rel="noopener">워크플로 예시</a>를 확인하세요.</p>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="governance" aria-label="Meetily Enterprise 거버넌스 기능">
+   <div><h3>운영 위치</h3><p>온프레미스, 조직의 AWS·Azure·GCP 계정, EU 내 데이터 센터(Hetzner, OVH, LeaseWeb)에서 운영할 수 있습니다. 폐쇄망(인터넷과 완전히 분리된 환경) 배포 옵션도 있습니다.</p></div>
+   <div><h3>권한 관리</h3><p>사용자 계정 발급(프로비저닝)과 라이선스 할당을 위한 관리자 대시보드, 역할 기반 접근 제어(RBAC), LDAP/Active Directory 연동을 지원합니다.</p></div>
+   <div><h3>녹음 기록 관리</h3><p>보존 정책 설정과 감사 로그 뷰어가 있습니다. 감사 로그 뷰어에서 누가, 언제, 어느 기기에서 무엇을 녹음했는지 볼 수 있습니다.</p></div>
+   <div><h3>AI 모델 선택</h3><p>요약을 조직이 호스팅하는 맞춤 AI나 LLM 서버로 보내도록 설정하면 녹취록 텍스트도 조직의 경계 안에 머뭅니다.</p></div>
+   <div><h3>규정 준수 현황</h3><p>GDPR과 HIPAA를 고려해 설계되었으며, 요청 시 BAA(HIPAA에 따른 비즈니스 어소시에이트 계약)를 체결할 수 있습니다. 통제 항목은 ISO 27001과 SOC 2에 매핑되어 있습니다. Meetily는 보유한 인증이 없다고 밝힙니다.</p></div>
+   <div><h3>지원</h3><p>연중무휴 24시간 우선 지원, 전담 담당 영업, 계약으로 합의한 SLA가 포함됩니다. 가격은 개별 견적이며, meetily.ai에는 최소 라이선스 수가 나와 있지 않습니다.</p></div>
+  </div>
+  <p class="legend-note" style="margin-top:18px">출처: <a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai/enterprise</a>, 2026년 12월 확인. <a class="link" href="https://meetily.ai/guides/enterprise-deployment" target="_blank" rel="noopener">엔터프라이즈 배포 가이드 ↗</a></p>
+ </div>
+</section>
+
+<section class="section white" id="compare">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">나란히 비교</div><h2>팀에서 이미 쓰는 도구와 Meetily 비교.</h2><p>각 공급업체의 자체 페이지에서 가져온 사실이며, 2026년 12월에 확인했습니다. 플랜과 기본 설정은 바뀌므로 날짜가 중요합니다. 각 행은 출처가 정리된 가이드로 연결됩니다.</p></div>
+  <div class="market">
+   <h3>2026년에 IT 부서가 회의 AI를 다시 검토하는 이유</h3>
+   <ul>
+    <li><strong>Otter.ai.</strong> 2026년 8월 13일, <em>In re Otter.AI Privacy Litigation</em>(캘리포니아 북부 연방지방법원, No. 5:25-cv-06911-EKL) 사건에서 연방 판사가 핵심 도청, 캘리포니아 프라이버시, 일리노이 생체정보 관련 청구를 계속 진행하도록 허용했습니다. 이는 주장을 대상으로 한 소송 초기(소장 심사) 단계의 판단이며, 책임을 인정한 판단이 아닙니다. <a class="link" href="/ko/blog/ai-notetaker-lawsuits-privacy-audits-otter-granola-read-ai/">사건 요약</a></li>
+    <li><strong>Granola.</strong> 2026년 7월 30일에 제기된 <em>Chamberlain v. Granola, Inc.</em>(캘리포니아 북부 연방지방법원, No. 3:26-cv-07926) 사건은 봇 없는 도구도 동의 관련 청구를 받을 수 있음을 보여 줍니다. Granola는 소송 기각 신청(motion to dismiss)을 냈습니다.</li>
+    <li><strong>Fireflies.ai.</strong> 일리노이주 생체정보 프라이버시 사건들이 병합된 <em>Fricker v. Fireflies.AI Corp.</em>(일리노이 북부 연방지방법원, No. 1:26-cv-02675)는 2026년 10월 말 기준으로 소송 기각 신청에 대한 판단을 기다리고 있었습니다.</li>
+    <li><strong>Microsoft</strong>는 외부 회의록 봇이 회의 데이터를 조직의 규정 준수 경계 밖에 저장할 수 있다고 Teams 관리자에게 경고합니다. <a class="link" href="/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">관리자용 운영 가이드</a></li>
+   </ul>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <caption>각 공급업체의 가격, 개인정보 보호, 미국 의료정보 보호법(HIPAA) 페이지에서 가져온 사실이며, 2026년 12월 10일에 확인했습니다. “봇”은 통화에 참가자로 들어오는 방식이 해당 도구의 기본 방식이라는 뜻입니다. 데스크톱 앱이나 모바일 앱도 판매하는 공급업체가 있습니다. 가격은 각 칸에 적힌 플랜의 사용자 1인당 월 가격입니다. 출처는 연결된 가이드에 있습니다.</caption>
+    <thead><tr><th scope="col">질문</th><th scope="col">Meetily</th><th scope="col">Otter.ai</th><th scope="col">Fireflies.ai</th><th scope="col">Granola</th><th scope="col">Read AI</th><th scope="col">Fathom</th><th scope="col">Teams Copilot / Meet의 Gemini</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">녹음 방식</th><td class="hl">사용자의 컴퓨터에서 녹음. 봇 참가 없음.</td><td>봇이 통화에 참가</td><td>봇이 통화에 참가</td><td>사용자의 컴퓨터에서 녹음. 봇 참가 없음.</td><td>봇이 통화에 참가</td><td>봇이 통화에 참가</td><td>회의 플랫폼에 내장</td></tr>
+     <tr><th scope="row">회의록 저장 위치</th><td class="hl">기기 내, 또는 조직의 Enterprise 배포 환경 내</td><td>공급업체 클라우드</td><td>공급업체 클라우드. Enterprise는 전용 “Private Storage”(조직 전용 스토리지).</td><td>공급업체 클라우드(AWS, 미국)</td><td>공급업체 클라우드</td><td>공급업체 클라우드</td><td>조직의 Microsoft 365 또는 Google Workspace 테넌트</td></tr>
+     <tr><th scope="row">기본 AI 학습 사용 여부</th><td class="hl">아니요. Meetily는 회의 내용을 수집하지 않음.</td><td>예, 비식별 처리 후 사용. Enterprise는 학습 제외 가능.</td><td>아니요(개인정보 처리방침 기준)</td><td>예, Enterprise 외 플랜은 익명 처리 후 사용. 설정에서 학습 제외 가능.</td><td>회의 데이터는 옵트인 프로그램. 그 밖의 학습은 계정 설정을 따름(자사 정책 기준)</td><td>비식별 처리된 데이터를 사용할 수 있음(자사 정책 기준). 설정에서 학습 제외 가능.</td><td>아니요(Microsoft, Google 기준)</td></tr>
+     <tr><th scope="row">자체 호스팅 또는 폐쇄망</th><td class="hl">예, Enterprise: 온프레미스, 조직의 클라우드, EU 내 데이터 센터, 폐쇄망</td><td>자체 호스팅 옵션 안내 없음</td><td>아니요. 전용 클라우드 스토리지만 제공.</td><td>자체 호스팅 옵션 안내 없음</td><td>자체 호스팅 옵션 안내 없음</td><td>자체 호스팅 옵션 안내 없음</td><td>아니요. 공급업체 클라우드에서 실행.</td></tr>
+     <tr><th scope="row">HIPAA BAA</th><td class="hl">Enterprise, 요청 시</td><td>Enterprise 추가 기능으로만</td><td>Enterprise, Private Storage 필수</td><td>Enterprise. 데스크톱·노트북 앱만 적용.</td><td>Enterprise+ 전용</td><td>Team, Business 플랜에 BAA 명시</td><td>Microsoft와 Google 모두 BAA 제공</td></tr>
+     <tr><th scope="row">팀용 시작 가격</th><td class="hl">Community 무료. Pro 10달러, 연간 결제(얼리버드). Enterprise 개별 견적.</td><td>Business 19.99달러, 연간 결제</td><td>Business 19달러, 연간 결제</td><td>Business 14달러</td><td>Pro 15달러, 연간 결제</td><td>Team 15달러, 연간 결제(최소 2명)</td><td>Copilot 30달러. Gemini는 Workspace Business Standard(14달러)부터 포함.</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="legend-note">자세한 내용과 출처: <a class="link" href="/ko/blog/which-ai-meeting-tools-train-on-your-data/">AI 학습 기본 설정</a> · <a class="link" href="/ko/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">HIPAA BAA 세부 조건</a> · <a class="link" href="/ko/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">100명 기준 비용 계산</a> · <a class="link" href="/ko/blog/teams-copilot-google-gemini-zoom-ai-vs-meetily-enterprise/">Copilot, Gemini, Zoom</a> · <a class="link" href="https://meetily.ai/vs" target="_blank" rel="noopener">Meetily 자체 비교 자료 ↗</a></p>
+ </div>
+</section>
+
+<section class="section" id="consent">
+ <div class="wrap">
+  <div class="consent">
+   <div>
+    <div class="kicker">녹음 동의와 녹음 관련 법률</div>
+    <h3>봇이 없다고 동의가 필요 없는 것은 아닙니다.</h3>
+    <p style="color:#554d6a;margin:0">참가자 목록에 봇이 있으면 적어도 녹음 중이라는 사실은 모두에게 알려집니다. 봇이 없으면 그 일은 녹음하는 사람의 몫이 됩니다. 미국 연방법은 당사자 일방의 동의만 요구합니다. 캘리포니아, 플로리다, 일리노이, 매사추세츠는 모든 당사자의 동의를 요구하는 주에 속하며, 주마다 세부 내용이 다릅니다. EU에서는 EU 일반 개인정보보호법(GDPR) 제13조가 데이터를 어떻게 사용할지 정보주체에게 알리도록 요구합니다. Granola 소송은 주로 이 공백을 다룹니다.</p>
+    <ol>
+     <li><strong>초대장에 적으세요.</strong> 회의 내용을 참가자의 기기에서 텍스트로 변환한다는 점과 거부하는 방법을 적은 표준 문구를 넣으세요.</li>
+     <li><strong>시작할 때 말하세요.</strong> 10초 안에 알리고, 반대하는 사람이 있으면 녹음을 멈추세요.</li>
+     <li><strong>녹음 금지 목록을 두세요.</strong> 예를 들어 인사 징계 회의, BAA 없이 건강 정보를 다루는 회의, 법무 담당자가 승인하지 않은 비밀유지특권 대상 법률 통화가 있습니다.</li>
+    </ol>
+   </div>
+   <div class="quote-box">
+    <p><strong>복사해서 쓸 수 있는 초대장 문구</strong></p>
+    <p>“이 회의는 회의록 작성을 위해 참가자의 컴퓨터에서 텍스트로 변환될 수 있습니다. 오디오는 외부 녹음 서비스로 전송되지 않습니다. 원하지 않으면 회신하거나 회의 시작 때 말씀해 주세요.”</p>
+    <p style="margin:0"><a class="link" href="/ko/blog/bot-free-ai-notetakers-recording-consent-wiretap-compliance/">관련 법령을 담은 녹음 동의 운영 가이드 전체</a> · <a class="link" href="https://meetily.ai/guides/gdpr-compliance" target="_blank" rel="noopener">GDPR 가이드 ↗</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section white" id="industries">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">민감한 대화를 위한 설계</div><h2>회의 데이터가 중요한 팀을 위해.</h2><p>녹음을 조직의 경계 안에 두면, 클라우드 회의록 도구를 쓸 때 검토 담당자가 따져야 할 질문 가운데 일부가 해결됩니다. 조직이 지는 법적 의무는 그대로입니다.</p></div>
+  <div class="industries five">
+   <article class="industry"><div class="emoji" aria-hidden="true">⚕️</div><h3>의료</h3><p>BAA는 HIPAA의 일부일 뿐입니다. HIPAA 보안 규칙(Security Rule)은 위험 분석, 접근 통제, 감사 통제도 기대합니다. Meetily Enterprise는 요청 시 BAA를 체결합니다. PHI(보호 대상 건강 정보)가 외부 AI 서비스에 전달되지 않도록 로컬 또는 자체 호스팅 요약 모델을 사용하세요. Community에는 BAA가 없습니다.</p><a href="/ko/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">공급업체별 HIPAA 세부 조건</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">⚖️</div><h3>법무</h3><p>로펌은 의뢰인과의 통화를 회의록 공급업체와 그 AI 하위 프로세서(subprocessor)에 보내는 것이 비밀유지 의무에 맞는지 검토하고 있습니다. 기기 내 텍스트 변환과 로펌이 호스팅하는 모델을 함께 쓰면 그런 대화가 로펌 안에 머뭅니다.</p><a href="/ko/blog/attorney-client-privilege-cloud-ai-notetakers-law-firms/">비밀유지특권과 AI 회의록 도구</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">▤</div><h3>금융 서비스</h3><p>SEC의 2024년 규정 S-P(Regulation S-P) 개정으로 서비스 제공업체 감독 의무와 침해 통지 의무가 추가되었습니다. 투자자문업자는 통화 회의록을 누가 받는지도 통제하고 싶어 합니다. Meetily는 아카이빙 시스템이나 WORM 시스템이 아니므로, 기존 기록 보존 공급업체는 계속 유지하세요.</p><a href="/ko/blog/attorney-client-privilege-cloud-ai-notetakers-law-firms/#banks-and-wealth-firms-alternatives-to-otter-when-third-party-bots-are">은행과 자산관리사를 위한 참고 사항</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">⌘</div><h3>기술 기업·대기업</h3><p>제품 검토, 고객 통화, 로드맵 회의에 씁니다. 회의록은 공급업체 대시보드에 갇히지 않고 MCP, CLI, 웹훅으로 조직의 도구에 전달됩니다.</p><a href="/ko/blog/fix-ai-meeting-summary-graveyard-mcp-cli-webhooks/">회의록을 조직의 도구로 보내기</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">⛫</div><h3>정부·EU 공공 부문</h3><p>민감한 업무나 수출 통제 대상 업무를 위한 폐쇄망 온프레미스 배포, GDPR과 NIS2 대응을 위한 EU 호스팅을 지원합니다. Meetily는 FedRAMP 인증을 받았다고 밝히고 있지 않으므로, 조직의 요구 사항과 비교해 확인하세요.</p><a href="https://meetily.ai/use-cases/government" target="_blank" rel="noopener">정부 활용 사례 ↗</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="fit">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">솔직한 적합성 점검</div><h2>Meetily가 맞지 않는 경우.</h2><p>파일럿 3주 차보다 지금 아는 편이 낫습니다.</p></div>
+  <div class="notfit">
+   <div><b aria-hidden="true">!</b><p><strong>아무도 참석하지 않는 회의의 회의록이 필요한 경우.</strong> Meetily는 참가자의 컴퓨터에서 녹음합니다. 불참한 통화에 봇이 들어가 녹음하기를 원한다면 Otter나 Fireflies 같은 봇 방식 도구가 그 용도에 맞게 만들어졌습니다.</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>영업 통화 중 실시간 코칭이 필요한 경우.</strong> 실시간 경쟁 비교 자료와 대화 스크립트 안내는 Gong이나 Otter의 영업 기능 같은 대화 인텔리전스 도구가 집중하는 영역입니다. Meetily는 녹취록과 요약에 집중합니다.</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>모두가 둘러보는 공유 클라우드 보관함이 필요한 경우.</strong> Meetily는 녹음을 기기나 조직의 배포 환경 안에 보관합니다. 동료가 서로의 통화를 둘러보는 호스팅 웹 작업 공간을 원한다면 클라우드 도구가 그런 사용 방식에 더 잘 맞습니다.</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>사내 모든 컴퓨터가 씬 클라이언트이거나 RAM 8GB 미만 노트북인 경우.</strong> 로컬 텍스트 변환에는 최소 8GB RAM과 4코어 CPU가 필요합니다. 16GB RAM과 GPU를 권장합니다.</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>구매 절차에서 지금 당장 공급업체의 SOC 2 Type II 보고서를 요구하는 경우.</strong> Meetily는 통제 항목을 SOC 2에 매핑하지만 인증서는 없습니다. 자체 호스팅 배포는 조직이 이미 감사하는 인프라 안에서 운영됩니다. 이를 받아들이는 팀도 있고, 허용하지 않는 정책도 있습니다.</p></div>
+  </div>
+  <p class="legend-note" style="margin-top:22px"><a class="link" href="https://meetily.ai/pricing" target="_blank" rel="noopener">Community, Pro, Enterprise 비교 ↗</a></p>
+ </div>
+</section>
+
+<section class="section white" id="pilot">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">실용적인 평가 방법</div><h2>30일 통제된 파일럿 도입.</h2><p>종료일을 정한 짧은 파일럿이 일괄 금지보다도, 검증 없이 회사 전체에 도입하는 것보다도 낫습니다. 일괄 금지는 사람들을 승인되지 않은 도구로 내몹니다.</p></div>
+  <div class="steps">
+   <article class="step"><div class="num">1~7일 차</div><h3>데이터 경계 확인</h3><p>테스트용 노트북 3대에 무료 Community Edition이나 Pro 체험판을 설치하세요. 통화를 녹음하는 동안 네트워크 연결을 지켜보며 오디오가 기기 밖으로 나가지 않는지 확인하세요. GPU가 있을 때와 없을 때의 텍스트 변환 속도를 비교하세요.</p></article>
+   <article class="step"><div class="num">8~20일 차</div><h3>규칙 정하기</h3><p>로컬 요약 모델이나 조직의 LLM 서버를 고르세요. 캘린더 초대장에 녹음 고지를 넣으세요. 필요하면 MCP 서버, CLI, 웹훅으로 회의록을 조직의 도구에 보내는 기능을 테스트하세요.</p></article>
+   <article class="step"><div class="num">21~30일 차</div><h3>Enterprise 적합성 검토</h3><p>RBAC, LDAP/Active Directory, 보존 정책, 감사 로그, BAA나 DPA(데이터 처리 계약) 요구 사항의 범위를 Meetily와 함께 정하세요. 그런 다음 첫날 정한 기준에 따라 도입 여부를 결정하세요.</p></article>
+  </div>
+  <div class="verify" id="verify">
+   <h3>보안 검토 담당자의 60초 점검</h3>
+   <p>프라이버시 주장을 그대로 믿지 마세요. 테스트 녹음 중에 다음 항목을 직접 확인하세요.</p>
+   <ol>
+    <li>텍스트 변환이 진행되는 동안 앱의 열린 네트워크 연결을 나열하세요. macOS: <code>lsof -i -P | grep -i meetily</code>. Windows PowerShell: <code>Get-NetTCPConnection -OwningProcess (Get-Process *meetily*).Id</code>. 로컬 텍스트 변환과 로컬 요약 모델을 쓴다면 회의 데이터를 외부로 보내는 연결이 없어야 합니다. 설명할 수 없는 외부 연결이 있으면 조사하세요.</li>
+    <li>Wi-Fi를 끄고 짧은 통화를 녹음하세요. 텍스트 변환과 로컬 모델 요약이 그래도 완료되어야 합니다.</li>
+    <li>사용 통계 수집이 꺼져 있는지 확인하세요. Community 0.4.0부터 기본값이 꺼짐이며, 사용자가 직접 켜야 작동합니다(옵트인).</li>
+    <li>설치하고 녹음하는 과정에서 캘린더나 회의 플랫폼 권한을 한 번도 요청하지 않는지 확인하세요.</li>
+    <li>MIT 라이선스 저장소에서 오디오 수집 코드를 직접 읽거나, 엔지니어에게 맡기세요.</li>
+   </ol>
+   <p style="margin:14px 0 0;color:#c7bfdc;font-size:.88rem">예상 결과까지 담은 전체 테스트: <a href="/ko/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">30일 보안 검토 체크리스트</a>. 제품 문서: <a href="https://docs.meetily.ai/" target="_blank" rel="noopener">docs.meetily.ai ↗</a></p>
+  </div>
+  <div class="callout" style="max-width:860px;margin:26px auto 0;background:#fff;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:0 14px 14px 0;padding:16px 18px">
+   <p style="margin:0;color:#554d6a;font-size:.94rem"><strong>이제 두 부분으로 나눠 설치하지 않습니다.</strong> 2025년 초 버전은 프런트엔드와 백엔드를 따로 설치해야 했고, 일부 포럼 글에는 아직 그렇게 나와 있습니다. 지금은 Meetily가 데스크톱 설치 파일을 제공합니다. macOS용 .dmg, Windows용 .exe, Linux용 .deb 또는 AppImage(Community, x64)입니다. 최소 8GB RAM과 10GB 디스크를, 큰 모델을 쓰려면 16GB RAM, 50GB 디스크, GPU를 준비하세요. <a class="link" href="https://meetily.ai/downloads" target="_blank" rel="noopener">설치 파일과 요구 사양 ↗</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="faq">
+ <div class="wrap"><div class="section-head"><div class="kicker">엔터프라이즈 팀이 묻는 질문</div><h2>평가 전에 알아야 할 명확한 답변.</h2></div>
+  <div class="faq">
+   <details><summary>회의 오디오가 기기 밖으로 나갑니까?</summary><p>아니요, 기본적으로는 나가지 않습니다. 모든 Meetily 에디션에서 오디오는 사용자의 컴퓨터에서 수집되고 텍스트로 변환됩니다. Pro에는 오디오를 업로드하는 클라우드 텍스트 변환 설정이 선택 사항으로 있지만, 누군가 켜기 전까지는 꺼져 있습니다. 자체 호스팅 Enterprise 배포에서 요약도 로컬 모델이나 자체 호스팅 모델로 실행하면 오디오, 녹취록, 요약이 모두 사내 네트워크 안에 머뭅니다.</p></details>
+   <details><summary>AI 요약을 생성하는 방식을 선택할 수 있습니까?</summary><p>예. Meetily 요약은 로컬 모델, 조직이 직접 운영하는 자체 호스팅 LLM 서버(Enterprise), 또는 조직의 API 키를 쓰는 Claude, OpenAI, Groq 같은 클라우드 공급업체로 실행할 수 있습니다. 클라우드 공급업체를 쓰면 Meetily는 오디오가 아닌 녹취록 텍스트를 보내며, 해당 공급업체의 데이터 정책이 적용됩니다.</p></details>
+   <details><summary>통화에 봇이 참가하지 않는다면 녹음 동의 법률은 어떻게 지킵니까?</summary><p>녹음할 때마다 알리세요. 통화에 봇이 없으면 아무도 녹음 신호를 보지 못하기 때문입니다. 캘린더 초대장에 녹음 문구를 넣고, 통화를 시작할 때 말하고, 반대하는 사람이 있으면 멈추세요. 미국의 여러 주는 모든 당사자의 동의를 요구하고 GDPR은 참가자에게 알리도록 요구하므로, 조직의 상황에 맞는 법률 자문을 받으세요.</p></details>
+   <details><summary>IT 부서는 왜 Otter, Fireflies, Read AI를 차단합니까? Meetily는 캘린더 접근 권한이 필요합니까?</summary><p>관리자는 Otter, Fireflies, Read AI 같은 봇 방식 도구의 주된 문제로 2가지를 꼽습니다. 사용자가 캘린더를 연결하면 봇이 자동으로 통화에 참가하고, 요약 메일이 외부 참석자에게 전달되어 가입을 권유합니다. Meetily는 사용자의 컴퓨터에서 오디오를 수집하므로 녹음에 캘린더나 회의 플랫폼 접근 권한이 필요하지 않습니다.</p></details>
+   <details><summary>Community, Pro, Enterprise의 차이는 무엇입니까?</summary><p>Meetily Community는 무료이며 MIT 라이선스 오픈 소스입니다. Windows, macOS, Linux(x64)에서 쓸 수 있고 로컬 텍스트 변환, 요약, Markdown 내보내기를 지원합니다. Pro는 사용자 1인당 월 10달러(연간 결제, 얼리버드 가격, 정가 25달러)이며 Windows와 macOS에서 쓸 수 있습니다. 화자 식별, 맞춤 템플릿, PDF·DOCX 내보내기, MCP 서버, CLI, 로컬 API, 웹훅이 추가됩니다. Enterprise는 자체 호스팅, 관리자 대시보드, RBAC, LDAP, 보존 정책, 감사 로그, 지원이 추가되며 가격은 개별 견적입니다.</p></details>
+   <details><summary>로컬 텍스트 변환에는 어떤 하드웨어가 필요합니까?</summary><p>Meetily의 로컬 텍스트 변환에는 최소 8GB RAM, 4코어 CPU, 10GB 여유 디스크 공간이 필요합니다. 특히 큰 Whisper 모델을 쓰려면 16GB RAM, 8코어 CPU, 50GB 디스크, GPU를 권장합니다. 오래된 노트북에서는 작은 모델이 더 가볍게 돌아가지만 정확도가 다소 떨어집니다.</p></details>
+   <details><summary>Meetily는 SOC 2 Type II나 ISO 27001 인증서를 보유하고 있습니까?</summary><p>아니요. Meetily는 통제 항목을 ISO 27001과 SOC 2에 매핑했지만 보유한 인증은 없다고 밝힙니다. Meetily는 자체 호스팅 배포가 고객의 보안 경계 안에서 운영되므로 감사 대상은 고객의 환경이라고 설명합니다. 사내 정책상 공급업체 인증서가 필요하다면 파일럿 전에 이 점을 짚고 넘어가세요.</p></details>
+   <details><summary>Meetily는 오픈 소스입니까?</summary><p>예. Meetily Community Edition은 MIT 라이선스 오픈 소스이며 코드가 GitHub에 공개되어 있습니다. Pro와 Enterprise는 같은 텍스트 변환 엔진을 쓰면서 기능을 더한 유료 에디션입니다.</p></details>
+   <details><summary>Meetily를 쓰면 자동으로 규정을 준수하게 됩니까?</summary><p>아니요. 다른 소프트웨어와 마찬가지로 Meetily도 그 자체로 조직을 규정 준수 상태로 만들지는 않습니다. 로컬 처리는 회의 데이터를 다루는 제3자의 수를 줄이지만, 정책, 동의, 접근 통제, 보존 규칙은 여전히 필요합니다. HIPAA의 경우 위험 분석과, 해당되는 경우 BAA도 필요합니다.</p></details>
+   <details><summary>엔터프라이즈 상담은 어떻게 시작합니까?</summary><p>meetily.ai/enterprise에 있는 연락 방법으로 Meetily 팀에 문의하세요. Meetily Enterprise의 라이선스, 가격, 계약, SLA는 이 사이트가 아니라 그곳에서 다룹니다.</p></details>
+  </div>
+  <p class="legend-note" style="margin-top:22px"><a class="link" href="https://meetily.ai/pricing" target="_blank" rel="noopener">Meetily 전체 가격 ↗</a> · <a class="link" href="https://meetily.ai/security" target="_blank" rel="noopener">보안 아키텍처 ↗</a></p>
+ </div>
+</section>
+
+<section class="section white" id="guides">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">독립 조사</div><h2>IT·보안·규정 준수 팀을 위한 가이드.</h2><p>각 가이드는 공급업체 이름을 밝히고, 출처를 연결하고, 각 사실을 언제 확인했는지 적었습니다.</p></div>
+  <div class="post-grid"><a class="post-card" href="/ko/blog/does-microsoft-teams-have-ai-note-taker/">
+ <img src="/assets/img/covers/ko/does-microsoft-teams-have-ai-note-taker-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">사용 방법</span><h3>Microsoft Teams에는 AI 회의록 기능이 있습니까? 라이선스와 대안</h3><p>Teams에서 녹음/녹화와 텍스트 변환은 무료입니다. AI 회의록에는 Teams Premium이나 Copilot이 필요합니다. 각각 무엇을 하고 얼마인지 정리했습니다.</p></div>
+</a><a class="post-card" href="/ko/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">
+ <img src="/assets/img/covers/ko/hipaa-baa-ai-meeting-assistants-fine-print-comparison-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">규정 준수·법무</span><h3>HIPAA 준수 AI 회의록 도구? 공급업체별 BAA 세부 조건</h3><p>BAA(HIPAA에 따른 비즈니스 어소시에이트 계약) 배지만으로는 알 수 있는 것이 거의 없습니다. PHI(보호 대상 건강 정보)가 보호되는지는 플랜, 기기, 저장 구성, 그리고 조직의 자체 보호 조치가 결정합니다.</p></div>
+</a><a class="post-card" href="/ko/blog/on-premise-ai-meeting-assistant-enterprise/">
+ <img src="/assets/img/covers/ko/on-premise-ai-meeting-assistant-enterprise-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">아키텍처</span><h3>온프레미스 AI 회의 어시스턴트: 2026년 자체 호스팅 옵션 총정리</h3><p>기업용 AI 회의록 도구 대부분은 여전히 공급업체의 클라우드에서 작동합니다. 이 글은 조직의 네트워크 안에서 작동하는 옵션을 정리합니다.</p></div>
+</a><a class="post-card" href="/ko/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+ <img src="/assets/img/covers/ko/30-day-enterprise-ai-notetaker-security-review-checklist-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">IT·보안</span><h3>AI 회의록 도구 30일 보안 검토: 12개 항목 체크리스트</h3><p>어떤 AI 회의록 도구 공급업체에든 물어볼 12가지 점검 질문, 종료일이 정해진 파일럿 계획, 앱이 실제로 무엇을 보내는지 확인하는 명령을 담았습니다.</p></div>
+</a><a class="post-card" href="/ko/blog/gdpr-compliant-ai-meeting-assistant-eu/">
+ <img src="/assets/img/covers/ko/gdpr-compliant-ai-meeting-assistant-eu-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">규정 준수·법무</span><h3>GDPR을 준수하는 AI 회의 어시스턴트: EU 기업에 필요한 것</h3><p>어떤 도구도 그 자체만으로 규정을 준수하지는 않습니다. AI 회의록 도구를 쓰는 방식이 규정을 준수하는지는 EU 일반 개인정보보호법(GDPR)의 다섯 개 조항이 결정합니다.</p></div>
+</a><a class="post-card" href="/ko/blog/how-to-remove-otter-ai-from-zoom-calendar/">
+ <img src="/assets/img/covers/ko/how-to-remove-otter-ai-from-zoom-calendar-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">사용 방법</span><h3>Zoom, Google Meet, 캘린더에서 Otter.ai를 제거하는 방법</h3><p>올바른 순서로 따라 하는 5단계와 함께, 통화 중에 호스트가 Otter 봇을 내보내는 방법과 녹음을 삭제하는 방법을 정리했습니다.</p></div>
+</a></div>
+  <p class="center" style="margin-top:28px"><a class="btn secondary" href="/ko/blog/">전체 가이드 보기</a></p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="wrap"><div class="cta"><div class="eyebrow" style="background:#ffffff12;border-color:#66558d;color:#e2d9ff">MEETILY ENTERPRISE</div><h2>회의에는 AI를.<br>데이터는 조직의 통제 아래에.</h2><p>자체 호스팅이나 폐쇄망 배포, RBAC, LDAP, 감사 로그, BAA가 필요하면 Meetily 팀에 문의하세요. 소규모 팀이라면 무료로 시작하고 나중에 결정하세요.</p><div class="cta-links"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Enterprise 아키텍처 검토 요청 ↗</a><a class="btn secondary" href="https://meetily.ai/pricing" target="_blank" rel="noopener">Community 다운로드 또는 Pro 체험 시작 ↗</a></div><p class="disclaimer">이 페이지는 제품의 접근 방식을 설명하며, 규정 준수를 보장하지 않습니다. 에디션별 기능과 계약 조건은 Meetily에 확인하세요.</p></div></div>
+</section>
+</main>
+<div class="footer-wrap"><footer class="wrap footer full">
+ <div class="footer-cols">
+  <div><h2>가이드</h2><ul><li><a href="/ko/blog/">전체 가이드</a></li><li><a href="/ko/blog/#it-security">IT·보안</a></li><li><a href="/ko/blog/#compliance-legal">규정 준수·법무</a></li><li><a href="/ko/blog/#comparisons">비교</a></li><li><a href="/ko/blog/#how-to">사용 방법</a></li><li><a href="/ko/blog/#architecture">아키텍처</a></li></ul></div>
+  <div><h2>이 페이지</h2><ul><li><a href="/ko/#compare">비교</a></li><li><a href="/ko/#pilot">30일 파일럿 도입</a></li><li><a href="/ko/#faq">FAQ</a></li><li><a href="/ko/feed.xml">RSS 피드</a></li></ul></div>
+  <div><h2>Meetily 공식 사이트</h2><ul><li><a href="https://meetily.ai/" target="_blank" rel="noopener">Meetily 웹사이트 ↗</a></li><li><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise ↗</a></li><li><a href="https://meetily.ai/pricing" target="_blank" rel="noopener">가격 ↗</a></li><li><a href="https://meetily.ai/security" target="_blank" rel="noopener">보안 ↗</a></li><li><a href="https://meetily.ai/privacy" target="_blank" rel="noopener">개인정보 보호 ↗</a></li></ul></div>
+  <div><h2>언어</h2><ul><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul></div>
+ </div>
+ <p class="footer-note"><strong>이 사이트 소개.</strong> Meetily Enterprise Guide는 Meetily 공식 웹사이트가 아닌 비공식 자료입니다. Meetily 팀의 구성원이 운영하므로 비교 내용은 이 점을 감안해 읽으세요. 다른 제품에 관한 사실은 각 제품의 공개 문서와 법원 기록에서 가져왔으며, 각각 확인한 날짜를 적었습니다. 라이선스, 가격, 계약, SLA는 <a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai</a>에서만 다룹니다. 제품 이름은 각 소유자의 것입니다.</p>
+ <span style="font-size:.8rem;color:#6e6585">© 2026 Meetily Enterprise Guide</span>
+</footer></div>
+</body>
+</html>
