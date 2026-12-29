@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="7FED7220EB9FE6A7B2532850C0921B28">
+<title>Meetily Enterprise：不用机器人、可私有化部署的 AI 会议纪要</title>
+<meta name="description" content="Meetily Enterprise 非官方指南：无需机器人入会的本地转写、自托管部署、与 Otter 和 Copilot 的对比（附来源），以及30天试点方案。">
+<link rel="canonical" href="https://meetilyenterprise.localplayer.dev/zh/">
+<link rel="alternate" hreflang="en" href="https://meetilyenterprise.localplayer.dev/">
+<link rel="alternate" hreflang="es" href="https://meetilyenterprise.localplayer.dev/es/">
+<link rel="alternate" hreflang="fr" href="https://meetilyenterprise.localplayer.dev/fr/">
+<link rel="alternate" hreflang="tr" href="https://meetilyenterprise.localplayer.dev/tr/">
+<link rel="alternate" hreflang="sw" href="https://meetilyenterprise.localplayer.dev/sw/">
+<link rel="alternate" hreflang="ru" href="https://meetilyenterprise.localplayer.dev/ru/">
+<link rel="alternate" hreflang="ar" href="https://meetilyenterprise.localplayer.dev/ar/">
+<link rel="alternate" hreflang="zh-Hans" href="https://meetilyenterprise.localplayer.dev/zh/">
+<link rel="alternate" hreflang="ja" href="https://meetilyenterprise.localplayer.dev/ja/">
+<link rel="alternate" hreflang="ko" href="https://meetilyenterprise.localplayer.dev/ko/">
+<link rel="alternate" hreflang="x-default" href="https://meetilyenterprise.localplayer.dev/">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="sw_KE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/png" sizes="1024x1024" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="apple-touch-icon" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="alternate" type="application/rss+xml" title="Meetily Enterprise Guide" href="https://meetilyenterprise.localplayer.dev/zh/feed.xml">
+<meta property="og:site_name" content="Meetily Enterprise Guide">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meetily Enterprise：不用机器人、可私有化部署的 AI 会议纪要">
+<meta property="og:description" content="Meetily Enterprise 非官方指南：无需机器人入会的本地转写、自托管部署、与 Otter 和 Copilot 的对比（附来源），以及30天试点方案。">
+<meta property="og:url" content="https://meetilyenterprise.localplayer.dev/zh/">
+<meta property="og:image" content="https://meetilyenterprise.localplayer.dev/assets/img/og-home-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meetily Enterprise：不用机器人、可私有化部署的 AI 会议纪要">
+<meta name="twitter:image:alt" content="Meetily Enterprise：不用机器人、可私有化部署的 AI 会议纪要">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meetily Enterprise：不用机器人、可私有化部署的 AI 会议纪要">
+<meta name="twitter:description" content="Meetily Enterprise 非官方指南：无需机器人入会的本地转写、自托管部署、与 Otter 和 Copilot 的对比（附来源），以及30天试点方案。">
+<meta name="twitter:image" content="https://meetilyenterprise.localplayer.dev/assets/img/og-home-zh.jpg">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261211">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://meetilyenterprise.localplayer.dev/#website","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/","inLanguage":["en-US","es","fr","tr","sw","ru","ar","zh-Hans","ja","ko"],"publisher":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"about":{"@id":"https://meetilyenterprise.localplayer.dev/#meetily"}},{"@type":"WebPage","@id":"https://meetilyenterprise.localplayer.dev/zh/#webpage","url":"https://meetilyenterprise.localplayer.dev/zh/","name":"Meetily Enterprise：不用机器人、可私有化部署的 AI 会议纪要","description":"Meetily Enterprise 非官方指南：无需机器人入会的本地转写、自托管部署、与 Otter 和 Copilot 的对比（附来源），以及30天试点方案。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://meetilyenterprise.localplayer.dev/#website"},"about":{"@id":"https://meetilyenterprise.localplayer.dev/#meetily"},"dateModified":"2026-12-10"},{"@type":"FAQPage","@id":"https://meetilyenterprise.localplayer.dev/zh/#faq","mainEntity":[{"@type":"Question","name":"会议音频会离开设备吗？","acceptedAnswer":{"@type":"Answer","text":"不会，默认不会。在所有 Meetily 版本中，音频都在用户的电脑上采集和转写。Pro 有一项可选的云端转写设置，会上传音频，但除非有人开启，否则保持关闭。在自托管的 Enterprise 部署中，如果摘要也在本地或自托管模型上运行，音频、转写文本和摘要都会留在组织的网络内。"}},{"@type":"Question","name":"可以选择 AI 摘要的生成方式吗？","acceptedAnswer":{"@type":"Answer","text":"可以。Meetily 摘要可以在本地模型上运行，也可以在组织自己的自托管 LLM 服务器上运行（Enterprise），或者用自己的 API 密钥接入 Claude、OpenAI、Groq 等云端模型供应商。使用云端供应商时，Meetily 发送的是转写文本，不是音频，并适用该供应商的数据政策。"}},{"@type":"Question","name":"如果没有机器人加入通话，如何遵守录音同意相关法律？","acceptedAnswer":{"@type":"Answer","text":"每次录音都要告知他人，因为通话中没有机器人，没人能看到录音提示。在日历邀请中加入录音说明，在通话开始时口头说明，如有人反对就停止。美国有几个州要求各方同意，GDPR 也要求告知参与者，因此请针对具体情况寻求法律意见。"}},{"@type":"Question","name":"为什么 IT 团队在屏蔽 Otter、Fireflies 和 Read AI？Meetily 需要访问日历吗？","acceptedAnswer":{"@type":"Answer","text":"管理员反映，Otter、Fireflies 和 Read AI 等基于机器人的工具主要有两个问题。用户连接日历后，机器人会自动加入通话；摘要邮件会发给外部来宾，并邀请对方注册。Meetily 录音不需要日历或会议平台访问权限，因为音频是在用户自己的电脑上采集的。"}},{"@type":"Question","name":"Community、Pro 和 Enterprise 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"Meetily Community 免费，采用 MIT 开源许可，支持 Windows、macOS 和 Linux（x64），提供本地转写、摘要和 Markdown 导出。Pro 每用户每月10美元，按年计费（早鸟价；原价25美元），支持 Windows 和 macOS。Pro 增加了说话人识别、自定义模板、PDF 和 DOCX 导出，以及 MCP 服务器、CLI、本地 API 和 Webhook。Enterprise 增加了自托管、管理员仪表板、RBAC、LDAP、保留策略、审核日志和支持服务，价格定制。"}},{"@type":"Question","name":"本地转写对硬件有什么要求？","acceptedAnswer":{"@type":"Answer","text":"Meetily 本地转写至少需要 8 GB 内存、4核 CPU 和 10 GB 可用磁盘空间。建议配置为 16 GB 内存、8核 CPU、50 GB 磁盘空间和 GPU，运行较大的 Whisper 模型时尤其如此。在较旧的笔记本电脑上，较小的模型运行起来更轻量，但准确率会有所下降。"}},{"@type":"Question","name":"Meetily 是否持有 SOC 2 Type II 或 ISO 27001 证书？","acceptedAnswer":{"@type":"Answer","text":"没有。Meetily 表示其控制措施对应 ISO 27001 和 SOC 2，但没有取得任何认证。理由是，自托管部署运行在组织自己的网络边界内，所以接受审计的是组织自己的环境。如果公司制度要求供应商持有证书，请在试点前提出。"}},{"@type":"Question","name":"Meetily 是开源的吗？","acceptedAnswer":{"@type":"Answer","text":"是的，Meetily Community Edition 以 MIT 许可证开源，代码公开在 GitHub 上。Pro 和 Enterprise 是付费版本，使用同一个转写引擎，并增加了更多功能。"}},{"@type":"Question","name":"使用 Meetily 能让组织自动合规吗？","acceptedAnswer":{"@type":"Answer","text":"不能。和任何软件一样，Meetily 本身不会让组织合规。本地处理减少了接触会议数据的第三方数量，但组织仍然需要制度、同意、访问控制和保留规则；涉及 HIPAA 时，还需要风险分析，并在适用时签订 BAA。"}},{"@type":"Question","name":"如何开始与 Meetily 商谈企业部署？","acceptedAnswer":{"@type":"Answer","text":"通过 meetily.ai/enterprise 上列出的方式联系 Meetily 团队。Meetily Enterprise 的许可、价格、合同和 SLA 都在那里处理，不在本站处理。"}}]},{"@type":"Organization","@id":"https://meetilyenterprise.localplayer.dev/#org","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/","logo":{"@type":"ImageObject","url":"https://meetily.ai/icon_512x512@2x.png","width":1024,"height":1024}},{"@type":"SoftwareApplication","@id":"https://meetilyenterprise.localplayer.dev/#meetily","name":"Meetily","url":"https://meetily.ai/","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Community Edition: free, MIT open source"},"operatingSystem":"Windows, macOS, Linux","sameAs":["https://meetily.ai/","https://github.com/Zackriya-Solutions/meetily"],"publisher":{"@type":"Organization","name":"Zackriya Solutions","url":"https://www.zackriya.com/"}}]}</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VSCQZGR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<script>(function(){try{var ls=localStorage;if(ls.getItem('langPick')||ls.getItem('langSeen'))return;var cur='zh',alts={"en": ["/", "This page is available in English.", "View in English", "Dismiss", "ltr"], "es": ["/es/", "Esta página está disponible en español.", "Ver en español", "Cerrar", "ltr"], "fr": ["/fr/", "Cette page est disponible en français.", "Voir en français", "Fermer", "ltr"], "tr": ["/tr/", "Bu sayfa Türkçe olarak da okunabilir.", "Türkçe oku", "Kapat", "ltr"], "sw": ["/sw/", "Ukurasa huu unapatikana kwa Kiswahili.", "Soma kwa Kiswahili", "Funga", "ltr"], "ru": ["/ru/", "Эта страница доступна на русском языке.", "Читать на русском", "Закрыть", "ltr"], "ar": ["/ar/", "هذه الصفحة متاحة باللغة العربية.", "اقرأ بالعربية", "إغلاق", "rtl"], "ja": ["/ja/", "このページは日本語でもお読みいただけます。", "日本語で読む", "閉じる", "ltr"], "ko": ["/ko/", "이 페이지는 한국어로도 볼 수 있습니다.", "한국어로 보기", "닫기", "ltr"]};var bl=(navigator.languages||[navigator.language||'']).map(function(x){return (x||'').slice(0,2).toLowerCase()});for(var i=0;i<bl.length;i++){if(bl[i]===cur)return;var a=alts[bl[i]];if(a){ls.setItem('langSeen','1');var s=document.currentScript,e=function(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};s.insertAdjacentHTML('afterend','<div class="lang-bar" role="region" aria-label="'+e(a[1])+'" lang="'+bl[i]+'" dir="'+a[4]+'"><span>'+e(a[1])+'</span> <a href="'+e(a[0])+'" data-lang="'+bl[i]+'">'+e(a[2])+'</a><button type="button" aria-label="'+e(a[3])+'" onclick="localStorage.setItem(\'langPick\',\'1\');this.parentNode.remove()">✕</button></div>');return}}}catch(x){}})();document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-lang]');if(t)try{localStorage.setItem('langPick','1')}catch(x){}document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(ev.target))d.removeAttribute('open')})});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus()})});</script>
+<a class="skip" href="#main">跳到正文</a>
+<header class="wrap nav">
+  <a class="brand" href="/zh/" aria-label="Meetily Enterprise Guide 首页"><img class="mark" src="https://meetily.ai/icon_512x512@2x.png" alt="" width="34" height="34"> meetily <span class="brand-sub">enterprise 指南</span></a>
+  <nav class="navlinks" aria-label="主导航">
+    <a href="#why">为何选择 Meetily</a><a href="#compare">对比</a><a href="#deployment">部署方式</a><a href="#industries">适用行业</a><a class="keep" href="/zh/blog/">指南</a><a href="#faq">常见问题</a><details class="lang-switch"><summary aria-label="语言: 中文"><span aria-hidden="true">🌐</span> <span class="ls-name">中文</span><span class="ls-code" aria-hidden="true">ZH</span></summary><ul><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">中文</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul></details>
+    <a class="btn small" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">联系 Meetily ↗</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow"><span class="dot"></span> 面向组织的隐私优先 AI</div>
+   <h1>自己的会议，<br><span>自己的基础设施</span></h1>
+   <p class="lead">Meetily 把通话变成转写文本、摘要和待办事项，不需要机器人加入会议，也不需要访问任何人的日历。Meetily 在用户的电脑上录音，默认也在这台电脑上转写；Meetily Enterprise 还可以完全在组织自己的网络内运行。</p>
+   <div class="actions"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">商谈企业部署 <span>↗</span></a><a class="btn secondary" href="#compare">与 Otter、Fireflies 和 Copilot 对比 ↓</a></div>
+   <ul class="trust" aria-label="Meetily 概况">
+    <li>GitHub 星标超过33,000</li><li>下载量超过739,000次</li><li><a class="link" href="https://meetily.ai/open-source" target="_blank" rel="noopener">核心代码按 MIT 许可证开源</a></li><li>不用会议机器人</li><li>完成设置后可离线使用</li>
+   </ul>
+   <p class="alt-path">想先在小团队中测试？可以试用<a class="link" href="https://meetily.ai/downloads" target="_blank" rel="noopener">免费的 Community Edition</a>，或<a class="link" href="https://meetily.ai/pricing" target="_blank" rel="noopener">14天 Pro 试用</a>（每用户每月10美元，按年计费，为早鸟价）。</p>
+  </div>
+  <div class="visual" role="img" aria-label="Meetily 会议工作区示意图：通话中没有机器人，在设备上转写，使用本地摘要模型，审核日志已开启">
+   <div class="window">
+    <div class="window-top"><span class="circle"></span><span class="circle"></span><span class="circle"></span><span class="window-label">Meetily：会议工作区（示意图）</span></div>
+    <div class="appbody">
+     <div class="app-head"><strong>产品与安全评估</strong><span class="tag">通话中无机器人</span></div>
+     <div style="font-size:.76rem;color:#6e6585">实时转写，在设备上运行（WHISPER） <span style="float:right">00:18:42</span></div>
+     <div class="wave" aria-hidden="true">
+      <i style="--h:15px"></i><i style="--h:28px"></i><i style="--h:18px"></i><i style="--h:43px"></i><i style="--h:31px"></i><i style="--h:22px"></i><i style="--h:50px"></i><i style="--h:35px"></i><i style="--h:20px"></i><i style="--h:42px"></i><i style="--h:28px"></i><i style="--h:55px"></i><i style="--h:31px"></i><i style="--h:18px"></i><i style="--h:38px"></i><i style="--h:24px"></i><i style="--h:46px"></i><i style="--h:30px"></i><i style="--h:16px"></i><i style="--h:35px"></i><i style="--h:24px"></i><i style="--h:44px"></i><i style="--h:19px"></i><i style="--h:33px"></i>
+     </div>
+     <div class="transcript"><small>转写文本：安全负责人</small><p>“推行之前，先确认录音和转写文本在哪里处理、存储在哪里。”</p></div>
+     <div class="summary"><b>✦ 摘要：本地模型</b><ul><li>审查数据处理要求</li><li>确认部署方式和 AI 供应商</li><li>为后续步骤指定负责人</li></ul></div>
+     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><span class="tag">音频留在设备上</span><span class="tag" style="color:#57418f;background:#f0ecf8">审核日志已开启</span></div>
+    </div>
+   </div>
+   <div class="privacy-pill"><span class="shield">✓</span><span>敏感对话<br>由组织自己掌控</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section white" id="why">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">用 AI，不必拿数据做交换</div><h2>会议智能，由组织自己做主</h2><p>与基于机器人的会议纪要工具相比，Meetily 有四点不同。每一点都可以由组织的安全团队自行核实。</p></div>
+  <div class="cards four">
+   <article class="card"><div class="icon" aria-hidden="true">⌂</div><h3>本地优先的转写</h3><p>语音在用户自己的电脑上实时转成文本，使用 Whisper 或 Parakeet 模型，支持99种以上语言。首次下载模型后，无需联网即可使用。GPU 加速在 macOS 上使用 Metal，在 Windows 上使用 CUDA 或 Vulkan。</p><a class="more" href="https://meetily.ai/ai-transcription" target="_blank" rel="noopener">本地转写详情 ↗</a></article>
+   <article class="card"><div class="icon" aria-hidden="true">⛨</div><h3>掌控 AI 摘要</h3><p>转写默认在本地运行，此时音频留在设备上。如果使用本地模型，或组织自托管（部署在组织自己控制的服务器上）的 LLM 服务器，摘要也留在设备上。如果选择云端模型供应商并使用自己的密钥，例如 Claude 或 Groq，转写文本（从不包括音频）会发送给该供应商。</p><a class="more" href="https://meetily.ai/llm-privacy" target="_blank" rel="noopener">了解各 AI 供应商如何处理数据 ↗</a></article>
+   <article class="card"><div class="icon" aria-hidden="true">⌘</div><h3>开源透明</h3><p>Community Edition 采用 MIT 许可证。在任何人安装之前，组织的工程师就可以阅读采集和处理音频的代码，不必依赖隐私徽章。</p><a class="more" href="https://meetily.ai/open-source" target="_blank" rel="noopener">关于开源核心 ↗</a></article>
+   <article class="card"><div class="icon" aria-hidden="true">⊘</div><h3>没有任何东西加入通话</h3><p>大厅里没有需要会议组织者准许或拦截的机器人。开始使用不需要连接日历，也不会向外部来宾发送摘要邮件。录音时仍然需要告知他人。</p><a class="more" href="https://meetily.ai/bot-free" target="_blank" rel="noopener">无需机器人的录音方式 ↗</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="deployment">
+ <div class="wrap split">
+  <div><div class="kicker">为数据控制而设计</div><h2>选择会议数据的去向</h2><p class="sub">每个版本都在用户的设备上录音。不同之处在于摘要在哪里生成，以及由谁管理部署。</p>
+   <ul class="checklist">
+    <li><span class="check">✓</span><span><strong>音频留在本地</strong><br>转写默认在设备上运行，会议音频不会上传到第三方服务。Pro 的云端转写是可选功能，除非有人主动开启，否则保持关闭。</span></li>
+    <li><span class="check">✓</span><span><strong>自选摘要工作流</strong><br>使用本地模型或组织自己的 LLM 服务器。如果公司制度允许，也可以用自己的 API 密钥使用云端模型供应商。</span></li>
+    <li><span class="check">✓</span><span><strong>在组织的网络边界内运行</strong><br>Meetily Enterprise 可以本地部署，也可以部署在组织自己的 AWS、Azure 或 GCP 账户中，或欧盟境内的数据中心。Meetily 的部署指南表示，默认情况下会议数据留在组织的基础设施内，不会有任何数据发送到 Meetily 的服务器。</span></li>
+   </ul>
+   <a class="btn" href="https://meetily.ai/security" target="_blank" rel="noopener">阅读安全架构 ↗</a>
+  </div>
+  <div class="architecture"><div style="font-size:.76rem;letter-spacing:.13em;color:#b9a8ff;font-weight:800;margin-bottom:10px">灵活的工作流</div><h3>自己的会议，自己做选择</h3><p>本地优先工作流的简化示意。</p>
+   <div class="layer"><strong>01 会议音频</strong><span>在用户设备上采集麦克风和系统音频。不会有机器人加入 Zoom、Teams、Meet、Slack 或 Discord。</span></div><div class="arrow">↓</div>
+   <div class="layer"><strong>02 本地转写</strong><span>在设备上运行 Whisper 或 Parakeet，条件允许时使用 GPU 加速</span></div><div class="arrow">↓</div>
+   <div class="layer"><strong>03 摘要选项</strong><span>本地模型、组织自己的 LLM 服务器，或明确配置的供应商</span></div><div class="arrow">↓</div>
+   <div class="layer" style="border-color:#6c58a5;background:#3a2c65"><strong>04 实用的会议成果</strong><span>转写文本、摘要和待办事项，可导出为 Markdown；Pro 还支持 PDF 和 DOCX</span>
+    <div class="dev-strip" aria-label="Pro 和 Enterprise 集成"><span>MCP 服务器</span><span>CLI</span><span>本地 API</span><span>带签名的 Webhook</span></div></div>
+   <p class="disclaimer" style="color:#bcb3d2">集成是 Pro 和 Enterprise 功能，默认关闭。开启后可以把纪要发送到 Claude、Cursor 或组织自己的工具，也可以通过同一台电脑上运行的 n8n 发送到 Notion。请参阅<a href="https://meetily.ai/mcp" style="color:#d9ccff;text-decoration:underline" target="_blank" rel="noopener">MCP 服务器</a>和<a href="https://meetily.ai/workflows" style="color:#d9ccff;text-decoration:underline" target="_blank" rel="noopener">工作流示例</a>。</p>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="governance" aria-label="Meetily Enterprise 治理功能">
+   <div><h3>部署位置</h3><p>本地部署，组织自己的 AWS、Azure 或 GCP 账户，或欧盟境内的数据中心（Hetzner、OVH、LeaseWeb）。还提供物理隔离（与互联网完全断开的环境）部署选项。</p></div>
+   <div><h3>谁能做什么</h3><p>管理后台，用于用户账户开通和许可证分配，还提供基于角色的访问控制（RBAC）和 LDAP/Active Directory 集成。</p></div>
+   <div><h3>记录哪些内容</h3><p>保留策略设置，以及审核日志查看器：显示谁在何时、在哪台设备上录了什么。</p></div>
+   <div><h3>使用哪个 AI 模型</h3><p>将摘要指向组织自己托管的自定义 AI 或 LLM 服务器，这样转写文本也会留在组织的边界内。</p></div>
+   <div><h3>合规状况</h3><p>按 GDPR 和 HIPAA 要求设计，应要求提供业务伙伴协议（BAA）。各项控制措施对应 ISO 27001 和 SOC 2。Meetily 表示其未取得任何认证。</p></div>
+   <div><h3>支持</h3><p>7×24小时优先支持、指定客户经理，以及在合同中约定的 SLA。价格按需定制，meetily.ai 未列出最低席位数。</p></div>
+  </div>
+  <p class="legend-note" style="margin-top:18px">来源：<a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai/enterprise</a>，2026年12月核实。<a class="link" href="https://meetily.ai/guides/enterprise-deployment" target="_blank" rel="noopener">Enterprise 部署指南 ↗</a></p>
+ </div>
+</section>
+
+<section class="section white" id="compare">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">并排对比</div><h2>Meetily 与团队已在用的工具对比</h2><p>信息来自各供应商自己的页面，2026年12月核实。套餐和默认设置会变，所以日期很重要。每一行都链接到附有来源的指南。</p></div>
+  <div class="market">
+   <h3>IT 团队为何在2026年审查会议 AI</h3>
+   <ul>
+    <li><strong>Otter.ai。</strong>2026年8月13日，加利福尼亚州北区联邦地区法院的一名联邦法官在 <em>In re Otter.AI Privacy Litigation</em>（No. 5:25-cv-06911-EKL）案中，准许核心的窃听、加利福尼亚州隐私和伊利诺伊州生物识别诉讼请求继续审理。这是诉讼初期（起诉状审查阶段）的裁定，针对的是指控，不是法院对责任的认定。<a class="link" href="/zh/blog/ai-notetaker-lawsuits-privacy-audits-otter-granola-read-ai/">案件摘要</a></li>
+    <li><strong>Granola。</strong>2026年7月30日，<em>Chamberlain v. Granola, Inc.</em>（No. 3:26-cv-07926）在加利福尼亚州北区联邦地区法院提起。此案表明，无需机器人入会的工具同样会面临与同意相关的指控。Granola 已提出驳回起诉动议（motion to dismiss）。</li>
+    <li><strong>Fireflies.ai。</strong>在伊利诺伊州北区联邦地区法院，<em>Fricker v. Fireflies.AI Corp.</em>（No. 1:26-cv-02675）是一起合并审理的生物识别隐私案件。截至2026年10月下旬，此案仍在等待法院就驳回起诉动议作出裁定。</li>
+    <li><strong>Microsoft</strong> 提醒 Teams 管理员：外部会议纪要机器人可能会把会议数据存储在组织的合规边界之外。<a class="link" href="/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">管理员操作手册</a></li>
+   </ul>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <caption>信息来自各供应商自己的价格、隐私和美国《健康保险流通与责任法案》（HIPAA）页面，2026年12月10日核实。“机器人”指该工具的标准方式是以参与者身份加入通话。部分供应商也销售桌面或移动应用。价格为各单元格所列套餐的每用户每月价格。来源列在链接的指南中。</caption>
+    <thead><tr><th scope="col">问题</th><th scope="col">Meetily</th><th scope="col">Otter.ai</th><th scope="col">Fireflies.ai</th><th scope="col">Granola</th><th scope="col">Read AI</th><th scope="col">Fathom</th><th scope="col">Teams Copilot / Gemini in Meet</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">采集方式</th><td class="hl">在用户的电脑上，无机器人加入</td><td>机器人加入通话</td><td>机器人加入通话</td><td>在用户的电脑上，无机器人加入</td><td>机器人加入通话</td><td>机器人加入通话</td><td>内置于会议平台</td></tr>
+     <tr><th scope="row">纪要存放位置</th><td class="hl">在设备上，或在组织自己的 Enterprise 部署中</td><td>供应商云端</td><td>供应商云端；Enterprise 版提供专属“Private Storage”（组织专用存储）</td><td>供应商云端（AWS，美国）</td><td>供应商云端</td><td>供应商云端</td><td>组织自己的 Microsoft 365 或 Google Workspace 租户</td></tr>
+     <tr><th scope="row">是否默认用会议内容训练</th><td class="hl">否，Meetily 不收集会议内容</td><td>是，经去标识化；Enterprise 可选择退出</td><td>否（据其隐私政策）</td><td>是，经匿名化，适用于 Enterprise 以外的套餐；可在设置中选择退出</td><td>会议数据采用选择加入计划；其他训练依账户设置而定（据其政策）</td><td>可能使用去标识化数据（据其政策）；可在设置中选择退出</td><td>否（据 Microsoft 和 Google）</td></tr>
+     <tr><th scope="row">自托管或物理隔离</th><td class="hl">是（Enterprise）：本地部署、组织自己的云、欧盟数据中心或物理隔离</td><td>未列出自托管选项</td><td>否，仅提供专属云存储</td><td>未列出自托管选项</td><td>未列出自托管选项</td><td>未列出自托管选项</td><td>否，在供应商的云端运行</td></tr>
+     <tr><th scope="row">HIPAA BAA</th><td class="hl">Enterprise，应要求提供</td><td>仅作为 Enterprise 附加功能</td><td>Enterprise，且必须使用 Private Storage</td><td>Enterprise；仅涵盖台式机和笔记本电脑应用</td><td>仅限 Enterprise+</td><td>Team 和 Business 套餐列有 BAA</td><td>Microsoft 和 Google 都提供 BAA</td></tr>
+     <tr><th scope="row">团队入门价</th><td class="hl">Community 免费；Pro 10美元，按年计费（早鸟价）；Enterprise 定制价格</td><td>Business 19.99美元，按年计费</td><td>Business 19美元，按年计费</td><td>Business 14美元</td><td>Pro 15美元，按年计费</td><td>Team 15美元，按年计费（至少2名用户）</td><td>Copilot 30美元；Business Standard（14美元）及以上的 Workspace 套餐包含 Gemini</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="legend-note">详情和来源：<a class="link" href="/zh/blog/which-ai-meeting-tools-train-on-your-data/">AI 训练默认设置</a>、<a class="link" href="/zh/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">HIPAA BAA 细则</a>、<a class="link" href="/zh/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">100个席位的成本测算</a>、<a class="link" href="/zh/blog/teams-copilot-google-gemini-zoom-ai-vs-meetily-enterprise/">Copilot、Gemini 和 Zoom</a>、<a class="link" href="https://meetily.ai/vs" target="_blank" rel="noopener">Meetily 官方对比 ↗</a></p>
+ </div>
+</section>
+
+<section class="section" id="consent">
+ <div class="wrap">
+  <div class="consent">
+   <div>
+    <div class="kicker">同意与录音相关法律</div>
+    <h3>不用机器人，不等于不用征得同意</h3>
+    <p style="color:#554d6a;margin:0">参与者列表里有机器人，至少会让所有人知道正在录音。没有机器人，这项告知工作就要由你来做。美国联邦法律只要求一方同意。加利福尼亚州、佛罗里达州、伊利诺伊州和马萨诸塞州等州要求各方同意，具体规定各有不同。欧盟《通用数据保护条例》（GDPR）第13条要求告知人们其数据将如何使用。Granola 诉讼主要就围绕这一空白展开。</p>
+    <ol>
+     <li><strong>写进会议邀请。</strong>加入一句标准说明，告知大家会议将在某位参与者的设备上转写，并说明如何拒绝转写。</li>
+     <li><strong>开场时说明。</strong>用十秒钟宣布，如有人反对就停止。</li>
+     <li><strong>维护一份不录音清单。</strong>例如人事纪律会议、没有 BAA 时涉及健康信息的会议，以及享有特权的法律通话（法律顾问批准的除外）。</li>
+    </ol>
+   </div>
+   <div class="quote-box">
+    <p><strong>可直接复制的邀请说明</strong></p>
+    <p>“本次会议可能会在某位参与者的电脑上转写，用于生成纪要。音频不会发送给第三方录音服务。如果不希望转写，请回复或在会议开始时告诉我们。”</p>
+    <p style="margin:0"><a class="link" href="/zh/blog/bot-free-ai-notetakers-recording-consent-wiretap-compliance/">完整的同意操作手册（附法规条文）</a>、<a class="link" href="https://meetily.ai/guides/gdpr-compliance" target="_blank" rel="noopener">GDPR 指南 ↗</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section white" id="industries">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">为敏感对话而设计</div><h2>适合重视会议数据的团队</h2><p>把录音留在组织的边界内，就回答了审查人员对云端会议纪要工具的部分疑问。组织自身的法律义务不变。</p></div>
+  <div class="industries five">
+   <article class="industry"><div class="emoji" aria-hidden="true">⚕️</div><h3>医疗</h3><p>BAA 只是 HIPAA 的一部分。HIPAA 安全规则（Security Rule）还期望组织做好风险分析、访问控制和审核控制。Meetily Enterprise 应要求提供 BAA。建议使用本地或自托管的摘要模型，让受保护健康信息（PHI）不会进入第三方 AI 服务。Community 不提供 BAA。</p><a href="/zh/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">逐家供应商的 HIPAA 细则</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">⚖️</div><h3>法律</h3><p>律师事务所正在评估：把客户通话交给会议纪要供应商及其 AI 次级处理者（subprocessor），是否符合律师事务所的保密义务。在设备上转写，并使用律师事务所自己托管的模型，这些对话就会留在律师事务所内部。</p><a href="/zh/blog/attorney-client-privilege-cloud-ai-notetakers-law-firms/">特权与 AI 会议纪要工具</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">▤</div><h3>金融服务</h3><p>SEC 在2024年对《S-P 条例》（Regulation S-P）的修订，新增了服务提供商监督和数据泄露通知义务。投资顾问也希望掌控谁能收到通话纪要。Meetily 不是归档或 WORM 系统，因此请继续使用现有的记录保存供应商。</p><a href="/zh/blog/attorney-client-privilege-cloud-ai-notetakers-law-firms/#banks-and-wealth-firms-alternatives-to-otter-when-third-party-bots-are">面向银行和财富管理公司的说明</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">⌘</div><h3>科技与企业</h3><p>产品评审、客户通话和路线图会议，纪要通过 MCP、CLI 或 Webhook 发送到组织自己的工具，而不是锁在供应商的控制台里。</p><a href="/zh/blog/fix-ai-meeting-summary-graveyard-mcp-cli-webhooks/">把纪要接入组织的工具</a></article>
+   <article class="industry"><div class="emoji" aria-hidden="true">⛫</div><h3>政府与欧盟公共部门</h3><p>敏感或受出口管制的工作可采用物理隔离的本地部署，GDPR 和 NIS2 项目可选择欧盟境内托管。Meetily 未列出 FedRAMP 授权，请对照组织的要求核实。</p><a href="https://meetily.ai/use-cases/government" target="_blank" rel="noopener">政府用例 ↗</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="fit">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">坦诚的适用性评估</div><h2>Meetily 不适合的情况</h2><p>与其在试点第三周才发现，不如现在就知道。</p></div>
+  <div class="notfit">
+   <div><b aria-hidden="true">!</b><p><strong>想为无人参加的会议做纪要。</strong>Meetily 在参与者的电脑上录音。如果希望由机器人加入并录下你没参加的通话，Otter 或 Fireflies 等基于机器人的工具就是为此设计的。</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>想在销售通话中获得实时辅导。</strong>实时竞品对比卡和话术提示，是 Gong 或 Otter 销售功能这类对话智能工具的重点。Meetily 专注于转写文本和摘要。</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>想要一个所有人都能浏览的共享云端资料库。</strong>Meetily 把录音保存在设备上或组织自己的部署中。如果想要托管的网页工作区，让同事浏览彼此的通话，云端工具更符合这种习惯。</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>公司电脑是瘦客户端，或内存低于 8 GB 的笔记本电脑。</strong>本地转写至少需要 8 GB 内存和4核 CPU，建议使用 16 GB 内存并配备 GPU。</p></div>
+   <div><b aria-hidden="true">!</b><p><strong>采购部门现在就要求供应商提供 SOC 2 Type II 报告。</strong>Meetily 的控制措施对应 SOC 2，但没有取得证书。自托管部署位于组织已经在审计的基础设施内，有些团队接受这一点，有些公司制度则不接受。</p></div>
+  </div>
+  <p class="legend-note" style="margin-top:22px"><a class="link" href="https://meetily.ai/pricing" target="_blank" rel="noopener">对比 Community、Pro 和 Enterprise ↗</a></p>
+ </div>
+</section>
+
+<section class="section white" id="pilot">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">务实的评估方式</div><h2>30天受控试点</h2><p>设定截止日期的短期试点，好过另外两种做法：全面禁用（会把员工推向未经批准的工具），或者凭信任直接在全公司推行。</p></div>
+  <div class="steps">
+   <article class="step"><div class="num">第1～7天</div><h3>验证数据边界</h3><p>在三台测试笔记本电脑上安装免费的 Community Edition 或 Pro 试用版。录制一次通话，同时观察网络连接，确认没有音频离开设备。比较有 GPU 和没有 GPU 时的转写速度。</p></article>
+   <article class="step"><div class="num">第8～20天</div><h3>制定规则</h3><p>选择本地摘要模型或组织自己的 LLM 服务器。在日历邀请中加入录音告知。如有需要，测试通过 MCP 服务器、CLI 或 Webhook 把纪要发送到组织自己的工具。</p></article>
+   <article class="step"><div class="num">第21～30天</div><h3>评估 Enterprise 是否适合</h3><p>与 Meetily 一起确定 RBAC、LDAP/Active Directory、保留策略、审核日志，以及 BAA 或数据处理协议（DPA）的需求。然后对照第一天设定的标准，决定是否继续。</p></article>
+  </div>
+  <div class="verify" id="verify">
+   <h3>安全评估人员的60秒检查</h3>
+   <p>不要轻信隐私声明。在测试录音时亲自运行以下检查。</p>
+   <ol>
+    <li>转写进行时，列出应用打开的网络连接。macOS：<code>lsof -i -P | grep -i meetily</code>。Windows PowerShell：<code>Get-NetTCPConnection -OwningProcess (Get-Process *meetily*).Id</code>。使用本地转写和本地摘要模型时，不应有任何连接向外发送会议数据。无法解释的外部连接都要查明原因。</li>
+    <li>关闭 Wi-Fi，录制一段简短通话。转写和本地模型摘要应该仍能完成。</li>
+    <li>确认使用情况分析已关闭。自 Community 0.4.0 起，该功能默认关闭（选择加入）。</li>
+    <li>确认安装和录音过程中从未请求日历或会议平台权限。</li>
+    <li>阅读 MIT 许可代码库中的音频采集代码，或请工程师代为阅读。</li>
+   </ol>
+   <p style="margin:14px 0 0;color:#c7bfdc;font-size:.88rem">包含预期结果的完整测试：<a href="/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">30天安全评估检查清单</a>。产品文档：<a href="https://docs.meetily.ai/" target="_blank" rel="noopener">docs.meetily.ai ↗</a></p>
+  </div>
+  <div class="callout" style="max-width:860px;margin:26px auto 0;background:#fff;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:0 14px 14px 0;padding:16px 18px">
+   <p style="margin:0;color:#554d6a;font-size:.94rem"><strong>安装不再分为两部分。</strong>2025年初的版本需要分别安装前端和后端，一些论坛帖子仍然这样说。Meetily 现在提供桌面安装包：macOS 用 .dmg，Windows 用 .exe，Linux 用 .deb 或 AppImage（Community，x64）。最低按 8 GB 内存和 10 GB 磁盘空间准备；运行较大的模型则按 16 GB 内存、50 GB 磁盘空间和 GPU 准备。<a class="link" href="https://meetily.ai/downloads" target="_blank" rel="noopener">安装包和系统要求 ↗</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="faq">
+ <div class="wrap"><div class="section-head"><div class="kicker">企业团队常问的问题</div><h2>评估前先弄清楚</h2></div>
+  <div class="faq">
+   <details><summary>会议音频会离开设备吗？</summary><p>不会，默认不会。在所有 Meetily 版本中，音频都在用户的电脑上采集和转写。Pro 有一项可选的云端转写设置，会上传音频，但除非有人开启，否则保持关闭。在自托管的 Enterprise 部署中，如果摘要也在本地或自托管模型上运行，音频、转写文本和摘要都会留在组织的网络内。</p></details>
+   <details><summary>可以选择 AI 摘要的生成方式吗？</summary><p>可以。Meetily 摘要可以在本地模型上运行，也可以在组织自己的自托管 LLM 服务器上运行（Enterprise），或者用自己的 API 密钥接入 Claude、OpenAI、Groq 等云端模型供应商。使用云端供应商时，Meetily 发送的是转写文本，不是音频，并适用该供应商的数据政策。</p></details>
+   <details><summary>如果没有机器人加入通话，如何遵守录音同意相关法律？</summary><p>每次录音都要告知他人，因为通话中没有机器人，没人能看到录音提示。在日历邀请中加入录音说明，在通话开始时口头说明，如有人反对就停止。美国有几个州要求各方同意，GDPR 也要求告知参与者，因此请针对具体情况寻求法律意见。</p></details>
+   <details><summary>为什么 IT 团队在屏蔽 Otter、Fireflies 和 Read AI？Meetily 需要访问日历吗？</summary><p>管理员反映，Otter、Fireflies 和 Read AI 等基于机器人的工具主要有两个问题。用户连接日历后，机器人会自动加入通话；摘要邮件会发给外部来宾，并邀请对方注册。Meetily 录音不需要日历或会议平台访问权限，因为音频是在用户自己的电脑上采集的。</p></details>
+   <details><summary>Community、Pro 和 Enterprise 有什么区别？</summary><p>Meetily Community 免费，采用 MIT 开源许可，支持 Windows、macOS 和 Linux（x64），提供本地转写、摘要和 Markdown 导出。Pro 每用户每月10美元，按年计费（早鸟价；原价25美元），支持 Windows 和 macOS。Pro 增加了说话人识别、自定义模板、PDF 和 DOCX 导出，以及 MCP 服务器、CLI、本地 API 和 Webhook。Enterprise 增加了自托管、管理员仪表板、RBAC、LDAP、保留策略、审核日志和支持服务，价格定制。</p></details>
+   <details><summary>本地转写对硬件有什么要求？</summary><p>Meetily 本地转写至少需要 8 GB 内存、4核 CPU 和 10 GB 可用磁盘空间。建议配置为 16 GB 内存、8核 CPU、50 GB 磁盘空间和 GPU，运行较大的 Whisper 模型时尤其如此。在较旧的笔记本电脑上，较小的模型运行起来更轻量，但准确率会有所下降。</p></details>
+   <details><summary>Meetily 是否持有 SOC 2 Type II 或 ISO 27001 证书？</summary><p>没有。Meetily 表示其控制措施对应 ISO 27001 和 SOC 2，但没有取得任何认证。理由是，自托管部署运行在组织自己的网络边界内，所以接受审计的是组织自己的环境。如果公司制度要求供应商持有证书，请在试点前提出。</p></details>
+   <details><summary>Meetily 是开源的吗？</summary><p>是的，Meetily Community Edition 以 MIT 许可证开源，代码公开在 GitHub 上。Pro 和 Enterprise 是付费版本，使用同一个转写引擎，并增加了更多功能。</p></details>
+   <details><summary>使用 Meetily 能让组织自动合规吗？</summary><p>不能。和任何软件一样，Meetily 本身不会让组织合规。本地处理减少了接触会议数据的第三方数量，但组织仍然需要制度、同意、访问控制和保留规则；涉及 HIPAA 时，还需要风险分析，并在适用时签订 BAA。</p></details>
+   <details><summary>如何开始与 Meetily 商谈企业部署？</summary><p>通过 meetily.ai/enterprise 上列出的方式联系 Meetily 团队。Meetily Enterprise 的许可、价格、合同和 SLA 都在那里处理，不在本站处理。</p></details>
+  </div>
+  <p class="legend-note" style="margin-top:22px"><a class="link" href="https://meetily.ai/pricing" target="_blank" rel="noopener">Meetily 完整价格 ↗</a>、<a class="link" href="https://meetily.ai/security" target="_blank" rel="noopener">安全架构 ↗</a></p>
+ </div>
+</section>
+
+<section class="section white" id="guides">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">独立研究</div><h2>面向 IT、安全和合规团队的指南</h2><p>每篇都点名供应商、链接来源，并注明每项事实的核实日期。</p></div>
+  <div class="post-grid"><a class="post-card" href="/zh/blog/does-microsoft-teams-have-ai-note-taker/">
+ <img src="/assets/img/covers/zh/does-microsoft-teams-have-ai-note-taker-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">操作指南</span><h3>Microsoft Teams 有 AI 会议纪要功能吗？许可证与可选方案</h3><p>Teams 免费提供录制和转写，AI 笔记则需要 Teams 高级版或 Copilot。下面介绍两者各自的功能和价格。</p></div>
+</a><a class="post-card" href="/zh/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">
+ <img src="/assets/img/covers/zh/hipaa-baa-ai-meeting-assistants-fine-print-comparison-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">合规与法务</span><h3>符合 HIPAA 的 AI 会议纪要工具？逐家解读 BAA 细则</h3><p>有业务伙伴协议（BAA）标志说明不了多少问题。套餐、设备、存储设置和组织自己的保障措施，才决定受保护健康信息（PHI）是否受到保护。</p></div>
+</a><a class="post-card" href="/zh/blog/on-premise-ai-meeting-assistant-enterprise/">
+ <img src="/assets/img/covers/zh/on-premise-ai-meeting-assistant-enterprise-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">架构</span><h3>本地部署 AI 会议助手：2026年所有自托管方案</h3><p>大多数企业级 AI 会议纪要工具仍然运行在供应商的云上，本文列出的是能在组织自己网络内运行的方案。</p></div>
+</a><a class="post-card" href="/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+ <img src="/assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">IT 与安全</span><h3>30天 AI 会议纪要工具安全评估：12项检查清单</h3><p>向任何 AI 会议纪要工具供应商提出的12项检查、一份有截止日期的试点计划，以及核实应用实际发送了哪些数据的命令。</p></div>
+</a><a class="post-card" href="/zh/blog/gdpr-compliant-ai-meeting-assistant-eu/">
+ <img src="/assets/img/covers/zh/gdpr-compliant-ai-meeting-assistant-eu-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">合规与法务</span><h3>符合 GDPR 的 AI 会议助手：欧盟企业需要什么</h3><p>没有哪款工具本身就是合规的。AI 会议纪要工具的使用方式是否合规，取决于欧盟《通用数据保护条例》（GDPR）的五个条款。</p></div>
+</a><a class="post-card" href="/zh/blog/how-to-remove-otter-ai-from-zoom-calendar/">
+ <img src="/assets/img/covers/zh/how-to-remove-otter-ai-from-zoom-calendar-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">操作指南</span><h3>如何从 Zoom、Google Meet 和日历中移除 Otter.ai</h3><p>按正确顺序完成五个步骤；另外介绍主持人如何把 Otter 机器人移出正在进行的通话，以及如何要求删除录音。</p></div>
+</a></div>
+  <p class="center" style="margin-top:28px"><a class="btn secondary" href="/zh/blog/">浏览全部指南</a></p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="wrap"><div class="cta"><div class="eyebrow" style="background:#ffffff12;border-color:#66558d;color:#e2d9ff">MEETILY ENTERPRISE</div><h2>把 AI 带进会议，<br>数据仍由组织掌控</h2><p>如需自托管或物理隔离部署、RBAC、LDAP、审核日志或 BAA，请联系 Meetily 团队。小团队可以先免费使用，之后再决定。</p><div class="cta-links"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">申请 Enterprise 架构评审 ↗</a><a class="btn secondary" href="https://meetily.ai/pricing" target="_blank" rel="noopener">下载 Community 或开始 Pro 试用 ↗</a></div><p class="disclaimer">本页介绍的是产品思路，不是对符合监管要求的保证。各版本的具体功能和合同条款请向 Meetily 确认。</p></div></div>
+</section>
+</main>
+<div class="footer-wrap"><footer class="wrap footer full">
+ <div class="footer-cols">
+  <div><h2>指南</h2><ul><li><a href="/zh/blog/">全部指南</a></li><li><a href="/zh/blog/#it-security">IT 与安全</a></li><li><a href="/zh/blog/#compliance-legal">合规与法务</a></li><li><a href="/zh/blog/#comparisons">对比</a></li><li><a href="/zh/blog/#how-to">操作指南</a></li><li><a href="/zh/blog/#architecture">架构</a></li></ul></div>
+  <div><h2>本页</h2><ul><li><a href="/zh/#compare">对比</a></li><li><a href="/zh/#pilot">30天试点</a></li><li><a href="/zh/#faq">常见问题</a></li><li><a href="/zh/feed.xml">RSS 订阅</a></li></ul></div>
+  <div><h2>Meetily 官方</h2><ul><li><a href="https://meetily.ai/" target="_blank" rel="noopener">Meetily 官网 ↗</a></li><li><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise ↗</a></li><li><a href="https://meetily.ai/pricing" target="_blank" rel="noopener">价格 ↗</a></li><li><a href="https://meetily.ai/security" target="_blank" rel="noopener">安全 ↗</a></li><li><a href="https://meetily.ai/privacy" target="_blank" rel="noopener">隐私 ↗</a></li></ul></div>
+  <div><h2>语言</h2><ul><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul></div>
+ </div>
+ <p class="footer-note"><strong>关于本站。</strong>Meetily Enterprise Guide 是非官方资料站，不是 Meetily 官网。本站由 Meetily 团队的一名成员维护，阅读对比内容时请考虑这一点。其他产品的信息来自其公开文档和法院记录，并注明每项的核实日期。许可、价格、合同和 SLA 只在 <a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai</a> 上处理。产品名称归其所有者所有。</p>
+ <span style="font-size:.8rem;color:#6e6585">© 2026 Meetily Enterprise Guide</span>
+</footer></div>
+</body>
+</html>
