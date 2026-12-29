@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="7FED7220EB9FE6A7B2532850C0921B28">
+<title>AI 会议纪要工具安全评估清单：12项检查，30天</title>
+<meta name="description" content="一份 AI 会议纪要工具安全评估清单：12项检查、可以直接套用的30天试点章程，以及用 macOS 和 Windows 命令完成的5分钟网络测试。">
+<link rel="canonical" href="https://meetilyenterprise.localplayer.dev/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<link rel="alternate" hreflang="en" href="https://meetilyenterprise.localplayer.dev/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<link rel="alternate" hreflang="es" href="https://meetilyenterprise.localplayer.dev/es/blog/revision-seguridad-asistente-notas-ia-lista-verificacion/">
+<link rel="alternate" hreflang="fr" href="https://meetilyenterprise.localplayer.dev/fr/blog/securite-outil-prise-de-notes-ia/">
+<link rel="alternate" hreflang="tr" href="https://meetilyenterprise.localplayer.dev/tr/blog/yapay-zeka-not-alma-guvenlik-kontrol-listesi/">
+<link rel="alternate" hreflang="sw" href="https://meetilyenterprise.localplayer.dev/sw/blog/ukaguzi-usalama-madokezo-ai-siku-30/">
+<link rel="alternate" hreflang="ru" href="https://meetilyenterprise.localplayer.dev/ru/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<link rel="alternate" hreflang="ar" href="https://meetilyenterprise.localplayer.dev/ar/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<link rel="alternate" hreflang="zh-Hans" href="https://meetilyenterprise.localplayer.dev/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<link rel="alternate" hreflang="ja" href="https://meetilyenterprise.localplayer.dev/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<link rel="alternate" hreflang="ko" href="https://meetilyenterprise.localplayer.dev/ko/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<link rel="alternate" hreflang="x-default" href="https://meetilyenterprise.localplayer.dev/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="sw_KE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/png" sizes="1024x1024" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="apple-touch-icon" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="alternate" type="application/rss+xml" title="Meetily Enterprise Guide" href="https://meetilyenterprise.localplayer.dev/zh/feed.xml">
+<meta property="og:site_name" content="Meetily Enterprise Guide">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 会议纪要工具安全评估清单：12项检查，30天">
+<meta property="og:description" content="一份 AI 会议纪要工具安全评估清单：12项检查、可以直接套用的30天试点章程，以及用 macOS 和 Windows 命令完成的5分钟网络测试。">
+<meta property="og:url" content="https://meetilyenterprise.localplayer.dev/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+<meta property="og:image" content="https://meetilyenterprise.localplayer.dev/assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 会议纪要工具安全评估清单：12项检查，30天">
+<meta name="twitter:image:alt" content="AI 会议纪要工具安全评估清单：12项检查，30天">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 会议纪要工具安全评估清单：12项检查，30天">
+<meta name="twitter:description" content="一份 AI 会议纪要工具安全评估清单：12项检查、可以直接套用的30天试点章程，以及用 macOS 和 Windows 命令完成的5分钟网络测试。">
+<meta name="twitter:image" content="https://meetilyenterprise.localplayer.dev/assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist.jpg">
+<meta property="article:published_time" content="2026-12-10T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-10T09:00:00+00:00">
+<meta property="article:section" content="IT 与安全">
+<link rel="preload" as="image" href="/assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist.webp" imagesrcset="/assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist-600.webp 600w, /assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist.webp 1200w" imagesizes="(max-width: 860px) 100vw, 860px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261211">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://meetilyenterprise.localplayer.dev/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/#article","headline":"30天 AI 会议纪要工具安全评估：12项检查清单","description":"一份 AI 会议纪要工具安全评估清单：12项检查、可以直接套用的30天试点章程，以及用 macOS 和 Windows 命令完成的5分钟网络测试。","image":{"@type":"ImageObject","url":"https://meetilyenterprise.localplayer.dev/assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist.jpg","width":1200,"height":630},"datePublished":"2026-12-10T09:00:00+00:00","dateModified":"2026-12-10T09:00:00+00:00","inLanguage":"zh-Hans","author":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"publisher":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"mainEntityOfPage":"https://meetilyenterprise.localplayer.dev/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/","url":"https://meetilyenterprise.localplayer.dev/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/","articleSection":"IT 与安全","wordCount":1993,"keywords":"AI 会议纪要 安全评估 清单","isPartOf":{"@type":"WebSite","@id":"https://meetilyenterprise.localplayer.dev/#website","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/"},"citation":["https://learn.microsoft.com/microsoftteams/manage-external-bots","https://www.granola.ai/pricing","https://learn.microsoft.com/microsoftteams/plan-meetings","https://learn.microsoft.com/microsoftteams/settings-policies-reference","https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312","https://eur-lex.europa.eu/eli/reg/2016/679/oj","https://eur-lex.europa.eu/eli/reg/2024/1689/oj","https://meetily.ai/guides/enterprise-deployment","https://learn.microsoft.com/windows-server/administration/windows-commands/netstat","https://learn.microsoft.com/powershell/module/nettcpip/get-nettcpconnection","https://meetily.ai/enterprise","https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057960"],"translationOfWork":{"@id":"https://meetilyenterprise.localplayer.dev/blog/30-day-enterprise-ai-notetaker-security-review-checklist/#article"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://meetilyenterprise.localplayer.dev/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://meetilyenterprise.localplayer.dev/zh/blog/"},{"@type":"ListItem","position":3,"name":"30天 AI 会议纪要工具安全评估：12项检查清单","item":"https://meetilyenterprise.localplayer.dev/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/"}]},{"@type":"FAQPage","@id":"https://meetilyenterprise.localplayer.dev/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/#faq","mainEntity":[{"@type":"Question","name":"AI 会议纪要工具的安全问卷应包含哪些内容？","acceptedAnswer":{"@type":"Answer","text":"至少包括：采集方式、次级处理者和数据区域、模型训练条款、保留和删除、共享和摘要的默认设置、身份管理和离职人员访问回收、审核日志、BAA 范围（如果处理健康数据）、DPA 和数据传输机制、同意的处理方式，以及《人工智能法案》下的分类。本指南的12项检查对应这些主题。"}},{"@type":"Question","name":"仅凭 SOC 2 报告就能批准使用 AI 会议工具吗？","acceptedAnswer":{"@type":"Answer","text":"不够。SOC 2 报告涵盖的是审计师在某个期间内对供应商测试过的控制措施。它不会告诉你摘要是否默认通过邮件发给外部来宾、组织数据是否会用于训练模型，以及用户能共享什么。把它当作参考之一，和产品检查一起使用。"}},{"@type":"Question","name":"如何确认桌面版 AI 会议纪要应用没有上传音频？","acceptedAnswer":{"@type":"Answer","text":"录一次测试会议，同时列出应用的网络连接：在 macOS 上用 lsof 或 nettop，在 Windows 上用 Get-NetTCPConnection、netstat 和 Resource Monitor。然后断网再录一次。如果断网后转写仍能完成，而且录音期间只有本机连接，音频就没有离开这台电脑。"}},{"@type":"Question","name":"试点期间应该屏蔽 AI 会议机器人吗？","acceptedAnswer":{"@type":"Answer","text":"对于外部机器人，通常应该。Microsoft Teams 允许管理员用会议策略要求检测到的机器人先经批准，或直接屏蔽。只屏蔽而不提供经批准的替代工具，往往会把人推向未经批准的工具，所以屏蔽和试点要同时进行。"}}]},{"@type":"Organization","@id":"https://meetilyenterprise.localplayer.dev/#org","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/","logo":{"@type":"ImageObject","url":"https://meetily.ai/icon_512x512@2x.png","width":1024,"height":1024}}]}</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VSCQZGR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<script>(function(){try{var ls=localStorage;if(ls.getItem('langPick')||ls.getItem('langSeen'))return;var cur='zh',alts={"en": ["/blog/30-day-enterprise-ai-notetaker-security-review-checklist/", "This page is available in English.", "View in English", "Dismiss", "ltr"], "es": ["/es/blog/revision-seguridad-asistente-notas-ia-lista-verificacion/", "Esta página está disponible en español.", "Ver en español", "Cerrar", "ltr"], "fr": ["/fr/blog/securite-outil-prise-de-notes-ia/", "Cette page est disponible en français.", "Voir en français", "Fermer", "ltr"], "tr": ["/tr/blog/yapay-zeka-not-alma-guvenlik-kontrol-listesi/", "Bu sayfa Türkçe olarak da okunabilir.", "Türkçe oku", "Kapat", "ltr"], "sw": ["/sw/blog/ukaguzi-usalama-madokezo-ai-siku-30/", "Ukurasa huu unapatikana kwa Kiswahili.", "Soma kwa Kiswahili", "Funga", "ltr"], "ru": ["/ru/blog/30-day-enterprise-ai-notetaker-security-review-checklist/", "Эта страница доступна на русском языке.", "Читать на русском", "Закрыть", "ltr"], "ar": ["/ar/blog/30-day-enterprise-ai-notetaker-security-review-checklist/", "هذه الصفحة متاحة باللغة العربية.", "اقرأ بالعربية", "إغلاق", "rtl"], "ja": ["/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/", "このページは日本語でもお読みいただけます。", "日本語で読む", "閉じる", "ltr"], "ko": ["/ko/blog/30-day-enterprise-ai-notetaker-security-review-checklist/", "이 페이지는 한국어로도 볼 수 있습니다.", "한국어로 보기", "닫기", "ltr"]};var bl=(navigator.languages||[navigator.language||'']).map(function(x){return (x||'').slice(0,2).toLowerCase()});for(var i=0;i<bl.length;i++){if(bl[i]===cur)return;var a=alts[bl[i]];if(a){ls.setItem('langSeen','1');var s=document.currentScript,e=function(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};s.insertAdjacentHTML('afterend','<div class="lang-bar" role="region" aria-label="'+e(a[1])+'" lang="'+bl[i]+'" dir="'+a[4]+'"><span>'+e(a[1])+'</span> <a href="'+e(a[0])+'" data-lang="'+bl[i]+'">'+e(a[2])+'</a><button type="button" aria-label="'+e(a[3])+'" onclick="localStorage.setItem(\'langPick\',\'1\');this.parentNode.remove()">✕</button></div>');return}}}catch(x){}})();document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-lang]');if(t)try{localStorage.setItem('langPick','1')}catch(x){}document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(ev.target))d.removeAttribute('open')})});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus()})});</script>
+<a class="skip" href="#main">跳到正文</a>
+<header class="wrap nav">
+  <a class="brand" href="/zh/" aria-label="Meetily Enterprise Guide 首页"><img class="mark" src="https://meetily.ai/icon_512x512@2x.png" alt="" width="34" height="34"> meetily <span class="brand-sub">enterprise 指南</span></a>
+  <nav class="navlinks" aria-label="主导航">
+    <a href="/zh/#why">为何选择 Meetily</a><a href="/zh/#compare">对比</a><a href="/zh/#deployment">部署方式</a><a href="/zh/#industries">适用行业</a><a class="keep" href="/zh/blog/" aria-current="page">指南</a><a href="/zh/#faq">常见问题</a><details class="lang-switch"><summary aria-label="语言: 中文"><span aria-hidden="true">🌐</span> <span class="ls-name">中文</span><span class="ls-code" aria-hidden="true">ZH</span></summary><ul><li><a href="/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/blog/revision-seguridad-asistente-notas-ia-lista-verificacion/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/blog/securite-outil-prise-de-notes-ia/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/blog/yapay-zeka-not-alma-guvenlik-kontrol-listesi/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/blog/ukaguzi-usalama-madokezo-ai-siku-30/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">中文</a></li><li><a href="/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul></details>
+    <a class="btn small" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">联系 Meetily ↗</a>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+ <nav class="crumbs" aria-label="面包屑导航"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/blog/">指南</a></li><li><a href="/zh/blog/#it-security">IT 与安全</a></li></ol></nav>
+ <header class="post-head">
+  <div class="kicker">IT 与安全</div>
+  <h1>30天 AI 会议纪要工具安全评估：12项检查清单</h1>
+  <p class="dek">向任何 AI 会议纪要工具供应商提出的12项检查、一份有截止日期的试点计划，以及核实应用实际发送了哪些数据的命令。</p>
+  <div class="post-meta"><span>Meetily Enterprise Guide 编辑部</span><span>发布日期 <time datetime="2026-12-10">2026年12月10日</time></span><span>阅读约9分钟</span><span>12个来源</span></div>
+ </header>
+ <figure class="cover"><img src="/assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist.webp" srcset="/assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist-600.webp 600w, /assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist.webp 1200w" sizes="(max-width: 860px) 100vw, 860px" alt="封面：30天 AI 会议纪要工具安全评估" width="1200" height="630" fetchpriority="high" decoding="async"></figure>
+ <div class="post-layout">
+  <article class="prose">
+   <section class="takeaways" aria-labelledby="kt"><h2 id="kt">要点</h2><ul><li>AI 会议纪要工具的安全评估应检查12个方面，从音频的采集方式到欧盟《人工智能法案》（AI Act）下的分类。每项检查最后都应拿到证据，而不是只看供应商的认证徽章。</li><li>Microsoft 警告，外部记笔记机器人可能把会议数据存放在组织合规边界之外的第三方系统中。所以第1项检查是采集方式。</li><li>30天试点，10～20名用户，有书面的成功标准和硬性截止日期，就能得出结论，又不会变成长期存在的影子 IT。</li><li>在 macOS 上用 lsof 和 nettop，或在 Windows 上用 Get-NetTCPConnection、netstat 和 Resource Monitor（资源监视器），大约五分钟就能核实本地 AI 会议纪要工具的网络行为。</li><li>Meetily Enterprise 通过自托管（部署在组织自己控制的服务器上）、采集方式和管理功能这几项检查，但没有独立的 SOC 2 证书。所以采购方评估的是它的代码和自己的托管环境，而不是供应商报告。</li></ul></section>
+   <details class="toc-mobile"><summary>本页内容</summary><ol><li><a href="#why-a-privacy-badge-is-not-a-security-review">为什么隐私徽章不等于安全评估</a></li><li><a href="#the-12-point-ai-notetaker-security-checklist">AI 会议纪要工具安全评估：12项检查</a></li><li><a href="#a-30-day-pilot-charter-you-can-copy">可以直接套用的30天试点章程</a></li><li><a href="#the-5-minute-network-verification-test">5分钟网络验证测试</a></li><li><a href="#worked-example-a-transparent-scorecard-for-meetily-enterprise">示例：Meetily Enterprise 的透明评分表</a></li><li><a href="#after-day-30-making-the-call">第30天之后：做出决定</a></li><li><a href="#faq">常见问题</a></li><li><a href="#sources">来源</a></li></ol></details>
+   <div class="callout lang-note"><p>本文译自英文原文。英文资料中的引文由本站翻译。其他产品的菜单和设置名称：有简体中文界面的，使用其中文显示名称；没有的，保留英文。</p></div>
+   <p class="lede">AI 会议纪要工具的安全评估清单应包含12项检查，从音频的采集方式到《人工智能法案》下的分类。这些检查放在有截止日期的30天试点中完成，最后用五分钟的网络测试确认应用实际发送了什么。</p>
+
+<p>检查涵盖采集、数据位置、模型训练、保留、摘要、身份管理、审核日志，以及美国《健康保险流通与责任法案》（HIPAA）、欧盟《通用数据保护条例》（GDPR）和 AI Act 相关的文件。本指南提供这份清单、可以直接套用的试点章程，以及 macOS 和 Windows 上的网络测试命令。最后以填写好的 Meetily Enterprise 评分表为例，不足之处也一并列出。</p>
+
+<h2 id="why-a-privacy-badge-is-not-a-security-review">为什么隐私徽章不等于安全评估</h2>
+<p>隐私徽章是供应商的声明，安全评估则要检查声明背后的证据。大多数 AI 会议工具都说自己安全、合规。Microsoft 在自己的外部记笔记机器人指南中警告，这类机器人可能“在参与者不知情的情况下录制或转录会议”，并“将会议数据存储在组织合规性边界之外的第三方系统中”<a class="ref" href="#src-1">[1]</a>。至于眼前这款工具属于哪种情况，徽章回答不了。</p>
+<p>下面每项检查都有一个问题、需要索取的证据，以及怎样算通过。如果供应商拿不出证据，就把这一点记为发现项，而不是当作假设。</p>
+
+<h2 id="the-12-point-ai-notetaker-security-checklist">AI 会议纪要工具安全评估：12项检查</h2>
+<p>向每家供应商提出这12个问题，并记录每一项的证据。</p>
+<ol class="steps">
+<li><strong>采集方式：机器人还是本地采集。</strong>工具是以会议参与者身份加入，还是在用户的电脑上采集音频？证据：架构图和一次测试通话。机器人会带来大厅和同意方面的问题；本地采集要问的则是音频之后去了哪里。如果同时要屏蔽机器人，请看本站关于<a href="/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">在 Teams 和 Zoom 中屏蔽 AI 会议机器人</a>的指南。</li>
+<li><strong>次级处理者（subprocessor）和数据区域。</strong>哪些公司会接触音频、转写文本和摘要，这些公司位于哪些国家？证据：一份注明日期的次级处理者清单，并分别列出转写和 LLM 供应商。通过标准：每一方和每个区域都有名称，而且组织可以选择或限制它们。</li>
+<li><strong>AI 训练的默认设置和合同禁令。</strong>客户内容是否默认用于训练模型？合同能否禁止？证据：隐私政策和一条合同条款。通过标准：默认关闭，并有覆盖次级处理者的书面禁令。</li>
+<li><strong>保留期限和彻底删除的范围。</strong>管理员能否设置保留期限？删除是否涵盖音频、转写文本、摘要、备份和笔记本电脑上的副本？证据：管理界面截图，以及试点期间的一次删除测试。董事会和委员会会议在这一项上要格外小心，参见<a href="/zh/blog/ai-board-meeting-minutes-software-confidentiality/">为什么逐字转写文本可能比会议记录留存得更久</a>。</li>
+<li><strong>工作区和链接共享的默认设置。</strong>笔记是否默认私密？任何人都能创建公开链接吗？证据：默认共享设置，以及可以禁用公开链接的管理员控制项。</li>
+<li><strong>摘要邮件的默认设置。</strong>谁会自动收到摘要？例如，Zoom 允许管理员在以下几项中选择：仅主持人、主持人和联席主持人、内部受邀者，或包括外部来宾在内的所有受邀者<a class="ref" href="#src-12">[12]</a>。在 Teams 中，会议结束后，组织者、共同组织者、演示者和参与者都可以查看智能概括，Microsoft 的规划表也没有列出组织者能控制这一点的选项<a class="ref" href="#src-3">[3]</a>。通过标准：推行前可以限制分发范围。</li>
+<li><strong>LDAP/AD、离职人员访问回收和最低席位数。</strong>能否从组织的目录开通和删除账户？离职人员的录音会怎样处理？身份管理功能是否要达到最低席位数才能使用？例如，Granola 标明 SSO 适用于50个席位及以上的 Enterprise 工作区<a class="ref" href="#src-2">[2]</a>。通过标准：按组织的团队规模，可以从目录开通和收回账户。</li>
+<li><strong>审核日志覆盖范围。</strong>日志能否显示谁在哪台设备上录制、查看、导出和删除了什么？日志保留多久，能否导出到组织的 SIEM？涉及健康数据时，HIPAA 的技术保障措施要求设置审核控制，记录并检查含有电子受保护健康信息（ePHI）的系统中的活动<a class="ref" href="#src-5">[5]</a>。</li>
+<li><strong>BAA 的范围。</strong>如果组织处理受保护健康信息，能否签订业务伙伴协议（BAA，HIPAA 规定的、约束供应商保护健康数据的合同）？适用于哪个套餐？是否涵盖移动应用、集成和每一家 AI 次级处理者？本站的<a href="/zh/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">HIPAA BAA 对比</a>介绍了常见的排除条款。</li>
+<li><strong>DPA 和数据传输机制。</strong>处理欧盟或英国的个人数据时，是否有符合 GDPR 第28条的数据处理协议（DPA）？向欧洲经济区（EEA）以外传输数据时，用什么机制保障，例如标准合同条款<a class="ref" href="#src-6">[6]</a>？</li>
+<li><strong>跨国同意和职工委员会相关设置。</strong>能否要求在录音前取得同意，并按国家关闭功能？Teams 有“需要参与者同意录制和听录”（Require participant agreement for recording and transcription）策略，默认为“关闭”（Off）<a class="ref" href="#src-4">[4]</a>。许多无需机器人入会的工具不会在会议中显示通知，除非有人主动开启，所以把关主要靠组织自己的同意流程。</li>
+<li><strong>欧盟《人工智能法案》风险分类。</strong>工具是否推断情绪或给参与度评分？《人工智能法案》第5条第1款(f)项禁止在工作场所推断情绪，医疗或安全原因除外；附件三把用于监控或评估员工绩效和行为的 AI 列为高风险<a class="ref" href="#src-7">[7]</a>。请供应商书面提供自己的分类，并请法律顾问确认。</li>
+</ol>
+
+<h2 id="a-30-day-pilot-charter-you-can-copy">可以直接套用的30天试点章程</h2>
+<p>试点规模小、有书面章程并写明固定结束日期时，效果最好。Meetily 自己的部署指南建议先在一个部门选10～20名高级用户<a class="ref" href="#src-8">[8]</a>，这个规模对任何工具都合适。</p>
+
+<figure class="diagram"><svg viewBox="0 0 800 200" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg"><title id="d1t">30天试点时间线</title><desc id="d1d">第1周：确定范围、签署章程、配置策略。第2周：开真实会议并做网络测试。第3周：测试删除、离职人员访问回收和审核日志。第4周：为12项检查打分，并在第30天决定继续还是停止。</desc>
+<rect x="20" y="40" width="175" height="120" rx="12" fill="#f0ecf8" stroke="#6d4ae0"/>
+<text x="107" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">第1周</text>
+<text x="107" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">签署章程</text>
+<text x="107" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">配置策略</text>
+<rect x="215" y="40" width="175" height="120" rx="12" fill="#f0ecf8" stroke="#6d4ae0"/>
+<text x="302" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">第2周</text>
+<text x="302" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">真实会议</text>
+<text x="302" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">网络测试</text>
+<rect x="410" y="40" width="175" height="120" rx="12" fill="#f0ecf8" stroke="#6d4ae0"/>
+<text x="497" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">第3周</text>
+<text x="497" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">删除、访问回收</text>
+<text x="497" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">审核日志测试</text>
+<rect x="605" y="40" width="175" height="120" rx="12" fill="#e5faf3" stroke="#168b70"/>
+<text x="692" y="72" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1f1b3a" text-anchor="middle">第4周</text>
+<text x="692" y="100" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">为12项检查打分</text>
+<text x="692" y="122" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#6b6280" text-anchor="middle">第30天：继续或停止</text>
+</svg><figcaption>为期四周、决策日期固定的试点。</figcaption></figure>
+
+<p>把以下内容写进一页纸的章程，并请业务负责人和安全团队签字：</p>
+<ul>
+<li><strong>范围：</strong>一个部门的10～20名指定用户，先从内部会议开始。在检查通过之前，不用于涉及健康数据、法律特权或董事会事务的会议。</li>
+<li><strong>截止日期：</strong>第30天。如果届时没有做出决定，默认收回访问权限。</li>
+<li><strong>配置：</strong>试点期间，摘要在本地模型或组织自己的 LLM 服务器上生成，这样测试的唯一数据路径就是组织自己控制的那一条。</li>
+<li><strong>成功标准：</strong>在第1天之前写好。例如：大多数试点会议都生成了纪要、修改转写文本花了多少时间，以及在下面的测试中没有出现任何意外的网络目标地址。</li>
+<li><strong>证据记录：</strong>每项检查一行，写明证据链接以及通过、未通过或待定状态。</li>
+<li><strong>退出计划：</strong>如果决定停止使用，如何导出或删除录音。</li>
+</ul>
+
+<h2 id="the-5-minute-network-verification-test">5分钟网络验证测试</h2>
+<p>本地 AI 会议纪要工具要核实的声明很简单：录音期间，音频不会离开电脑。这一点大约五分钟就能自己检查。先在联网状态下测试一次，再断网测试一次。</p>
+<h3 id="macos">macOS</h3>
+<ol class="steps">
+<li><strong>找到进程。</strong>启动应用，运行 <code>pgrep -il meetily</code>（检查其他工具时替换名称）。记下每个进程 ID，包括运行语音模型或语言模型的辅助进程。</li>
+<li><strong>列出进程的网络套接字。</strong>运行 <code>sudo lsof -nP -i -a -p &lt;PID&gt;</code>。<code>-a</code> 参数把列表限定在该进程，<code>-nP</code> 显示原始地址和端口。</li>
+<li><strong>录音时观察实时流量。</strong>运行 <code>nettop -P -p &lt;PID&gt;</code>，开始一段两分钟的测试录音，观察发送字节（bytes out）一列。本地摘要模型会显示到 <code>127.0.0.1</code> 的连接；例如，Ollama 默认监听 11434 端口。</li>
+<li><strong>断网后重复测试。</strong>关闭 Wi-Fi，拔掉网线，再录一次，确认转写仍能完成。</li>
+</ol>
+<h3 id="windows">Windows</h3>
+<ol class="steps">
+<li><strong>找到进程。</strong>在 PowerShell 中运行 <code>Get-Process | Where-Object Name -like "*meetily*"</code>，记下 <code>Id</code> 值。</li>
+<li><strong>列出进程的连接。</strong>运行 <code>Get-NetTCPConnection -OwningProcess &lt;PID&gt; | Select-Object LocalAddress,LocalPort,RemoteAddress,RemotePort,State</code><a class="ref" href="#src-10">[10]</a>，或在命令提示符中运行 <code>netstat -ano | findstr &lt;PID&gt;</code>，其中 <code>-o</code> 用于显示每条连接对应的进程 ID<a class="ref" href="#src-9">[9]</a>。</li>
+<li><strong>录音时观察实时流量。</strong>打开 Resource Monitor（<code>resmon</code>），转到 Network（网络）选项卡，勾选该应用的进程，在两分钟测试录音期间观察 Network Activity（网络活动）和 TCP Connections（TCP 连接）。</li>
+<li><strong>断网后重复测试。</strong>禁用网络适配器，再录一次，确认转写仍能完成。</li>
+</ol>
+<div class="callout"><p><strong>怎样算通过。</strong>录音期间，唯一的连接是到 <code>127.0.0.1</code> 或组织自己的服务器，转写音频时发送字节数保持不变。首次设置时会下载模型，之后会定期检查更新；看到的每个远程地址都应该能对应到供应商文档中说明过的内容。凡是解释不了的，都作为发现项写进证据记录。</p></div>
+<p>这项测试只能证明在所测配置下发生了什么。如果用户之后把摘要改成使用自己 API 密钥的云端供应商，转写文本就会发送给该供应商。所以要锁定这项设置，或者对每种批准的配置都重复测试。</p>
+
+<h2 id="worked-example-a-transparent-scorecard-for-meetily-enterprise">示例：Meetily Enterprise 的透明评分表</h2>
+<p>下面是 Meetily Enterprise 在12项检查中的得分，依据是它的公开企业页面<a class="ref" href="#src-11">[11]</a>，以及2026年12月10日核对过的 Meetily 产品信息。“待确认”表示结果取决于组织的要求，或需要在试点期间向供应商索取证据。</p>
+<div class="table-wrap"><table><caption>Meetily Enterprise 对照12项检查清单的结果，依据 Meetily 的公开页面。2026年12月核对。</caption><thead><tr><th scope="col">检查项</th><th scope="col">结果</th><th scope="col">说明</th></tr></thead><tbody>
+<tr><th scope="row">1. 采集方式</th><td>通过</td><td>在电脑上采集系统音频和麦克风声音，没有机器人加入。转写默认在本地运行。</td></tr>
+<tr><th scope="row">2. 次级处理者和区域</th><td>配置后通过</td><td>自托管：本地部署、部署在组织自己的 AWS/Azure/GCP 账户中，或欧盟境内的数据中心（Hetzner、OVH、LeaseWeb）。如果用户自选云端摘要供应商，就会多出一个数据处理者（processor）；把摘要指向组织自己的 LLM 服务器即可避免。</td></tr>
+<tr><th scope="row">3. 训练默认设置</th><td>通过，需在合同中确认</td><td>Meetily 的部署指南表示，默认情况下会议数据留在组织的基础设施内，不会向 Meetily 的服务器发送任何数据。即便如此，合同中仍应加入禁止用于训练的条款。</td></tr>
+<tr><th scope="row">4. 保留和删除</th><td>通过，需测试范围</td><td>管理员仪表板包含保留策略配置。需测试删除是否涵盖笔记本电脑上的副本。</td></tr>
+<tr><th scope="row">5. 默认共享设置</th><td>通过</td><td>桌面应用需要用户主动导出，没有内置公开链接或连接器。</td></tr>
+<tr><th scope="row">6. 摘要邮件</th><td>通过</td><td>不会把摘要通过邮件发送给与会者。</td></tr>
+<tr><th scope="row">7. LDAP/AD、访问回收、最低席位数</th><td>待确认</td><td>支持 LDAP/Active Directory 集成、用户账户开通和许可证分配，没有最低席位数。不支持 SSO，所以如果组织制度要求 SAML，需确认是否符合。</td></tr>
+<tr><th scope="row">8. 审核日志</th><td>通过，需询问保留期限</td><td>审核日志查看器显示谁在何时、在哪台设备上录了什么。日志保留期限未公开，需要询问。</td></tr>
+<tr><th scope="row">9. BAA</th><td>待确认</td><td>Enterprise 版可应要求提供 BAA。需审查其范围。</td></tr>
+<tr><th scope="row">10. DPA 和数据传输</th><td>待确认</td><td>公开页面没有说明。采用自托管时，供应商可能只处理很少的个人数据，甚至完全不处理，但支持人员的访问仍需要合同条款约定。</td></tr>
+<tr><th scope="row">11. 同意和职工委员会</th><td>取决于组织流程</td><td>和许多无需机器人入会的工具一样，没有文档说明会议中的同意通知。组织的同意流程和企业协议流程必须覆盖这一点。</td></tr>
+<tr><th scope="row">12. 欧盟 AI Act</th><td>待确认</td><td>没有文档说明情绪推断或参与度评分功能。需取得书面分类。</td></tr>
+<tr><th scope="row">独立认证</th><td>不足</td><td>没有独立的 SOC 2 或 ISO 27001 证书。Meetily 表示其产品按 GDPR 和 HIPAA 要求设计，并把控制措施对应到 ISO 27001 和 SOC 2，但未持有证书。</td></tr>
+</tbody></table></div>
+<p>对自托管工具来说，缺少 SOC 2 报告没那么重要，但仍可能卡住审批。SOC 2 报告描述的是供应商自己环境中的控制措施，例如它的云环境、员工访问权限和变更管理。Meetily Enterprise 采用自托管时，服务器、网络、备份和管理员访问权限都归组织自己，因此都在组织自己的审计范围内。</p>
+<p>组织仍需评估的是软件本身。审查发布流程，扫描构建版本，并在网络测试中确认它不会建立任何未经批准的连接。如果组织的采购制度不论托管方式都要求供应商提供 SOC 2 报告，Meetily Enterprise 目前满足不了这条要求。</p>
+<aside class="inline-cta"><p>Meetily 把 Enterprise 的部署选项、管理功能和合规表述集中列在一个页面上。<a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise 安全性和常见问题</a></p></aside>
+
+<h2 id="after-day-30-making-the-call">第30天之后：做出决定</h2>
+<p>把每项检查记为通过、未通过或待定。第1～6项中任何一项未通过，通常意味着停止，因为这几项决定了数据去向和谁能看到数据。第7～12项未通过，往往可以在更大范围推行之前，用配置或合同条款解决。</p>
+<p>关于推行本身，Meetily 的<a href="https://meetily.ai/guides/enterprise-deployment" target="_blank" rel="noopener">企业部署指南</a>列出了试点之后的各个阶段。如果试点表明组织需要自托管工具，本站的<a href="/zh/blog/on-premise-ai-meeting-assistant-enterprise/">本地部署 AI 会议助手</a>指南对比了各种自托管选项。如果要权衡另配一款工具和使用 Microsoft 365 或 Google Workspace 中已有的 AI，请看<a href="/zh/blog/teams-copilot-google-gemini-zoom-ai-vs-meetily-enterprise/">Copilot、Gemini 和 Zoom AI 的成本与治理对比</a>。</p>
+   <aside class="region-box" aria-labelledby="region-h"><h2 id="region-h">中国的情况</h2><h3>中国</h3><p>《中华人民共和国个人信息保护法》第五十一条要求个人信息处理者采取制定内部管理制度和操作规程、分类管理、加密和去标识化等安全技术措施、合理确定操作权限并定期培训、制定并组织实施个人信息安全事件应急预案等措施，第二十一条要求与受托人约定处理目的、方式和保护措施等，并监督其处理活动<a class="ref" href="#rs-p10-cn-1">[1]</a>。处理敏感个人信息、委托处理个人信息、向境外提供个人信息等情形，应当事前进行个人信息保护影响评估并记录处理情况，评估报告和处理情况记录至少保存三年（第五十五条、第五十六条）；发生或者可能发生个人信息泄露、篡改、丢失的，应当立即采取补救措施，并通知履行个人信息保护职责的部门和个人（第五十七条）<a class="ref" href="#rs-p10-cn-1">[1]</a>。2025年1月1日起施行的《网络数据安全管理条例》第十二条要求委托处理个人信息时通过合同约定处理目的、方式、范围和安全保护义务并监督接收方，相关处理情况记录至少保存3年，第十一条要求建立网络数据安全事件应急预案，事件危害个人、组织合法权益的，应当及时通知利害关系人<a class="ref" href="#rs-p10-cn-2">[2]</a>。2025年5月1日起施行的《个人信息保护合规审计管理办法》规定，处理超过1000万人个人信息的处理者应当每两年至少开展一次合规审计<a class="ref" href="#rs-p10-cn-3">[3]</a>。2025年11月1日起施行的《国家网络安全事件报告管理办法》规定，较大以上网络安全事件中，涉及关键信息基础设施的最迟不得超过1小时向保护工作部门、公安机关报告，其他网络运营者最迟不得超过4小时向属地省级网信部门报告（中央和国家机关各部门及其直属单位另有规定），并应以合同等形式要求为其提供网络安全、系统运维等服务的组织或个人及时报告监测发现的事件<a class="ref" href="#rs-p10-cn-4">[4]</a>。</p><ol class="region-src"><li id="rs-p10-cn-1">中国人大网，《中华人民共和国个人信息保护法》第二十一条、第五十一条、第五十五条至第五十七条，<a href="http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html，2026年12月26日访问。" target="_blank" rel="noopener">http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html，2026年12月26日访问。</a></li><li id="rs-p10-cn-2">中国政府网，《网络数据安全管理条例》（国务院令，2024年9月24日公布），<a href="https://www.gov.cn/zhengce/content/202409/content_6977766.htm，2026年12月26日访问。" target="_blank" rel="noopener">https://www.gov.cn/zhengce/content/202409/content_6977766.htm，2026年12月26日访问。</a></li><li id="rs-p10-cn-3">中央网络安全和信息化委员会办公室，《个人信息保护合规审计管理办法》（国家互联网信息办公室令第18号），<a href="https://www.cac.gov.cn/2025-02/14/c_1741233507681519.htm，2026年12月26日访问。" target="_blank" rel="noopener">https://www.cac.gov.cn/2025-02/14/c_1741233507681519.htm，2026年12月26日访问。</a></li><li id="rs-p10-cn-4">中央网络安全和信息化委员会办公室，《国家网络安全事件报告管理办法》（2025年9月11日），<a href="https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm，2026年12月26日访问。" target="_blank" rel="noopener">https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm，2026年12月26日访问。</a></li></ol></aside>
+   <section class="post-section" aria-labelledby="faq"><h2 id="faq">常见问题解答</h2><div class="faq"><details><summary>AI 会议纪要工具的安全问卷应包含哪些内容？</summary><p>至少包括：采集方式、次级处理者和数据区域、模型训练条款、保留和删除、共享和摘要的默认设置、身份管理和离职人员访问回收、审核日志、BAA 范围（如果处理健康数据）、DPA 和数据传输机制、同意的处理方式，以及《人工智能法案》下的分类。本指南的12项检查对应这些主题。</p></details><details><summary>仅凭 SOC 2 报告就能批准使用 AI 会议工具吗？</summary><p>不够。SOC 2 报告涵盖的是审计师在某个期间内对供应商测试过的控制措施。它不会告诉你摘要是否默认通过邮件发给外部来宾、组织数据是否会用于训练模型，以及用户能共享什么。把它当作参考之一，和产品检查一起使用。</p></details><details><summary>如何确认桌面版 AI 会议纪要应用没有上传音频？</summary><p>录一次测试会议，同时列出应用的网络连接：在 macOS 上用 lsof 或 nettop，在 Windows 上用 Get-NetTCPConnection、netstat 和 Resource Monitor。然后断网再录一次。如果断网后转写仍能完成，而且录音期间只有本机连接，音频就没有离开这台电脑。</p></details><details><summary>试点期间应该屏蔽 AI 会议机器人吗？</summary><p>对于外部机器人，通常应该。Microsoft Teams 允许管理员用会议策略要求检测到的机器人先经批准，或直接屏蔽。只屏蔽而不提供经批准的替代工具，往往会把人推向未经批准的工具，所以屏蔽和试点要同时进行。</p></details></div></section>
+   <section class="post-section sources" aria-labelledby="sources"><h2 id="sources">来源</h2><ol><li id="src-1">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/manage-external-bots" target="_blank" rel="nofollow noopener">Manage external bots and their access to meetings hosted in your organization</a>. 2026年12月10日访问。</li><li id="src-2">Granola, <a href="https://www.granola.ai/pricing" target="_blank" rel="nofollow noopener">Granola pricing</a>. 2026年12月10日访问。</li><li id="src-3">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/plan-meetings" target="_blank" rel="nofollow noopener">Plan for Teams meetings</a>. 2026年12月10日访问。</li><li id="src-4">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/settings-policies-reference" target="_blank" rel="nofollow noopener">Teams settings and policies reference</a>. 2026年12月10日访问。</li><li id="src-5">eCFR (US Government), <a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312" target="_blank" rel="noopener">45 CFR 164.312, Technical safeguards</a>. 2026年12月10日访问。</li><li id="src-6">EUR-Lex, <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Regulation (EU) 2016/679 (General Data Protection Regulation)</a>, 2016-04-27. 2026年12月10日访问。</li><li id="src-7">EUR-Lex, <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">Regulation (EU) 2024/1689 (Artificial Intelligence Act)</a>, 2024-07-12. 2026年12月10日访问。</li><li id="src-8">Zackriya Solutions, <a href="https://meetily.ai/guides/enterprise-deployment" target="_blank" rel="noopener">Enterprise deployment guide</a>. 2026年12月10日访问。</li><li id="src-9">Microsoft Learn, <a href="https://learn.microsoft.com/windows-server/administration/windows-commands/netstat" target="_blank" rel="nofollow noopener">netstat</a>. 2026年12月10日访问。</li><li id="src-10">Microsoft Learn, <a href="https://learn.microsoft.com/powershell/module/nettcpip/get-nettcpconnection" target="_blank" rel="nofollow noopener">Get-NetTCPConnection</a>. 2026年12月10日访问。</li><li id="src-11">Zackriya Solutions, <a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise</a>. 2026年12月10日访问。</li><li id="src-12">Zoom Support, <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0057960" target="_blank" rel="nofollow noopener">Enabling or disabling meeting summary with AI</a>. 2026年12月10日访问。</li></ol></section>
+   <section class="post-section"><p class="disclosure"><strong>披露。</strong>本指南发布在由 Meetily 团队一名成员维护的非官方网站上。其他产品的信息来自这些产品自己的公开页面，核实日期见来源列表。如有变化，以供应商当前的文档为准。</p></section>
+  </article>
+  <aside class="toc" aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#why-a-privacy-badge-is-not-a-security-review">为什么隐私徽章不等于安全评估</a></li><li><a href="#the-12-point-ai-notetaker-security-checklist">AI 会议纪要工具安全评估：12项检查</a></li><li><a href="#a-30-day-pilot-charter-you-can-copy">可以直接套用的30天试点章程</a></li><li><a href="#the-5-minute-network-verification-test">5分钟网络验证测试</a></li><li><a href="#worked-example-a-transparent-scorecard-for-meetily-enterprise">示例：Meetily Enterprise 的透明评分表</a></li><li><a href="#after-day-30-making-the-call">第30天之后：做出决定</a></li><li><a href="#faq">常见问题</a></li><li><a href="#sources">来源</a></li></ol></aside>
+ </div>
+</div>
+<section class="wrap related" aria-labelledby="rel"><h2 id="rel">相关指南</h2><div class="post-grid"><a class="post-card" href="/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+ <img src="/assets/img/covers/zh/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">IT 与安全</span><h3>如何在 Teams 和 Zoom 中屏蔽 AI 会议机器人，又不催生影子 AI</h3><p>哪些设置能把会议纪要机器人挡在 Teams 和 Zoom 之外，为什么只禁用会适得其反，以及用30天计划替代单纯禁用。</p></div>
+</a><a class="post-card" href="/zh/blog/on-premise-ai-meeting-assistant-enterprise/">
+ <img src="/assets/img/covers/zh/on-premise-ai-meeting-assistant-enterprise-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">架构</span><h3>本地部署 AI 会议助手：2026年所有自托管方案</h3><p>大多数企业级 AI 会议纪要工具仍然运行在供应商的云上，本文列出的是能在组织自己网络内运行的方案。</p></div>
+</a><a class="post-card" href="/zh/blog/hipaa-baa-ai-meeting-assistants-fine-print-comparison/">
+ <img src="/assets/img/covers/zh/hipaa-baa-ai-meeting-assistants-fine-print-comparison-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">合规与法务</span><h3>符合 HIPAA 的 AI 会议纪要工具？逐家解读 BAA 细则</h3><p>有业务伙伴协议（BAA）标志说明不了多少问题。套餐、设备、存储设置和组织自己的保障措施，才决定受保护健康信息（PHI）是否受到保护。</p></div>
+</a></div></section>
+<section class="section"><div class="wrap"><div class="cta"><div class="eyebrow" style="background:#ffffff12;border-color:#66558d;color:#e2d9ff">MEETILY ENTERPRISE</div><h2>无需会议机器人，在组织自己掌控的基础设施上生成会议纪要</h2><p>Meetily 在每位用户的电脑上录音，也可以完全在组织自己的网络内运行。可以联系 Meetily 团队商谈自托管试点，也可以先试用免费的 Community Edition。</p><div class="cta-links"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">规划 Enterprise 试点 ↗</a><a class="btn secondary" href="https://meetily.ai/downloads" target="_blank" rel="noopener">免费下载 Community 版 ↗</a></div></div></div></section>
+</main>
+<div class="footer-wrap"><footer class="wrap footer full">
+ <div class="footer-cols">
+  <div><h2>指南</h2><ul><li><a href="/zh/blog/">全部指南</a></li><li><a href="/zh/blog/#it-security">IT 与安全</a></li><li><a href="/zh/blog/#compliance-legal">合规与法务</a></li><li><a href="/zh/blog/#comparisons">对比</a></li><li><a href="/zh/blog/#how-to">操作指南</a></li><li><a href="/zh/blog/#architecture">架构</a></li></ul></div>
+  <div><h2>本页</h2><ul><li><a href="/zh/#compare">对比</a></li><li><a href="/zh/#pilot">30天试点</a></li><li><a href="/zh/#faq">常见问题</a></li><li><a href="/zh/feed.xml">RSS 订阅</a></li></ul></div>
+  <div><h2>Meetily 官方</h2><ul><li><a href="https://meetily.ai/" target="_blank" rel="noopener">Meetily 官网 ↗</a></li><li><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise ↗</a></li><li><a href="https://meetily.ai/pricing" target="_blank" rel="noopener">价格 ↗</a></li><li><a href="https://meetily.ai/security" target="_blank" rel="noopener">安全 ↗</a></li><li><a href="https://meetily.ai/privacy" target="_blank" rel="noopener">隐私 ↗</a></li></ul></div>
+  <div><h2>语言</h2><ul><li><a href="/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/blog/revision-seguridad-asistente-notas-ia-lista-verificacion/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/blog/securite-outil-prise-de-notes-ia/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/blog/yapay-zeka-not-alma-guvenlik-kontrol-listesi/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/blog/ukaguzi-usalama-madokezo-ai-siku-30/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a></li><li><a href="/ja/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/blog/30-day-enterprise-ai-notetaker-security-review-checklist/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul></div>
+ </div>
+ <p class="footer-note"><strong>关于本站。</strong>Meetily Enterprise Guide 是非官方资料站，不是 Meetily 官网。本站由 Meetily 团队的一名成员维护，阅读对比内容时请考虑这一点。其他产品的信息来自其公开文档和法院记录，并注明每项的核实日期。许可、价格、合同和 SLA 只在 <a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai</a> 上处理。产品名称归其所有者所有。</p>
+ <span style="font-size:.8rem;color:#6e6585">© 2026 Meetily Enterprise Guide</span>
+</footer></div>
+</body>
+</html>

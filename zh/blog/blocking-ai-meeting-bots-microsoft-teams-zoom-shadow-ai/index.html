@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="7FED7220EB9FE6A7B2532850C0921B28">
+<title>Teams 和 Zoom 屏蔽 AI 会议机器人：管理员操作手册</title>
+<meta name="description" content="屏蔽 AI 会议机器人的管理员操作手册，适用于 Microsoft Teams 和 Zoom：Entra 同意设置、Teams 应用和大厅策略、Zoom Marketplace，以及30天试点。">
+<link rel="canonical" href="https://meetilyenterprise.localplayer.dev/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="en" href="https://meetilyenterprise.localplayer.dev/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="es" href="https://meetilyenterprise.localplayer.dev/es/blog/bloquear-bots-reuniones-ia-teams-zoom/">
+<link rel="alternate" hreflang="fr" href="https://meetilyenterprise.localplayer.dev/fr/blog/bloquer-bots-reunion-ia-teams-zoom-ia-fantome/">
+<link rel="alternate" hreflang="tr" href="https://meetilyenterprise.localplayer.dev/tr/blog/yapay-zeka-not-alma-botlarini-engelleme/">
+<link rel="alternate" hreflang="sw" href="https://meetilyenterprise.localplayer.dev/sw/blog/zuia-boti-ai-mikutano-teams-zoom/">
+<link rel="alternate" hreflang="ru" href="https://meetilyenterprise.localplayer.dev/ru/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="ar" href="https://meetilyenterprise.localplayer.dev/ar/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="zh-Hans" href="https://meetilyenterprise.localplayer.dev/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="ja" href="https://meetilyenterprise.localplayer.dev/ja/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="ko" href="https://meetilyenterprise.localplayer.dev/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<link rel="alternate" hreflang="x-default" href="https://meetilyenterprise.localplayer.dev/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="sw_KE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/png" sizes="1024x1024" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="apple-touch-icon" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="alternate" type="application/rss+xml" title="Meetily Enterprise Guide" href="https://meetilyenterprise.localplayer.dev/zh/feed.xml">
+<meta property="og:site_name" content="Meetily Enterprise Guide">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teams 和 Zoom 屏蔽 AI 会议机器人：管理员操作手册">
+<meta property="og:description" content="屏蔽 AI 会议机器人的管理员操作手册，适用于 Microsoft Teams 和 Zoom：Entra 同意设置、Teams 应用和大厅策略、Zoom Marketplace，以及30天试点。">
+<meta property="og:url" content="https://meetilyenterprise.localplayer.dev/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/">
+<meta property="og:image" content="https://meetilyenterprise.localplayer.dev/assets/img/covers/zh/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Teams 和 Zoom 屏蔽 AI 会议机器人：管理员操作手册">
+<meta name="twitter:image:alt" content="Teams 和 Zoom 屏蔽 AI 会议机器人：管理员操作手册">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Teams 和 Zoom 屏蔽 AI 会议机器人：管理员操作手册">
+<meta name="twitter:description" content="屏蔽 AI 会议机器人的管理员操作手册，适用于 Microsoft Teams 和 Zoom：Entra 同意设置、Teams 应用和大厅策略、Zoom Marketplace，以及30天试点。">
+<meta name="twitter:image" content="https://meetilyenterprise.localplayer.dev/assets/img/covers/zh/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.jpg">
+<meta property="article:published_time" content="2026-12-10T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-10T09:00:00+00:00">
+<meta property="article:section" content="IT 与安全">
+<link rel="preload" as="image" href="/assets/img/covers/zh/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.webp" imagesrcset="/assets/img/covers/zh/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai-600.webp 600w, /assets/img/covers/zh/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.webp 1200w" imagesizes="(max-width: 860px) 100vw, 860px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261211">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://meetilyenterprise.localplayer.dev/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/#article","headline":"如何在 Teams 和 Zoom 中屏蔽 AI 会议机器人，又不催生影子 AI","description":"屏蔽 AI 会议机器人的管理员操作手册，适用于 Microsoft Teams 和 Zoom：Entra 同意设置、Teams 应用和大厅策略、Zoom Marketplace，以及30天试点。","image":{"@type":"ImageObject","url":"https://meetilyenterprise.localplayer.dev/assets/img/covers/zh/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.jpg","width":1200,"height":630},"datePublished":"2026-12-10T09:00:00+00:00","dateModified":"2026-12-10T09:00:00+00:00","inLanguage":"zh-Hans","author":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"publisher":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"mainEntityOfPage":"https://meetilyenterprise.localplayer.dev/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/","url":"https://meetilyenterprise.localplayer.dev/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/","articleSection":"IT 与安全","wordCount":2005,"keywords":"屏蔽 AI 会议机器人","isPartOf":{"@type":"WebSite","@id":"https://meetilyenterprise.localplayer.dev/#website","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/"},"citation":["https://learn.microsoft.com/microsoftteams/manage-external-bots","https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent","https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow","https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions","https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal","https://learn.microsoft.com/microsoftteams/manage-apps","https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby","https://learn.microsoft.com/microsoftteams/anonymous-users-in-meetings","https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0089123","https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062300","https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0088381","https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0059359","https://devforum.zoom.us/t/updates-to-meeting-sdk-authorization-faq/139269","https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part","https://help.otter.ai/hc/en-us/articles/45163325141911-Why-can-t-Otter-Notetaker-join-my-Zoom-meeting-that-requires-sign-in","https://support.read.ai/hc/en-us/articles/55230715960467-Why-is-Read-AI-recording-my-meeting","https://storage.courtlistener.com/recap/gov.uscourts.cand.454675/gov.uscourts.cand.454675.68.0.pdf"],"translationOfWork":{"@id":"https://meetilyenterprise.localplayer.dev/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/#article"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://meetilyenterprise.localplayer.dev/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://meetilyenterprise.localplayer.dev/zh/blog/"},{"@type":"ListItem","position":3,"name":"如何在 Teams 和 Zoom 中屏蔽 AI 会议机器人，又不催生影子 AI","item":"https://meetilyenterprise.localplayer.dev/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/"}]},{"@type":"FAQPage","@id":"https://meetilyenterprise.localplayer.dev/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/#faq","mainEntity":[{"@type":"Question","name":"在 Teams 中屏蔽机器人，也会拦住 Copilot 吗？","acceptedAnswer":{"@type":"Answer","text":"不会。外部机器人策略针对的是加入会议的外部会议纪要机器人。Microsoft Copilot 和引导者（Facilitator）通过 Teams 会议策略中单独的 Copilot 和回顾设置来管理。"}},{"@type":"Question","name":"关闭用户同意后，已有的应用同意还保留吗？","acceptedAnswer":{"@type":"Answer","text":"会保留。Microsoft 表示，更改用户同意设置只影响今后的同意。已有权限的应用会继续保留权限，直到你在每个企业应用程序的“权限”页面上审查并撤销。"}},{"@type":"Question","name":"Teams 会议策略变更多久能生效？","acceptedAnswer":{"@type":"Answer","text":"Microsoft 的大厅文档表示，更改最长可能需要24小时才能生效。安排试点时间时要考虑这一点，并先在小范围组中测试，再大范围推行。"}},{"@type":"Question","name":"外部来宾还能把机器人带进本组织的会议吗？","acceptedAnswer":{"@type":"Answer","text":"能，前提是会议设置允许其进入。Entra 管控只覆盖本组织的用户。对于组织主办的会议，是否准许来宾的机器人进入，取决于外部机器人策略、大厅规则和匿名加入设置。"}},{"@type":"Question","name":"无需机器人入会的工具能取代 DLP 或电子数据展示工具吗？","acceptedAnswer":{"@type":"Answer","text":"不能。本地或自托管的会议纪要工具改变的是会议音频和转写文本在哪里处理和存储。这类工具并不取代 Microsoft Purview、数据丢失防护或电子数据展示流程，组织的其他数据仍然需要这些工具。"}}]},{"@type":"Organization","@id":"https://meetilyenterprise.localplayer.dev/#org","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/","logo":{"@type":"ImageObject","url":"https://meetily.ai/icon_512x512@2x.png","width":1024,"height":1024}}]}</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VSCQZGR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<script>(function(){try{var ls=localStorage;if(ls.getItem('langPick')||ls.getItem('langSeen'))return;var cur='zh',alts={"en": ["/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/", "This page is available in English.", "View in English", "Dismiss", "ltr"], "es": ["/es/blog/bloquear-bots-reuniones-ia-teams-zoom/", "Esta página está disponible en español.", "Ver en español", "Cerrar", "ltr"], "fr": ["/fr/blog/bloquer-bots-reunion-ia-teams-zoom-ia-fantome/", "Cette page est disponible en français.", "Voir en français", "Fermer", "ltr"], "tr": ["/tr/blog/yapay-zeka-not-alma-botlarini-engelleme/", "Bu sayfa Türkçe olarak da okunabilir.", "Türkçe oku", "Kapat", "ltr"], "sw": ["/sw/blog/zuia-boti-ai-mikutano-teams-zoom/", "Ukurasa huu unapatikana kwa Kiswahili.", "Soma kwa Kiswahili", "Funga", "ltr"], "ru": ["/ru/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/", "Эта страница доступна на русском языке.", "Читать на русском", "Закрыть", "ltr"], "ar": ["/ar/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/", "هذه الصفحة متاحة باللغة العربية.", "اقرأ بالعربية", "إغلاق", "rtl"], "ja": ["/ja/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/", "このページは日本語でもお読みいただけます。", "日本語で読む", "閉じる", "ltr"], "ko": ["/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/", "이 페이지는 한국어로도 볼 수 있습니다.", "한국어로 보기", "닫기", "ltr"]};var bl=(navigator.languages||[navigator.language||'']).map(function(x){return (x||'').slice(0,2).toLowerCase()});for(var i=0;i<bl.length;i++){if(bl[i]===cur)return;var a=alts[bl[i]];if(a){ls.setItem('langSeen','1');var s=document.currentScript,e=function(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};s.insertAdjacentHTML('afterend','<div class="lang-bar" role="region" aria-label="'+e(a[1])+'" lang="'+bl[i]+'" dir="'+a[4]+'"><span>'+e(a[1])+'</span> <a href="'+e(a[0])+'" data-lang="'+bl[i]+'">'+e(a[2])+'</a><button type="button" aria-label="'+e(a[3])+'" onclick="localStorage.setItem(\'langPick\',\'1\');this.parentNode.remove()">✕</button></div>');return}}}catch(x){}})();document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-lang]');if(t)try{localStorage.setItem('langPick','1')}catch(x){}document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(ev.target))d.removeAttribute('open')})});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus()})});</script>
+<a class="skip" href="#main">跳到正文</a>
+<header class="wrap nav">
+  <a class="brand" href="/zh/" aria-label="Meetily Enterprise Guide 首页"><img class="mark" src="https://meetily.ai/icon_512x512@2x.png" alt="" width="34" height="34"> meetily <span class="brand-sub">enterprise 指南</span></a>
+  <nav class="navlinks" aria-label="主导航">
+    <a href="/zh/#why">为何选择 Meetily</a><a href="/zh/#compare">对比</a><a href="/zh/#deployment">部署方式</a><a href="/zh/#industries">适用行业</a><a class="keep" href="/zh/blog/" aria-current="page">指南</a><a href="/zh/#faq">常见问题</a><details class="lang-switch"><summary aria-label="语言: 中文"><span aria-hidden="true">🌐</span> <span class="ls-name">中文</span><span class="ls-code" aria-hidden="true">ZH</span></summary><ul><li><a href="/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/blog/bloquear-bots-reuniones-ia-teams-zoom/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/blog/bloquer-bots-reunion-ia-teams-zoom-ia-fantome/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/blog/yapay-zeka-not-alma-botlarini-engelleme/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/blog/zuia-boti-ai-mikutano-teams-zoom/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">中文</a></li><li><a href="/ja/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul></details>
+    <a class="btn small" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">联系 Meetily ↗</a>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+ <nav class="crumbs" aria-label="面包屑导航"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/blog/">指南</a></li><li><a href="/zh/blog/#it-security">IT 与安全</a></li></ol></nav>
+ <header class="post-head">
+  <div class="kicker">IT 与安全</div>
+  <h1>如何在 Teams 和 Zoom 中屏蔽 AI 会议机器人，又不催生影子 AI</h1>
+  <p class="dek">哪些设置能把会议纪要机器人挡在 Teams 和 Zoom 之外，为什么只禁用会适得其反，以及用30天计划替代单纯禁用。</p>
+  <div class="post-meta"><span>Meetily Enterprise Guide 编辑部</span><span>发布日期 <time datetime="2026-12-10">2026年12月10日</time></span><span>阅读约9分钟</span><span>17个来源</span></div>
+ </header>
+ <figure class="cover"><img src="/assets/img/covers/zh/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.webp" srcset="/assets/img/covers/zh/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai-600.webp 600w, /assets/img/covers/zh/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai.webp 1200w" sizes="(max-width: 860px) 100vw, 860px" alt="封面：屏蔽 AI 会议机器人，不催生影子 AI" width="1200" height="630" fetchpriority="high" decoding="async"></figure>
+ <div class="post-layout">
+  <article class="prose">
+   <section class="takeaways" aria-labelledby="kt"><h2 id="kt">要点</h2><ul><li>Microsoft Teams 现在有一项会议策略“管理外部机器人及其对会议的访问权限”（Manage external bots and their access to meetings），其中有“阻止所有检测到的机器人”（Block all detected bots）选项，但 Microsoft 表示，该选项并不保证拦住所有机器人。</li><li>大多数 AI 会议纪要工具通过日历权限进入会议，所以第一道管控是 Microsoft Entra 用户同意设置加上管理员同意工作流，而不是会议大厅。</li><li>Zoom 管理员可以要求已发布的应用必须经 Marketplace 管理员批准，还可以在 Marketplace Management（Marketplace 管理）中为整个账户停用已批准的应用。</li><li>机器人屏蔽管不到在设备上录音的桌面和移动应用。只禁用而不提供获批方案，员工就会转用 IT 看不到的工具做会议纪要。</li><li>30天试点把屏蔽和获批的会议纪要方案结合起来，既给 IT 留下审核记录，也让员工有理由不再绕过 IT 管控。</li></ul></section>
+   <details class="toc-mobile"><summary>本页内容</summary><ol><li><a href="#why-it-teams-are-blocking-ai-meeting-bots">IT 团队为何屏蔽 AI 会议机器人</a></li><li><a href="#step-1-control-app-consent-in-microsoft-entra-id">第1步：在 Microsoft Entra ID 中管控应用同意</a></li><li><a href="#step-2-block-notetaker-apps-in-the-teams-admin-center">第2步：在 Teams 管理中心屏蔽会议纪要应用</a></li><li><a href="#step-3-set-teams-external-bot-lobby-and-anonymous-join-policies">第3步：设置 Teams 外部机器人、大厅和匿名加入策略</a></li><li><a href="#step-4-lock-down-zoom-marketplace-and-meeting-access">第4步：锁定 Zoom Marketplace 和会议访问</a></li><li><a href="#why-a-bot-ban-alone-creates-shadow-ai">只禁用机器人为何会催生影子 AI</a></li><li><a href="#what-an-approved-alternative-should-look-like">获批的替代方案应具备什么</a></li><li><a href="#a-30-day-pilot-to-block-ai-meeting-bots-without-losing-notes">30天试点：屏蔽 AI 会议机器人，又不丢掉会议纪要</a></li><li><a href="#tell-people-how-to-remove-bots-themselves">告诉员工如何自行移除机器人</a></li><li><a href="#faq">常见问题</a></li><li><a href="#sources">来源</a></li></ol></details>
+   <div class="callout lang-note"><p>本文译自英文原文。英文资料中的引文由本站翻译。其他产品的菜单和设置名称：有简体中文界面的，使用其中文显示名称；没有的，保留英文。</p></div>
+   <p class="lede">要在 Microsoft Teams 和 Zoom 中屏蔽 AI 会议机器人，需要在 Microsoft Entra 中管控应用同意，在 Teams 和 Zoom Marketplace 中屏蔽相关应用，并设置 Teams 的外部机器人策略和大厅策略。这些管控有效，但都拦不住在某人笔记本电脑上运行的录音应用。屏蔽的同时要提供获批的会议纪要方案，否则对纪要的需求会转移到你看不到的工具里。</p>
+
+<h2 id="why-it-teams-are-blocking-ai-meeting-bots">IT 团队为何屏蔽 AI 会议机器人</h2>
+<p>IT 团队屏蔽 AI 会议机器人，是因为一个人的选择，最终会让通话中的所有人都被录音。Otter、Read AI 和 Fireflies 等会议纪要工具以参与者身份加入，通常是因为有人连接了自己的日历。Microsoft 自己的管理员文档现在表示，这些外部机器人可能会“在参与者不知情的情况下录制或转录会议”，并把会议数据存储在“组织合规性边界之外”<a class="ref" href="#src-1">[1]</a>。</p>
+<p>法律压力也在增加。2026年8月，加利福尼亚州一家联邦法院部分驳回了 Otter 提出的驳回起诉动议（motion to dismiss）。该集体诉讼（class action）指控 Otter 的 Notetaker 在未获得所有参与者同意的情况下录制会议<a class="ref" href="#src-17">[17]</a>。本站的<a href="/zh/blog/ai-notetaker-lawsuits-privacy-audits-otter-granola-read-ai/">AI 会议纪要工具诉讼汇总</a>介绍了这起案件和其他案件。</p>
+<p>下面的操作手册分四层：谁能授予应用访问权限，允许哪些应用，哪些机器人能进入会议，以及员工改用什么。</p>
+
+<h2 id="step-1-control-app-consent-in-microsoft-entra-id">第1步：在 Microsoft Entra ID 中管控应用同意</h2>
+<p>大多数会议机器人是通过日历访问权限进入会议的，而不是通过会议链接。用户用工作账户登录供应商的服务，并同意让其读取自己的日历。先把这扇门关上。</p>
+<ol class="steps">
+<li><strong>限制用户同意。</strong>在 Microsoft Entra 管理中心，转到“企业应用 &gt; 同意和权限 &gt; 用户同意设置”（Enterprise apps &gt; Consent and permissions &gt; User consent settings）。选择 Do not allow user consent（不允许用户同意），或“允许用户同意来自经过验证的发布者的应用具有所选权限”（Allow user consent for apps from verified publishers, for selected permissions）<a class="ref" href="#src-2">[2]</a>。</li>
+<li><strong>开启管理员同意工作流。</strong>在“许可和权限 &gt; 管理员同意设置”（Admin consent settings）下，将“用户可以请求管理员同意他们无法同意的应用”设为“是”，并选择审阅者<a class="ref" href="#src-3">[3]</a>。这样，用户看到的是申请按钮，而不是走投无路。Microsoft 提示，该设置最长可能需要一小时才能生效。</li>
+<li><strong>检查已有的授权。</strong>更改同意设置只影响今后的同意<a class="ref" href="#src-2">[2]</a>。在“企业应用程序 &gt; 所有应用程序”中，逐个打开会议纪要应用的“权限”（Permissions）。管理员同意可以在门户中撤销；用户同意授权需要用 Microsoft Graph 或 PowerShell 撤销<a class="ref" href="#src-4">[4]</a>。</li>
+<li><strong>停用特定应用。</strong>要彻底阻止某个应用，打开该应用，转到“属性”，将“是否允许用户登录?”（Enabled for users to sign-in?）设为“否”。Microsoft 表示，此后不会再为该应用颁发令牌<a class="ref" href="#src-5">[5]</a>。</li>
+</ol>
+<div class="callout"><p><strong>撤销不等于屏蔽。</strong>Microsoft 指出，撤销权限并不会阻止用户再次同意<a class="ref" href="#src-4">[4]</a>。请先完成上面前两项同意设置，再清理旧的授权。</p></div>
+
+<h2 id="step-2-block-notetaker-apps-in-the-teams-admin-center">第2步：在 Teams 管理中心屏蔽会议纪要应用</h2>
+<p>有些会议纪要工具还提供 Teams 应用。在 Teams 管理中心，转到“Teams 应用 &gt; 管理应用”（Teams apps &gt; Manage apps），选择该应用，然后选择“阻止”（Block）<a class="ref" href="#src-6">[6]</a>。要更改所有第三方应用的默认设置，打开“操作 &gt; 组织范围的应用设置”（Actions &gt; Org-wide app settings）。Microsoft 表示，在“第三方应用”（Third-party apps）下，现在由一项控制统一管理新的和现有的第三方应用及代理的可用性<a class="ref" href="#src-6">[6]</a>。</p>
+<p>屏蔽 Teams 应用拦不住通过日历邀请加入的机器人，因为这类机器人以来宾身份加入。第3步就是为此准备的。</p>
+
+<h2 id="step-3-set-teams-external-bot-lobby-and-anonymous-join-policies">第3步：设置 Teams 外部机器人、大厅和匿名加入策略</h2>
+<p>机器人试图进入组织主办的会议时会发生什么，由这些设置决定。</p>
+<h3 id="manage-external-bots">管理外部机器人</h3>
+<p>在 Teams 管理中心，转到“会议 &gt; 会议策略 &gt; 会议加入 &amp; 大厅”，找到“管理外部机器人及其对会议的访问权限”。共有三个选项<a class="ref" href="#src-1">[1]</a>：</p>
+<ul>
+<li><strong>不检测机器人</strong>（Do not detect bots）。机器人与其他参与者同等对待。</li>
+<li><strong>如果检测到，在加入之前需要审批</strong>（When detected, require approval before joining）。这是默认选项。检测到的机器人会在大厅等待，并带有标记，由组织者决定是否准许。</li>
+<li><strong>阻止所有检测到的机器人</strong>（Block all detected bots）。检测到的机器人无法加入，组织者也无法准许其进入。</li>
+</ul>
+<p>对应的 PowerShell 参数是 Teams 会议策略中的 <code>-ExternalBotAccessMode</code>。Microsoft 建议先在选定的组中测试阻止选项，再在整个组织推行<a class="ref" href="#src-1">[1]</a>。</p>
+<p>要清楚这些限制。Microsoft 表示，有些机器人可能检测不到，真人也可能被误判为机器人，而且阻止选项“不保证将阻止所有外部机器人”<a class="ref" href="#src-1">[1]</a>。</p>
+<h3 id="tighten-the-lobby-and-anonymous-join">收紧大厅和匿名加入设置</h3>
+<ul>
+<li><strong>谁可以从大厅接受</strong>（Who can admit from lobby）。如果使用审批选项，Microsoft 建议只让组织者和共同组织者准许他人入会，这样与会者就无法把机器人放进来<a class="ref" href="#src-1">[1]</a>。</li>
+<li><strong>谁可以绕过大厅</strong>（Who can bypass the lobby）。默认值是 People in my org and guests（我所在组织中的人员和来宾）。更严格的选项包括 People who were invited（受邀人员）和“仅组织者和共同组织者”（Only organizers and co-organizers）<a class="ref" href="#src-7">[7]</a>。</li>
+<li><strong>匿名用户可以加入未经验证的会议</strong>（Anonymous users can join a meeting unverified）。未使用工作或学校账户登录就加入的人都算匿名用户，许多来宾机器人就属于这种情况。关闭这项会议策略，或者要求匿名用户用电子邮件验证码验证（Teams 高级版功能），会把未经验证的加入者挡在外面。Microsoft 表示，旧的组织范围设置“匿名用户可以加入会议”（Anonymous users can join a meeting）即将停用<a class="ref" href="#src-8">[8]</a>。</li>
+</ul>
+<p>组织者可以按会议更改大厅默认设置。要强制执行这些设置，需要使用会议模板或敏感度标签，这是 Teams 高级版功能。策略更改最长可能需要24小时才能生效<a class="ref" href="#src-7">[7]</a>。</p>
+
+<h2 id="step-4-lock-down-zoom-marketplace-and-meeting-access">第4步：锁定 Zoom Marketplace 和会议访问</h2>
+<p>在 Zoom 上，许多会议纪要工具通过 Marketplace 应用连接。Zoom 的管理控制位于 Marketplace Management 中。</p>
+<ol class="steps">
+<li><strong>要求审批应用。</strong>以管理员身份登录 Zoom Marketplace，点击左下角的 Marketplace admin（Marketplace 管理员），然后依次点击 Marketplace Management &gt; Permissions（Marketplace 管理 &gt; 权限）。开启 Require published apps to be approved by Marketplace admin（已发布的应用须经 Marketplace 管理员批准）。开发中应用和 Beta 应用也有对应选项<a class="ref" href="#src-9">[9]</a>。</li>
+<li><strong>审核申请。</strong>在 Marketplace Management &gt; App requests（应用申请）下，Active requests（待处理申请）选项卡显示员工申请了哪些应用<a class="ref" href="#src-10">[10]</a>。</li>
+<li><strong>停用已批准的应用。</strong>在 Marketplace Management &gt; App on the account（账户中的应用）下，打开 Approved Apps（已批准的应用），用 Action（操作）下的开关为本组织用户停用某个应用<a class="ref" href="#src-10">[10]</a>。</li>
+<li><strong>使用会议层面的保护措施。</strong>Zoom 的机器人屏蔽指南列出了以下措施：Meeting SDK 阻止/允许列表、要求登录后才能加入、屏蔽特定域名、让来宾在等候室等待，以及机器人屏蔽仪表板。Zoom Web App 内置的机器人防护对所有账户开启，且无法关闭<a class="ref" href="#src-11">[11]</a>。Zoom 的指南没有给出每项措施的菜单路径；例如，等候室位于 Admin Center &gt; Settings &gt; Meeting &gt; Security（管理中心 &gt; 设置 &gt; 会议 &gt; 安全）下<a class="ref" href="#src-12">[12]</a>。</li>
+</ol>
+<p>Zoom 也修改了针对机器人的规则。自2026年3月2日起，Meeting SDK 应用要加入其所属账户以外的会议，需要“On Behalf Of”令牌。令牌须来自已授权该应用、且正在会议中的用户。该用户离开后，会话随即结束<a class="ref" href="#src-13">[13]</a>。例如，Otter 现在表示，其 Notetaker 无法加入要求登录的 Zoom 会议<a class="ref" href="#src-15">[15]</a>。</p>
+
+<div class="table-wrap"><table><caption>Teams 和 Zoom 中的机器人屏蔽管控：每项能拦住什么、漏掉什么。2026年12月核实。</caption>
+<thead><tr><th scope="col">管控措施</th><th scope="col">位置</th><th scope="col">能拦住</th><th scope="col">拦不住</th></tr></thead>
+<tbody>
+<tr><th scope="row">关闭用户同意，开启管理员工作流</th><td>Microsoft Entra</td><td>本组织用户向会议纪要应用新授予的日历权限</td><td>已有的授权；个人账户</td></tr>
+<tr><th scope="row">禁止用户登录某个应用</th><td>Microsoft Entra</td><td>本组织用户用工作账户登录该应用</td><td>其他公司的来宾带来的机器人</td></tr>
+<tr><th scope="row">屏蔽 Teams 应用</th><td>Teams 管理中心</td><td>Teams 内的供应商应用</td><td>通过会议链接加入的机器人</td></tr>
+<tr><th scope="row">阻止所有检测到的机器人</th><td>Teams 会议策略</td><td>组织主办的会议中检测到的机器人</td><td>未检测到的机器人；其他公司主办的会议</td></tr>
+<tr><th scope="row">Marketplace 管理员审批</th><td>Zoom Marketplace</td><td>未经审核新安装的 Zoom 应用</td><td>以来宾身份加入、与日历联动的机器人</td></tr>
+<tr><th scope="row">要求登录、等候室</th><td>Zoom 设置</td><td>许多来宾机器人</td><td>也会让正常来宾入会更麻烦</td></tr>
+<tr><th scope="row">以上任意一项</th><td>任意</td><td>机器人</td><td>在设备上录音的桌面和手机应用</td></tr>
+</tbody></table></div>
+
+<h2 id="why-a-bot-ban-alone-creates-shadow-ai">只禁用机器人为何会催生影子 AI</h2>
+<p>只禁用会移除机器人，但员工仍然需要会议纪要，于是会去找别的工具。影子 AI 指员工在 IT 不知情或未批准的情况下用于工作的 AI 工具。会议纪要是常见的例子。在 Microsoft《2024年工作趋势指数》中，78%的 AI 用户表示会自带 AI 工具上班，在中小型公司这一比例为80%<a class="ref" href="#src-14">[14]</a>。</p>
+<p>绕过 IT 管控的途径早已内置在产品里。Read AI 表示，用户用其桌面或移动应用录音时，Read AI 不会加入会议，也不会在聊天中发消息<a class="ref" href="#src-16">[16]</a>。当机器人无法进入 Zoom 会议时，Otter 会让用户改用其桌面应用<a class="ref" href="#src-15">[15]</a>。这两种情况都不会出现在组织的大厅、Entra 同意日志或 Zoom Marketplace 中。员工还可以用个人邮箱注册，完全绕开 Entra。</p>
+<figure class="diagram"><svg viewBox="0 0 800 300" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><title id="d1t">只禁用，对比禁用加获批方案</title><desc id="d1d">只禁用时，对纪要的需求会转移到 IT 看不到的桌面应用和个人账户。禁用的同时提供获批工具，纪要会转到已知的工具上，有保留策略和审核日志。</desc>
+<text x="20" y="34" font-size="16" font-weight="600" fill="#b45309">只禁用</text>
+<rect x="20" y="48" width="220" height="80" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="130" y="84" font-size="15" text-anchor="middle" fill="#1f1b3a">屏蔽机器人</text><text x="130" y="106" font-size="14" text-anchor="middle" fill="#6b6280">在 Teams 和 Zoom 中</text>
+<line x1="240" y1="88" x2="282" y2="88" stroke="#6b6280" stroke-width="2"/><polygon points="282,82 292,88 282,94" fill="#6b6280"/>
+<rect x="292" y="48" width="220" height="80" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="402" y="84" font-size="15" text-anchor="middle" fill="#1f1b3a">纪要需求仍在</text><text x="402" y="106" font-size="14" text-anchor="middle" fill="#6b6280">没有获批方案</text>
+<line x1="512" y1="88" x2="554" y2="88" stroke="#6b6280" stroke-width="2"/><polygon points="554,82 564,88 554,94" fill="#6b6280"/>
+<rect x="564" y="48" width="216" height="80" rx="12" fill="#fef3c7" stroke="#b45309"/><text x="672" y="84" font-size="15" text-anchor="middle" fill="#1f1b3a">桌面应用、个人账户</text><text x="672" y="106" font-size="14" text-anchor="middle" fill="#6b6280">没有审核记录</text>
+<text x="20" y="184" font-size="16" font-weight="600" fill="#168b70">禁用加获批方案</text>
+<rect x="20" y="198" width="220" height="80" rx="12" fill="#e5faf3" stroke="#168b70"/><text x="130" y="234" font-size="15" text-anchor="middle" fill="#1f1b3a">屏蔽机器人</text><text x="130" y="256" font-size="14" text-anchor="middle" fill="#6b6280">在 Teams 和 Zoom 中</text>
+<line x1="240" y1="238" x2="282" y2="238" stroke="#6b6280" stroke-width="2"/><polygon points="282,232 292,238 282,244" fill="#6b6280"/>
+<rect x="292" y="198" width="220" height="80" rx="12" fill="#e5faf3" stroke="#168b70"/><text x="402" y="234" font-size="15" text-anchor="middle" fill="#1f1b3a">提供获批工具</text><text x="402" y="256" font-size="14" text-anchor="middle" fill="#6b6280">并清楚说明原因</text>
+<line x1="512" y1="238" x2="554" y2="238" stroke="#6b6280" stroke-width="2"/><polygon points="554,232 564,238 554,244" fill="#6b6280"/>
+<rect x="564" y="198" width="216" height="80" rx="12" fill="#e5faf3" stroke="#168b70"/><text x="672" y="234" font-size="15" text-anchor="middle" fill="#1f1b3a">已知工具、保留策略</text><text x="672" y="256" font-size="14" text-anchor="middle" fill="#6b6280">以及审核日志</text>
+</svg><figcaption>屏蔽机器人改变的是员工用哪种工具。员工仍然会记纪要。</figcaption></figure>
+<p>保留屏蔽措施。在同一周内推出获批方案。</p>
+
+<h2 id="what-an-approved-alternative-should-look-like">获批的替代方案应具备什么</h2>
+<p>获批的替代方案应该有已知的数据路径、管理员控制、审核记录和告知同意的习惯。选工具之前，先把这些写下来。大多数安全团队都能认同这份简短清单：</p>
+<ul>
+<li><strong>已知的数据路径。</strong>能说清音频、转写文本和摘要去了哪里，以及哪个 AI 供应商能看到这些内容。</li>
+<li><strong>管理员控制。</strong>集中开通账户、角色管理，以及由组织设定的保留策略。</li>
+<li><strong>审核记录。</strong>记录谁在何时、在哪台设备上录了哪场会议。</li>
+<li><strong>把告知同意融入日常做法。</strong>在录音通话开始时，用一段标准说明告知与会者。</li>
+</ul>
+<p>如果组织已经购买了 Microsoft Copilot 和 Teams 高级版的许可证，这两者的回顾功能显然是首选，因为数据留在 Microsoft 365 中。本站的<a href="/zh/blog/does-microsoft-teams-have-ai-note-taker/">Teams 是否有 AI 会议纪要工具</a>指南列出了每种许可证的费用。</p>
+<p>另一种选择是<a href="https://meetily.ai/bot-free" target="_blank" rel="noopener">无需机器人入会的桌面录音</a>，由组织自托管（部署在组织自己控制的服务器上）。<a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise</a> 在用户的电脑上录制系统音频和麦克风，所以没有任何东西加入通话。Meetily Enterprise 可以运行在组织自己的服务器上、AWS、Azure 或 GCP 中，或欧盟境内的数据中心，还提供物理隔离（与互联网完全断开的环境）选项。其管理员仪表板涵盖开通账户、许可证分配、角色、保留策略，以及审核日志查看器，显示谁在何时、在哪台设备上录了什么。Meetily 的部署指南表示，默认情况下，自托管安装会把会议数据留在组织的基础设施内，不会向 Meetily 的服务器发送任何数据。</p>
+<p>也要清楚其局限：Meetily Enterprise 并不取代 Microsoft Purview、DLP 或组织的电子数据展示（eDiscovery）流程。Meetily Enterprise 改变的是会议音频和纪要在哪里处理。</p>
+<aside class="inline-cta"><p>正在规划自托管会议纪要工具的试点？Meetily 的<a href="https://meetily.ai/guides/enterprise-deployment" target="_blank" rel="noopener">企业部署指南</a>介绍了具体设置。</p></aside>
+
+<h2 id="a-30-day-pilot-to-block-ai-meeting-bots-without-losing-notes">30天试点：屏蔽 AI 会议机器人，又不丢掉会议纪要</h2>
+<p>Microsoft 自己的建议是先在选定的组中测试屏蔽<a class="ref" href="#src-1">[1]</a>。可以把这条建议变成四周计划。</p>
+<ol class="steps">
+<li><strong>第1周：盘点。</strong>在 Entra 企业应用程序和 Zoom 的 Approved Apps 中列出会议纪要应用。记录谁在用、用于哪些会议。选一到两个团队作为试点组。</li>
+<li><strong>第2周：为试点组设置策略。</strong>只为试点组分配一项 Teams 会议策略，启用“阻止所有检测到的机器人”并收紧大厅规则。开启 Entra 管理员同意工作流。Teams 更改最长需要24小时生效，要预留时间。</li>
+<li><strong>第3周：获批方案上线。</strong>同一天把获批工具交给试点组，并附上一段说明，解释原因以及如何告知录音。</li>
+<li><strong>第4周：复盘并扩大范围。</strong>检查大厅报告、同意申请和获批工具的使用情况。修复出问题的地方，再把策略推行到下一批组。</li>
+</ol>
+<p>对供应商本身的评审，可以使用本站的<a href="/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">30天企业 AI 会议纪要工具安全评估检查清单</a>。</p>
+
+<h2 id="tell-people-how-to-remove-bots-themselves">告诉员工如何自行移除机器人</h2>
+<p>很多员工从没打算安装会议纪要工具，只是点了一个摘要链接，连接了日历。为员工提供自助步骤，不要让技术支持台成为唯一途径。本站关于<a href="/zh/blog/how-to-remove-otter-ai-from-zoom-calendar/">从 Zoom 和日历中移除 Otter</a>以及<a href="/zh/blog/turn-off-remove-read-ai-microsoft-teams/">在 Teams 中关闭 Read AI</a>的指南，介绍了用户端的操作，包括删除旧录音。</p>
+   
+   <section class="post-section" aria-labelledby="faq"><h2 id="faq">常见问题解答</h2><div class="faq"><details><summary>在 Teams 中屏蔽机器人，也会拦住 Copilot 吗？</summary><p>不会。外部机器人策略针对的是加入会议的外部会议纪要机器人。Microsoft Copilot 和引导者（Facilitator）通过 Teams 会议策略中单独的 Copilot 和回顾设置来管理。</p></details><details><summary>关闭用户同意后，已有的应用同意还保留吗？</summary><p>会保留。Microsoft 表示，更改用户同意设置只影响今后的同意。已有权限的应用会继续保留权限，直到你在每个企业应用程序的“权限”页面上审查并撤销。</p></details><details><summary>Teams 会议策略变更多久能生效？</summary><p>Microsoft 的大厅文档表示，更改最长可能需要24小时才能生效。安排试点时间时要考虑这一点，并先在小范围组中测试，再大范围推行。</p></details><details><summary>外部来宾还能把机器人带进本组织的会议吗？</summary><p>能，前提是会议设置允许其进入。Entra 管控只覆盖本组织的用户。对于组织主办的会议，是否准许来宾的机器人进入，取决于外部机器人策略、大厅规则和匿名加入设置。</p></details><details><summary>无需机器人入会的工具能取代 DLP 或电子数据展示工具吗？</summary><p>不能。本地或自托管的会议纪要工具改变的是会议音频和转写文本在哪里处理和存储。这类工具并不取代 Microsoft Purview、数据丢失防护或电子数据展示流程，组织的其他数据仍然需要这些工具。</p></details></div></section>
+   <section class="post-section sources" aria-labelledby="sources"><h2 id="sources">来源</h2><ol><li id="src-1">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/manage-external-bots" target="_blank" rel="nofollow noopener">Manage external bots and their access to meetings hosted in your organization</a>, 2026-11-24. 2026年12月10日访问。</li><li id="src-2">Microsoft Learn, <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent" target="_blank" rel="nofollow noopener">Configure how users consent to applications</a>, 2026-12-07. 2026年12月10日访问。</li><li id="src-3">Microsoft Learn, <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow" target="_blank" rel="nofollow noopener">Configure the admin consent workflow</a>, 2026-02-19. 2026年12月10日访问。</li><li id="src-4">Microsoft Learn, <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions" target="_blank" rel="nofollow noopener">Review permissions granted to enterprise applications</a>, 2026-12-07. 2026年12月10日访问。</li><li id="src-5">Microsoft Learn, <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal" target="_blank" rel="nofollow noopener">Disable user sign-in for application</a>, 2026-12-07. 2026年12月10日访问。</li><li id="src-6">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/manage-apps" target="_blank" rel="nofollow noopener">Manage your apps in the Microsoft Teams admin center</a>, 2026-08-18. 2026年12月10日访问。</li><li id="src-7">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby" target="_blank" rel="nofollow noopener">IT Admins - Manage lobby options in Microsoft Teams</a>, 2026-07-09. 2026年12月10日访问。</li><li id="src-8">Microsoft Learn, <a href="https://learn.microsoft.com/microsoftteams/anonymous-users-in-meetings" target="_blank" rel="nofollow noopener">Manage anonymous participant access to Teams meetings and events (IT admins)</a>, 2026-11-07. 2026年12月10日访问。</li><li id="src-9">Zoom Support, <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0089123" target="_blank" rel="nofollow noopener">Managing permissions for the Zoom Marketplace</a>. 2026年12月10日访问。</li><li id="src-10">Zoom Support, <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0062300" target="_blank" rel="nofollow noopener">Managing app requests and pre-approvals</a>. 2026年12月10日访问。</li><li id="src-11">Zoom Support, <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0088381" target="_blank" rel="nofollow noopener">Blocking bots from joining meetings and webinars</a>. 2026年12月10日访问。</li><li id="src-12">Zoom Support, <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0059359" target="_blank" rel="nofollow noopener">Enabling and customizing the waiting room</a>. 2026年12月10日访问。</li><li id="src-13">Zoom Developer Forum, <a href="https://devforum.zoom.us/t/updates-to-meeting-sdk-authorization-faq/139269" target="_blank" rel="nofollow noopener">Updates to Meeting SDK Authorization FAQ</a>, 2025-12-05. 2026年12月10日访问。</li><li id="src-14">Microsoft WorkLab, <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part" target="_blank" rel="nofollow noopener">AI at Work Is Here. Now Comes the Hard Part (2024 Work Trend Index)</a>, 2024-05-08. 2026年12月10日访问。</li><li id="src-15">Otter.ai Help Center, <a href="https://help.otter.ai/hc/en-us/articles/45163325141911-Why-can-t-Otter-Notetaker-join-my-Zoom-meeting-that-requires-sign-in" target="_blank" rel="nofollow noopener">Why can&#x27;t Otter Notetaker join my Zoom meeting that requires sign-in?</a>, 2026-11-19. 2026年12月10日访问。</li><li id="src-16">Read AI Support, <a href="https://support.read.ai/hc/en-us/articles/55230715960467-Why-is-Read-AI-recording-my-meeting" target="_blank" rel="nofollow noopener">Why is Read AI recording my meeting?</a>, 2026-12-01. 2026年12月10日访问。</li><li id="src-17">U.S. District Court, Northern District of California (via CourtListener), <a href="https://storage.courtlistener.com/recap/gov.uscourts.cand.454675/gov.uscourts.cand.454675.68.0.pdf" target="_blank" rel="noopener">In re Otter.AI Privacy Litigation, No. 25-cv-06911-EKL, Order Granting Motion to Dismiss in Part (Dkt. 68)</a>, 2026-08-13. 2026年12月10日访问。</li></ol></section>
+   <section class="post-section"><p class="disclosure"><strong>披露。</strong>本指南发布在由 Meetily 团队一名成员维护的非官方网站上。其他产品的信息来自这些产品自己的公开页面，核实日期见来源列表。如有变化，以供应商当前的文档为准。</p></section>
+  </article>
+  <aside class="toc" aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#why-it-teams-are-blocking-ai-meeting-bots">IT 团队为何屏蔽 AI 会议机器人</a></li><li><a href="#step-1-control-app-consent-in-microsoft-entra-id">第1步：在 Microsoft Entra ID 中管控应用同意</a></li><li><a href="#step-2-block-notetaker-apps-in-the-teams-admin-center">第2步：在 Teams 管理中心屏蔽会议纪要应用</a></li><li><a href="#step-3-set-teams-external-bot-lobby-and-anonymous-join-policies">第3步：设置 Teams 外部机器人、大厅和匿名加入策略</a></li><li><a href="#step-4-lock-down-zoom-marketplace-and-meeting-access">第4步：锁定 Zoom Marketplace 和会议访问</a></li><li><a href="#why-a-bot-ban-alone-creates-shadow-ai">只禁用机器人为何会催生影子 AI</a></li><li><a href="#what-an-approved-alternative-should-look-like">获批的替代方案应具备什么</a></li><li><a href="#a-30-day-pilot-to-block-ai-meeting-bots-without-losing-notes">30天试点：屏蔽 AI 会议机器人，又不丢掉会议纪要</a></li><li><a href="#tell-people-how-to-remove-bots-themselves">告诉员工如何自行移除机器人</a></li><li><a href="#faq">常见问题</a></li><li><a href="#sources">来源</a></li></ol></aside>
+ </div>
+</div>
+<section class="wrap related" aria-labelledby="rel"><h2 id="rel">相关指南</h2><div class="post-grid"><a class="post-card" href="/zh/blog/turn-off-remove-read-ai-microsoft-teams/">
+ <img src="/assets/img/covers/zh/turn-off-remove-read-ai-microsoft-teams-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">操作指南</span><h3>如何在 Teams 中关闭并移除 Read AI（用户和管理员）</h3><p>Read AI 靠摘要邮件扩散。本文介绍如何自己关闭它，以及 IT 部门如何屏蔽它，又不把人推向绕过 IT 管控的做法。</p></div>
+</a><a class="post-card" href="/zh/blog/how-to-remove-otter-ai-from-zoom-calendar/">
+ <img src="/assets/img/covers/zh/how-to-remove-otter-ai-from-zoom-calendar-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">操作指南</span><h3>如何从 Zoom、Google Meet 和日历中移除 Otter.ai</h3><p>按正确顺序完成五个步骤；另外介绍主持人如何把 Otter 机器人移出正在进行的通话，以及如何要求删除录音。</p></div>
+</a><a class="post-card" href="/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+ <img src="/assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">IT 与安全</span><h3>30天 AI 会议纪要工具安全评估：12项检查清单</h3><p>向任何 AI 会议纪要工具供应商提出的12项检查、一份有截止日期的试点计划，以及核实应用实际发送了哪些数据的命令。</p></div>
+</a></div></section>
+<section class="section"><div class="wrap"><div class="cta"><div class="eyebrow" style="background:#ffffff12;border-color:#66558d;color:#e2d9ff">MEETILY ENTERPRISE</div><h2>无需会议机器人，在组织自己掌控的基础设施上生成会议纪要</h2><p>Meetily 在每位用户的电脑上录音，也可以完全在组织自己的网络内运行。可以联系 Meetily 团队商谈自托管试点，也可以先试用免费的 Community Edition。</p><div class="cta-links"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">规划 Enterprise 试点 ↗</a><a class="btn secondary" href="https://meetily.ai/downloads" target="_blank" rel="noopener">免费下载 Community 版 ↗</a></div></div></div></section>
+</main>
+<div class="footer-wrap"><footer class="wrap footer full">
+ <div class="footer-cols">
+  <div><h2>指南</h2><ul><li><a href="/zh/blog/">全部指南</a></li><li><a href="/zh/blog/#it-security">IT 与安全</a></li><li><a href="/zh/blog/#compliance-legal">合规与法务</a></li><li><a href="/zh/blog/#comparisons">对比</a></li><li><a href="/zh/blog/#how-to">操作指南</a></li><li><a href="/zh/blog/#architecture">架构</a></li></ul></div>
+  <div><h2>本页</h2><ul><li><a href="/zh/#compare">对比</a></li><li><a href="/zh/#pilot">30天试点</a></li><li><a href="/zh/#faq">常见问题</a></li><li><a href="/zh/feed.xml">RSS 订阅</a></li></ul></div>
+  <div><h2>Meetily 官方</h2><ul><li><a href="https://meetily.ai/" target="_blank" rel="noopener">Meetily 官网 ↗</a></li><li><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise ↗</a></li><li><a href="https://meetily.ai/pricing" target="_blank" rel="noopener">价格 ↗</a></li><li><a href="https://meetily.ai/security" target="_blank" rel="noopener">安全 ↗</a></li><li><a href="https://meetily.ai/privacy" target="_blank" rel="noopener">隐私 ↗</a></li></ul></div>
+  <div><h2>语言</h2><ul><li><a href="/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/blog/bloquear-bots-reuniones-ia-teams-zoom/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/blog/bloquer-bots-reunion-ia-teams-zoom-ia-fantome/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/blog/yapay-zeka-not-alma-botlarini-engelleme/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/blog/zuia-boti-ai-mikutano-teams-zoom/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/zh/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a></li><li><a href="/ja/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/blog/blocking-ai-meeting-bots-microsoft-teams-zoom-shadow-ai/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul></div>
+ </div>
+ <p class="footer-note"><strong>关于本站。</strong>Meetily Enterprise Guide 是非官方资料站，不是 Meetily 官网。本站由 Meetily 团队的一名成员维护，阅读对比内容时请考虑这一点。其他产品的信息来自其公开文档和法院记录，并注明每项的核实日期。许可、价格、合同和 SLA 只在 <a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai</a> 上处理。产品名称归其所有者所有。</p>
+ <span style="font-size:.8rem;color:#6e6585">© 2026 Meetily Enterprise Guide</span>
+</footer></div>
+</body>
+</html>

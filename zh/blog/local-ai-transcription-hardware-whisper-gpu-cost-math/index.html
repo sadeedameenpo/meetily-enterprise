@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="7FED7220EB9FE6A7B2532850C0921B28">
+<title>Whisper 模型大小与显存：本地转写硬件和成本</title>
+<meta name="description" content="Whisper 模型大小与内存需求、Whisper 与 Parakeet 对比、GPU 方案、笔记本电脑配置，以及与 Otter、Fireflies、Granola 等工具对比的100席位成本测算。">
+<link rel="canonical" href="https://meetilyenterprise.localplayer.dev/zh/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">
+<link rel="alternate" hreflang="en" href="https://meetilyenterprise.localplayer.dev/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">
+<link rel="alternate" hreflang="es" href="https://meetilyenterprise.localplayer.dev/es/blog/tamanos-modelos-whisper-hardware-transcripcion-local/">
+<link rel="alternate" hreflang="fr" href="https://meetilyenterprise.localplayer.dev/fr/blog/taille-modeles-whisper-materiel-transcription-locale-cout/">
+<link rel="alternate" hreflang="tr" href="https://meetilyenterprise.localplayer.dev/tr/blog/whisper-model-boyutlari-yerel-donanim-maliyet/">
+<link rel="alternate" hreflang="sw" href="https://meetilyenterprise.localplayer.dev/sw/blog/ukubwa-modeli-whisper-kompyuta-gharama/">
+<link rel="alternate" hreflang="ru" href="https://meetilyenterprise.localplayer.dev/ru/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">
+<link rel="alternate" hreflang="ar" href="https://meetilyenterprise.localplayer.dev/ar/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">
+<link rel="alternate" hreflang="zh-Hans" href="https://meetilyenterprise.localplayer.dev/zh/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">
+<link rel="alternate" hreflang="ja" href="https://meetilyenterprise.localplayer.dev/ja/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">
+<link rel="alternate" hreflang="ko" href="https://meetilyenterprise.localplayer.dev/ko/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">
+<link rel="alternate" hreflang="x-default" href="https://meetilyenterprise.localplayer.dev/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="sw_KE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/png" sizes="1024x1024" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="apple-touch-icon" href="https://meetily.ai/icon_512x512@2x.png">
+<link rel="alternate" type="application/rss+xml" title="Meetily Enterprise Guide" href="https://meetilyenterprise.localplayer.dev/zh/feed.xml">
+<meta property="og:site_name" content="Meetily Enterprise Guide">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Whisper 模型大小与显存：本地转写硬件和成本">
+<meta property="og:description" content="Whisper 模型大小与内存需求、Whisper 与 Parakeet 对比、GPU 方案、笔记本电脑配置，以及与 Otter、Fireflies、Granola 等工具对比的100席位成本测算。">
+<meta property="og:url" content="https://meetilyenterprise.localplayer.dev/zh/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/">
+<meta property="og:image" content="https://meetilyenterprise.localplayer.dev/assets/img/covers/zh/local-ai-transcription-hardware-whisper-gpu-cost-math.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Whisper 模型大小与显存：本地转写硬件和成本">
+<meta name="twitter:image:alt" content="Whisper 模型大小与显存：本地转写硬件和成本">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Whisper 模型大小与显存：本地转写硬件和成本">
+<meta name="twitter:description" content="Whisper 模型大小与内存需求、Whisper 与 Parakeet 对比、GPU 方案、笔记本电脑配置，以及与 Otter、Fireflies、Granola 等工具对比的100席位成本测算。">
+<meta name="twitter:image" content="https://meetilyenterprise.localplayer.dev/assets/img/covers/zh/local-ai-transcription-hardware-whisper-gpu-cost-math.jpg">
+<meta property="article:published_time" content="2026-12-10T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-10T09:00:00+00:00">
+<meta property="article:section" content="架构">
+<link rel="preload" as="image" href="/assets/img/covers/zh/local-ai-transcription-hardware-whisper-gpu-cost-math.webp" imagesrcset="/assets/img/covers/zh/local-ai-transcription-hardware-whisper-gpu-cost-math-600.webp 600w, /assets/img/covers/zh/local-ai-transcription-hardware-whisper-gpu-cost-math.webp 1200w" imagesizes="(max-width: 860px) 100vw, 860px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261211">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://meetilyenterprise.localplayer.dev/zh/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/#article","headline":"Whisper 模型大小、本地转写硬件与100席位成本","description":"Whisper 模型大小与内存需求、Whisper 与 Parakeet 对比、GPU 方案、笔记本电脑配置，以及与 Otter、Fireflies、Granola 等工具对比的100席位成本测算。","image":{"@type":"ImageObject","url":"https://meetilyenterprise.localplayer.dev/assets/img/covers/zh/local-ai-transcription-hardware-whisper-gpu-cost-math.jpg","width":1200,"height":630},"datePublished":"2026-12-10T09:00:00+00:00","dateModified":"2026-12-10T09:00:00+00:00","inLanguage":"zh-Hans","author":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"publisher":{"@id":"https://meetilyenterprise.localplayer.dev/#org"},"mainEntityOfPage":"https://meetilyenterprise.localplayer.dev/zh/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/","url":"https://meetilyenterprise.localplayer.dev/zh/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/","articleSection":"架构","wordCount":1654,"keywords":"Whisper 模型大小","isPartOf":{"@type":"WebSite","@id":"https://meetilyenterprise.localplayer.dev/#website","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/"},"citation":["https://github.com/openai/whisper","https://github.com/ggml-org/whisper.cpp","https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3","https://docs.meetily.ai/features/transcription-providers","https://news.ycombinator.com/item?id=44725306","https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.5.0","https://www.snackonai.com/p/meetily-the-ai-meeting-assistant-that-proves-privacy-and-cloud-are-not-a-tradeoff-they-are-an-archit","https://meetily.ai/pricing","https://otter.ai/pricing","https://fireflies.ai/pricing","https://www.granola.ai/pricing","https://www.read.ai/plans-pricing","https://www.fathom.ai/pricing","https://docs.meetily.ai/features/summary-providers"],"translationOfWork":{"@id":"https://meetilyenterprise.localplayer.dev/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/#article"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://meetilyenterprise.localplayer.dev/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://meetilyenterprise.localplayer.dev/zh/blog/"},{"@type":"ListItem","position":3,"name":"Whisper 模型大小、本地转写硬件与100席位成本","item":"https://meetilyenterprise.localplayer.dev/zh/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/"}]},{"@type":"FAQPage","@id":"https://meetilyenterprise.localplayer.dev/zh/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/#faq","mainEntity":[{"@type":"Question","name":"会议转写应该用多大的 Whisper 模型？","acceptedAnswer":{"@type":"Answer","text":"在较新的 Mac 或配备受支持 GPU 的 Windows 电脑上，通常选择 large-v3 或 large-v3-turbo 模型；Meetily 的列表包含这两种，以及量化后的 medium 和 large 版本。在没有 GPU 的旧款笔记本电脑上，可以先用 small 或量化的 medium 模型；如果会议语言属于 Parakeet 支持的25种欧洲语言之一，也可以用 Parakeet。"}},{"@type":"Question","name":"没有 GPU 的笔记本电脑能运行 Whisper 吗？","acceptedAnswer":{"@type":"Answer","text":"能。whisper.cpp 可以在 CPU 上运行，其 README 列出 small 模型约需852 MB 内存，large 模型约需3.9 GB。较大的模型在 CPU 上运行较慢，所以 Meetily 的文档建议没有受支持 GPU 的 Windows 用户改用 Parakeet。"}},{"@type":"Question","name":"本地转写会让笔记本电脑耗电更快吗？","acceptedAnswer":{"@type":"Answer","text":"会比云端工具更耗电，因为语音模型在用户自己的处理器或 GPU 上运行，而不是在服务器上。本站没有实测的电池数据可以分享。使用较小的模型、开启 GPU 加速，以及在长时间会议时接上电源，都能减轻负载。"}},{"@type":"Question","name":"Meetily Pro 比免费的 Community Edition 更快或更准确吗？","acceptedAnswer":{"@type":"Answer","text":"不是。Community 和 Pro 使用相同的转写引擎。Pro 增加了说话人识别、自定义模板、PDF 和 DOCX 导出、MCP 服务器和 Webhook 等功能，以及可选的云端转写供应商。"}},{"@type":"Question","name":"Parakeet 比 Whisper 更好吗？","acceptedAnswer":{"@type":"Answer","text":"两者适合不同的配置。Parakeet TDT 0.6B v3 支持25种欧洲语言，在 CPU 上运行；Whisper 支持的语言多得多，并且可以手动选择语言。Meetily 的文档把 Whisper 称为配备 GPU 的电脑上注重质量的选项，把 Parakeet 称为没有受支持 GPU 的 Windows 电脑上的实用选项。"}}]},{"@type":"Organization","@id":"https://meetilyenterprise.localplayer.dev/#org","name":"Meetily Enterprise Guide","url":"https://meetilyenterprise.localplayer.dev/","logo":{"@type":"ImageObject","url":"https://meetily.ai/icon_512x512@2x.png","width":1024,"height":1024}}]}</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VSCQZGR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<script>(function(){try{var ls=localStorage;if(ls.getItem('langPick')||ls.getItem('langSeen'))return;var cur='zh',alts={"en": ["/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/", "This page is available in English.", "View in English", "Dismiss", "ltr"], "es": ["/es/blog/tamanos-modelos-whisper-hardware-transcripcion-local/", "Esta página está disponible en español.", "Ver en español", "Cerrar", "ltr"], "fr": ["/fr/blog/taille-modeles-whisper-materiel-transcription-locale-cout/", "Cette page est disponible en français.", "Voir en français", "Fermer", "ltr"], "tr": ["/tr/blog/whisper-model-boyutlari-yerel-donanim-maliyet/", "Bu sayfa Türkçe olarak da okunabilir.", "Türkçe oku", "Kapat", "ltr"], "sw": ["/sw/blog/ukubwa-modeli-whisper-kompyuta-gharama/", "Ukurasa huu unapatikana kwa Kiswahili.", "Soma kwa Kiswahili", "Funga", "ltr"], "ru": ["/ru/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/", "Эта страница доступна на русском языке.", "Читать на русском", "Закрыть", "ltr"], "ar": ["/ar/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/", "هذه الصفحة متاحة باللغة العربية.", "اقرأ بالعربية", "إغلاق", "rtl"], "ja": ["/ja/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/", "このページは日本語でもお読みいただけます。", "日本語で読む", "閉じる", "ltr"], "ko": ["/ko/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/", "이 페이지는 한국어로도 볼 수 있습니다.", "한국어로 보기", "닫기", "ltr"]};var bl=(navigator.languages||[navigator.language||'']).map(function(x){return (x||'').slice(0,2).toLowerCase()});for(var i=0;i<bl.length;i++){if(bl[i]===cur)return;var a=alts[bl[i]];if(a){ls.setItem('langSeen','1');var s=document.currentScript,e=function(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};s.insertAdjacentHTML('afterend','<div class="lang-bar" role="region" aria-label="'+e(a[1])+'" lang="'+bl[i]+'" dir="'+a[4]+'"><span>'+e(a[1])+'</span> <a href="'+e(a[0])+'" data-lang="'+bl[i]+'">'+e(a[2])+'</a><button type="button" aria-label="'+e(a[3])+'" onclick="localStorage.setItem(\'langPick\',\'1\');this.parentNode.remove()">✕</button></div>');return}}}catch(x){}})();document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-lang]');if(t)try{localStorage.setItem('langPick','1')}catch(x){}document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(ev.target))d.removeAttribute('open')})});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus()})});</script>
+<a class="skip" href="#main">跳到正文</a>
+<header class="wrap nav">
+  <a class="brand" href="/zh/" aria-label="Meetily Enterprise Guide 首页"><img class="mark" src="https://meetily.ai/icon_512x512@2x.png" alt="" width="34" height="34"> meetily <span class="brand-sub">enterprise 指南</span></a>
+  <nav class="navlinks" aria-label="主导航">
+    <a href="/zh/#why">为何选择 Meetily</a><a href="/zh/#compare">对比</a><a href="/zh/#deployment">部署方式</a><a href="/zh/#industries">适用行业</a><a class="keep" href="/zh/blog/" aria-current="page">指南</a><a href="/zh/#faq">常见问题</a><details class="lang-switch"><summary aria-label="语言: 中文"><span aria-hidden="true">🌐</span> <span class="ls-name">中文</span><span class="ls-code" aria-hidden="true">ZH</span></summary><ul><li><a href="/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/blog/tamanos-modelos-whisper-hardware-transcripcion-local/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/blog/taille-modeles-whisper-materiel-transcription-locale-cout/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/blog/whisper-model-boyutlari-yerel-donanim-maliyet/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/blog/ukubwa-modeli-whisper-kompyuta-gharama/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/zh/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">中文</a></li><li><a href="/ja/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul></details>
+    <a class="btn small" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">联系 Meetily ↗</a>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+ <nav class="crumbs" aria-label="面包屑导航"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/blog/">指南</a></li><li><a href="/zh/blog/#architecture">架构</a></li></ol></nav>
+ <header class="post-head">
+  <div class="kicker">架构</div>
+  <h1>Whisper 模型大小、本地转写硬件与100席位成本</h1>
+  <p class="dek">本地转写对笔记本电脑有什么要求、该选哪个模型，以及与云端会议纪要工具相比，100个席位每年要花多少钱。</p>
+  <div class="post-meta"><span>Meetily Enterprise Guide 编辑部</span><span>发布日期 <time datetime="2026-12-10">2026年12月10日</time></span><span>阅读约7分钟</span><span>14个来源</span></div>
+ </header>
+ <figure class="cover"><img src="/assets/img/covers/zh/local-ai-transcription-hardware-whisper-gpu-cost-math.webp" srcset="/assets/img/covers/zh/local-ai-transcription-hardware-whisper-gpu-cost-math-600.webp 600w, /assets/img/covers/zh/local-ai-transcription-hardware-whisper-gpu-cost-math.webp 1200w" sizes="(max-width: 860px) 100vw, 860px" alt="封面：本地转写：硬件与成本测算" width="1200" height="630" fetchpriority="high" decoding="async"></figure>
+ <div class="post-layout">
+  <article class="prose">
+   <section class="takeaways" aria-labelledby="kt"><h2 id="kt">要点</h2><ul><li>OpenAI 列出六种 Whisper 模型大小，从 tiny（3,900万参数，约1 GB VRAM）到 large（15.5亿参数，约10 GB）；whisper.cpp 运行 large 模型约需3.9 GB 内存。</li><li>NVIDIA 的 Parakeet TDT 0.6B v3 是一款6亿参数的模型，支持25种欧洲语言。Meetily 文档建议，没有受支持 GPU 的 Windows 电脑使用 Parakeet，Mac 和配备 GPU 的 Windows 电脑使用 Whisper。</li><li>Meetily 的最低配置为8 GB RAM、4核 CPU 和10 GB 存储空间；推荐配置为16 GB RAM、8核 CPU、50 GB 存储空间和 GPU 加速（macOS 上用 Metal，Windows 上用 CUDA 或 Vulkan）。</li><li>按2026年12月查看的标价，100个席位使用 Meetily Pro 早鸟价每年12,000美元；而 Granola、Read AI、Fathom、Fireflies 和 Otter 的商业版套餐为每年16,800～23,988美元。</li><li>本地转写默认把音频留在设备上，但云端摘要供应商会收到转写文本，Meetily Pro 的可选云端转写则会上传音频。</li></ul></section>
+   <details class="toc-mobile"><summary>本页内容</summary><ol><li><a href="#whisper-model-sizes-and-memory-needs">Whisper 模型大小与内存需求</a></li><li><a href="#whisper-vs-parakeet-which-local-model-should-you-pick">Whisper 与 Parakeet：该选哪个本地模型？</a></li><li><a href="#gpu-acceleration-metal-cuda-and-vulkan">GPU 加速：Metal、CUDA 和 Vulkan</a></li><li><a href="#what-hardware-does-local-transcription-need">本地转写需要什么硬件？</a></li><li><a href="#is-setting-up-local-transcription-still-convoluted">配置本地转写现在还很麻烦吗？</a></li><li><a href="#where-audio-and-text-go">音频和文本的去向</a></li><li><a href="#100-seat-cost-math-local-vs-cloud-note-takers">100席位成本测算：本地与云端会议纪要工具</a></li><li><a href="#how-to-size-a-pilot">如何规划试点规模</a></li><li><a href="#faq">常见问题</a></li><li><a href="#sources">来源</a></li></ol></details>
+   <div class="callout lang-note"><p>本文译自英文原文。英文资料中的引文由本站翻译。其他产品的菜单和设置名称：有简体中文界面的，使用其中文显示名称；没有的，保留英文。</p></div>
+   <p class="lede">Whisper 模型从 tiny（3,900万参数，约1 GB VRAM）到 large（15.5亿参数，约10 GB）不等，whisper.cpp 运行 large 模型约需3.9 GB 内存。用于会议时，带 GPU 加速的16 GB 笔记本电脑可以运行较大的模型，8 GB 的电脑则适合较小的模型，或在 CPU 上运行 NVIDIA 的 Parakeet。按2026年12月的标价，100个席位使用 Meetily Community 费用为0美元，使用 Meetily Pro 早鸟价每年12,000美元；相比之下，五款云端会议纪要工具的商业版套餐为16,800～23,988美元。</p>
+
+<h2 id="whisper-model-sizes-and-memory-needs">Whisper 模型大小与内存需求</h2>
+<p>OpenAI 公布了六种 Whisper 模型大小。其中四种有纯英语版本，OpenAI 表示这些版本处理英语时往往表现更好，tiny 和 base 尤其如此<a class="ref" href="#src-1">[1]</a>。Meetily 使用的 whisper.cpp 是 Whisper 的 C/C++ 移植版本。whisper.cpp 公布了自己的内存数据，远低于 OpenAI 为 Python 版本给出的 VRAM 估算<a class="ref" href="#src-2">[2]</a>。</p>
+<div class="table-wrap"><table>
+<caption>Whisper 模型大小，取自 OpenAI Whisper 和 whisper.cpp 的 README。2026年12月查看。</caption>
+<thead><tr><th scope="col">模型</th><th scope="col">参数量</th><th scope="col">VRAM（OpenAI，Python）</th><th scope="col">磁盘（whisper.cpp）</th><th scope="col">内存（whisper.cpp）</th></tr></thead>
+<tbody>
+<tr><th scope="row">tiny</th><td>3,900万</td><td>约1 GB</td><td>75 MiB</td><td>约273 MB</td></tr>
+<tr><th scope="row">base</th><td>7,400万</td><td>约1 GB</td><td>142 MiB</td><td>约388 MB</td></tr>
+<tr><th scope="row">small</th><td>2.44亿</td><td>约2 GB</td><td>466 MiB</td><td>约852 MB</td></tr>
+<tr><th scope="row">medium</th><td>7.69亿</td><td>约5 GB</td><td>1.5 GiB</td><td>约2.1 GB</td></tr>
+<tr><th scope="row">large</th><td>15.5亿</td><td>约10 GB</td><td>2.9 GiB</td><td>约3.9 GB</td></tr>
+<tr><th scope="row">turbo</th><td>8.09亿</td><td>约6 GB</td><td>未列出</td><td>未列出</td></tr>
+</tbody></table></div>
+<p>OpenAI 把 turbo 描述为 large-v3 的优化版本，速度更快，且“准确率下降极小”（本站译）。其相对速度数据是在 A100 数据中心 GPU 上测得的，所以只能当作排名参考，不能用来预测笔记本电脑上的表现<a class="ref" href="#src-1">[1]</a>。whisper.cpp 还可以量化模型，让模型进一步缩小；Meetily 的基础模型列表除了 <code>small</code>、<code>large-v3-turbo</code> 和 <code>large-v3</code>，还包括量化后的 <code>medium-q5_0</code> 和 <code>large-v3-q5_0</code><a class="ref" href="#src-4">[4]</a>。</p>
+
+<h2 id="whisper-vs-parakeet-which-local-model-should-you-pick">Whisper 与 Parakeet：该选哪个本地模型？</h2>
+<p>Mac 和配备受支持 GPU 的 Windows 电脑选 Whisper。没有受支持 GPU 的 Windows 电脑选 Parakeet，前提是会议语言属于它支持的25种欧洲语言<a class="ref" href="#src-4">[4]</a>。</p>
+<p>Parakeet TDT 0.6B v3 是 NVIDIA 的6亿参数语音模型，于2025年8月14日在 Hugging Face 上发布，采用 CC BY 4.0 许可证。它支持25种欧洲语言，能自动检测语言，并添加标点、大小写和词级时间戳<a class="ref" href="#src-3">[3]</a>。</p>
+<p>Meetily 的文档这样划分两者<a class="ref" href="#src-4">[4]</a>：</p>
+<ul>
+<li><strong>Whisper</strong> 是注重质量的本地选项，适用于 macOS 和配备受支持 GPU 的 Windows。它支持更多语言，能检测语言，也可以手动选择语言。</li>
+<li><strong>Parakeet</strong> 是实用的本地选项，适用于没有受支持 GPU 的 Windows，在 CPU 上运行。它没有手动选择语言的选项，可选的 v2 模型仅支持英语。</li>
+</ul>
+<p>所以，“最好的 Whisper 模型”更多取决于电脑，而不是模型本身。使用较新 Mac 的团队可以统一采用某个 large-v3 变体。如果团队用的是集成显卡的旧款 Windows 笔记本电脑，而会议语言又在 Parakeet 的语言列表中，用 Parakeet 会更流畅。两种模型都免费。免费、采用 MIT 许可证的 Community Edition 和 Pro 都支持这两种模型，而且两个版本使用相同的转写引擎。</p>
+
+<h2 id="gpu-acceleration-metal-cuda-and-vulkan">GPU 加速：Metal、CUDA 和 Vulkan</h2>
+<p>较大的 Whisper 模型主要执行矩阵运算，因此 GPU 能显著提高运行速度。whisper.cpp 文档列出的支持项包括 NVIDIA GPU、Vulkan、AMD ROCm、Apple 设备上的 Core ML 和 OpenVINO 等<a class="ref" href="#src-2">[2]</a>。Meetily 在 macOS 上使用 Metal，在 Windows 上使用 CUDA 或 Vulkan。采购时值得关注 Vulkan，因为它除了支持 NVIDIA 显卡，还支持 AMD 和 Intel 显卡。</p>
+<p>没有 GPU 时，一切都在 CPU 上运行。这样也能用，但长时间会议中风扇会转起来，电池也会消耗得更快。本站没有实测的电池或速度数据可以公布，所以请用公司自己的电脑测试：在最旧的受支持笔记本电脑上录一场典型的一小时会议，观察 CPU 负载。</p>
+
+<h2 id="what-hardware-does-local-transcription-need">本地转写需要什么硬件？</h2>
+<p>Meetily 至少需要8 GB RAM、4核 CPU 和10 GB 存储空间。推荐配置为16 GB RAM、8核 CPU、50 GB 存储空间和 GPU 加速。</p>
+<div class="table-wrap"><table>
+<caption>Meetily 系统要求，依据 Meetily 官方说明。2026年12月查看。</caption>
+<thead><tr><th scope="col">组件</th><th scope="col">最低配置</th><th scope="col">推荐配置</th></tr></thead>
+<tbody>
+<tr><th scope="row">内存</th><td>8 GB RAM</td><td>16 GB RAM</td></tr>
+<tr><th scope="row">处理器</th><td>4核 CPU</td><td>8核 CPU</td></tr>
+<tr><th scope="row">存储空间</th><td>10 GB</td><td>50 GB</td></tr>
+<tr><th scope="row">GPU</th><td>非必需</td><td>GPU 加速（macOS 使用 Metal，Windows 使用 CUDA 或 Vulkan）</td></tr>
+<tr><th scope="row">操作系统</th><td colspan="2">Windows、macOS（Apple 芯片）、Linux x64（仅限 Community Edition）</td></tr>
+</tbody></table></div>
+<p>内存预算分两部分。首先加载语音模型：在 whisper.cpp 中，small 约需0.9 GB，large 最多约需3.9 GB<a class="ref" href="#src-2">[2]</a>。如果还用本地模型生成摘要，这个模型另外需要内存。Meetily 的 Built-in AI（内置 AI）选项使用为该应用下载的模型，Ollama 则运行用户拉取的任何模型<a class="ref" href="#src-14">[14]</a>。不要指望8 GB 笔记本电脑能在运行大型 Whisper 模型的同时流畅运行大型本地语言模型。8 GB 内存的电脑，建议把小型语音模型与云端摘要供应商或小型本地模型搭配使用。</p>
+<p>存储空间主要被模型和音频占用。会议文本很小：SnackOnAI 2026年7月的技术文章估计，一场45分钟会议的转写文本和摘要约占85 KB 本地存储<a class="ref" href="#src-7">[7]</a>。如果保留音频，音频文件会比文本大得多，所以请为录音设置保留规则。</p>
+
+<h2 id="is-setting-up-local-transcription-still-convoluted">配置本地转写现在还很麻烦吗？</h2>
+<p>不再繁琐，但以前确实如此。在2025年7月的一个 Hacker News 讨论帖中，一位评论者写道：“Meetily 不错，但设置过程感觉太繁琐，后端和前端需要分别安装”（本站译）<a class="ref" href="#src-5">[5]</a>。这个评价在当时是中肯的。</p>
+<p>2026年11月14日发布的 Meetily v0.5.0 提供 Windows <code>.exe</code> 安装程序、macOS <code>.dmg</code>，以及 Linux <code>.deb</code> 和 AppImage 安装包，另有一行命令即可完成的 Linux 安装脚本<a class="ref" href="#src-6">[6]</a>。语音模型在首次使用时下载一次，之后转写可离线运行。仍需要花些心思的是根据硬件选择模型，上面的表格正是为此准备的。各版本的发布说明见<a href="https://meetily.ai/releases" target="_blank" rel="noopener">Meetily 版本发布与更新</a>页面。</p>
+
+<h2 id="where-audio-and-text-go">音频和文本的去向</h2>
+<p>默认情况下，音频留在设备上。只有选择云端摘要供应商时，转写文本才会离开设备；只有选择云端转写时，音频才会离开设备。安全评估人员通常最先检查这一点。</p>
+<ul>
+<li><strong>音频</strong>在用 Whisper 或 Parakeet 本地转写时留在设备上，这是默认设置<a class="ref" href="#src-4">[4]</a>。</li>
+<li><strong>转写文本</strong>在用本地模型生成摘要时留在本地。如果用自己的 API 密钥选择 Claude、OpenAI 或 Groq 等云端摘要供应商，转写文本（不是音频）会发送给该供应商<a class="ref" href="#src-14">[14]</a>。</li>
+<li><strong>音频上传</strong>只在选择云端转写供应商时发生。Meetily Pro 提供 Groq、OpenAI 和兼容 OpenAI 的服务器，作为需要用户主动开启的功能（选择加入）；Meetily 的文档说明，这些选项会把音频发送到所配置的服务<a class="ref" href="#src-4">[4]</a>。</li>
+</ul>
+<p>SnackOnAI 的文章也指出了同一点：合规团队需要明白，“privacy-first”（隐私优先）对转写完全适用，对摘要则只在默认设置下适用<a class="ref" href="#src-7">[7]</a>。</p>
+
+<h2 id="100-seat-cost-math-local-vs-cloud-note-takers">100席位成本测算：本地与云端会议纪要工具</h2>
+<p>按标价计算，100个席位每年的费用为：Meetily Community 0美元，Meetily Pro 早鸟价12,000美元，五款云端会议纪要工具的商业版套餐16,800～23,988美元。供应商提供按年计费时，本站采用按年计费价格，并选用每款产品面向企业的套餐。这些都是标价，不是报价，而且各套餐的功能并不完全相同。</p>
+<figure class="diagram"><svg viewBox="0 0 800 460" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
+<title id="d1t">100个席位按标价计算的年度成本（2026年12月）</title>
+<desc id="d1d">水平条形图。Meetily Community 0美元。Meetily Pro 早鸟价12,000美元。Granola Business 16,800美元。Read AI Pro 18,000美元。Fathom Team 18,000美元。Fireflies Business 22,800美元。Otter Business 23,988美元。</desc>
+<rect x="0" y="0" width="800" height="460" rx="12" fill="#fff"/>
+<text x="20" y="36" font-size="18" font-weight="600" fill="#1f1b3a">100个席位的年度成本（按标价计算，单位：美元）</text>
+<g font-size="15" fill="#1f1b3a" text-anchor="end">
+<text x="250" y="90">Meetily Community</text>
+<text x="250" y="142">Meetily Pro（早鸟价）</text>
+<text x="250" y="194">Granola Business</text>
+<text x="250" y="246">Read AI Pro</text>
+<text x="250" y="298">Fathom Team</text>
+<text x="250" y="350">Fireflies Business</text>
+<text x="250" y="402">Otter Business</text>
+</g>
+<rect x="260" y="70" width="3" height="30" fill="#168b70"/>
+<rect x="260" y="122" width="220" height="30" rx="4" fill="#168b70"/>
+<rect x="260" y="174" width="308" height="30" rx="4" fill="#6d4ae0"/>
+<rect x="260" y="226" width="330" height="30" rx="4" fill="#6d4ae0"/>
+<rect x="260" y="278" width="330" height="30" rx="4" fill="#6d4ae0"/>
+<rect x="260" y="330" width="418" height="30" rx="4" fill="#6d4ae0"/>
+<rect x="260" y="382" width="440" height="30" rx="4" fill="#6d4ae0"/>
+<g font-size="15" fill="#1f1b3a">
+<text x="272" y="90">0美元</text>
+<text x="488" y="142">12,000美元</text>
+<text x="576" y="194">16,800美元</text>
+<text x="598" y="246">18,000美元</text>
+<text x="598" y="298">18,000美元</text>
+<text x="686" y="350">22,800美元</text>
+<text x="708" y="402">23,988美元</text>
+</g>
+<text x="20" y="446" font-size="14" fill="#6b6280">席位数 × 12个月 × 每用户月度标价。来源：各供应商定价页面，2026年12月10日查看。</text>
+</svg><figcaption>100个席位按标价计算的年度成本。Granola Business 按月计费（未列出年度价格），其他产品均按年计费。来源：Meetily、Granola、Read AI、Fathom、Fireflies 和 Otter 的定价页面，2026年12月10日查看。</figcaption></figure>
+<div class="table-wrap"><table>
+<caption>图表所用的每用户标价。2026年12月10日查看。</caption>
+<thead><tr><th scope="col">产品与套餐</th><th scope="col">每用户每月</th><th scope="col">100席位每年</th></tr></thead>
+<tbody>
+<tr><th scope="row">Meetily Community</th><td>免费（MIT 开源）</td><td>0美元</td></tr>
+<tr><th scope="row">Meetily Pro</th><td>10美元，按年计费（早鸟价；原价25美元）<a class="ref" href="#src-8">[8]</a></td><td>12,000美元</td></tr>
+<tr><th scope="row">Granola Business</th><td>14美元，按月计费<a class="ref" href="#src-11">[11]</a></td><td>16,800美元</td></tr>
+<tr><th scope="row">Read AI Pro</th><td>15美元，按年计费<a class="ref" href="#src-12">[12]</a></td><td>18,000美元</td></tr>
+<tr><th scope="row">Fathom Team</th><td>15美元，按年计费<a class="ref" href="#src-13">[13]</a></td><td>18,000美元</td></tr>
+<tr><th scope="row">Fireflies Business</th><td>19美元，按年计费<a class="ref" href="#src-10">[10]</a></td><td>22,800美元</td></tr>
+<tr><th scope="row">Otter Business</th><td>19.99美元，按年计费<a class="ref" href="#src-9">[9]</a></td><td>23,988美元</td></tr>
+</tbody></table></div>
+<p>图表没有反映的三点：</p>
+<ul>
+<li><strong>原价和企业版价格。</strong>Meetily Pro 的10美元是早鸟价；按每月25美元的原价计算，100个席位每年为30,000美元。云端工具的企业版套餐更贵：Fireflies Enterprise 标价每席位39美元（按年计费），Granola Enterprise 35美元起，Read AI Enterprise+ 标价29.75美元（按年计费）<a class="ref" href="#src-10">[10]</a><a class="ref" href="#src-11">[11]</a><a class="ref" href="#src-12">[12]</a>。业务伙伴协议（BAA）和组织专用存储等功能通常就在这些套餐中。</li>
+<li><strong>硬件。</strong>本地转写在公司现有的笔记本电脑上运行。如果部分电脑只有8 GB RAM，就要为较小的模型或更换电脑做预算，而订阅价格不会体现这部分成本。</li>
+<li><strong>自托管。</strong>Meetily Enterprise 按合同定价。自托管（部署在组织自己控制的服务器上）还要计入自有服务器成本和员工投入的工时。如果用自有 GPU 服务器生成摘要，比较成本时也应算上这台服务器的费用。本站的<a href="/zh/blog/on-premise-ai-meeting-assistant-enterprise/">本地部署 AI 会议助手</a>指南介绍了这方面的内容。</li>
+</ul>
+<p>当前价格和各版本包含的功能见<a href="https://meetily.ai/pricing" target="_blank" rel="noopener">Meetily 定价</a>。如需对所选工具做全面的安全评估，请使用本站的<a href="/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">30天 AI 会议纪要工具安全评估检查清单</a>。</p>
+
+<h2 id="how-to-size-a-pilot">如何规划试点规模</h2>
+<p>在真实硬件上做一次短期试点，可以在推行前确定统一使用哪些模型。</p>
+<ol class="steps">
+<li><strong>盘点硬件。</strong>分别统计内存低于16 GB 和没有受支持 GPU 的电脑数量。这些电脑决定默认模型。</li>
+<li><strong>选定两套模型配置。</strong>例如，Mac 和配备 GPU 的 Windows 电脑用 large-v3-turbo，其他电脑用 Parakeet 或量化的 medium 模型。</li>
+<li><strong>确定摘要路径。</strong>本地模型让转写文本留在设备上；用自己的 API 密钥则会把文本发送给相应供应商。把这一选择写进公司制度。</li>
+<li><strong>用真实会议测试。</strong>每套配置都用一周的日常会议测试，并向用户了解速度、风扇噪音和转写质量。</li>
+<li><strong>设置保留期限。</strong>确定音频文件保留多久，因为音频占用的磁盘空间远大于转写文本。</li>
+</ol>
+<p>如需并排对比其他可在本地运行的工具，请看本站的<a href="/zh/blog/local-bot-free-ai-meeting-notetakers-compared-2026/">本地及无需机器人入会的会议纪要工具对比</a>。</p>
+   
+   <section class="post-section" aria-labelledby="faq"><h2 id="faq">常见问题解答</h2><div class="faq"><details><summary>会议转写应该用多大的 Whisper 模型？</summary><p>在较新的 Mac 或配备受支持 GPU 的 Windows 电脑上，通常选择 large-v3 或 large-v3-turbo 模型；Meetily 的列表包含这两种，以及量化后的 medium 和 large 版本。在没有 GPU 的旧款笔记本电脑上，可以先用 small 或量化的 medium 模型；如果会议语言属于 Parakeet 支持的25种欧洲语言之一，也可以用 Parakeet。</p></details><details><summary>没有 GPU 的笔记本电脑能运行 Whisper 吗？</summary><p>能。whisper.cpp 可以在 CPU 上运行，其 README 列出 small 模型约需852 MB 内存，large 模型约需3.9 GB。较大的模型在 CPU 上运行较慢，所以 Meetily 的文档建议没有受支持 GPU 的 Windows 用户改用 Parakeet。</p></details><details><summary>本地转写会让笔记本电脑耗电更快吗？</summary><p>会比云端工具更耗电，因为语音模型在用户自己的处理器或 GPU 上运行，而不是在服务器上。本站没有实测的电池数据可以分享。使用较小的模型、开启 GPU 加速，以及在长时间会议时接上电源，都能减轻负载。</p></details><details><summary>Meetily Pro 比免费的 Community Edition 更快或更准确吗？</summary><p>不是。Community 和 Pro 使用相同的转写引擎。Pro 增加了说话人识别、自定义模板、PDF 和 DOCX 导出、MCP 服务器和 Webhook 等功能，以及可选的云端转写供应商。</p></details><details><summary>Parakeet 比 Whisper 更好吗？</summary><p>两者适合不同的配置。Parakeet TDT 0.6B v3 支持25种欧洲语言，在 CPU 上运行；Whisper 支持的语言多得多，并且可以手动选择语言。Meetily 的文档把 Whisper 称为配备 GPU 的电脑上注重质量的选项，把 Parakeet 称为没有受支持 GPU 的 Windows 电脑上的实用选项。</p></details></div></section>
+   <section class="post-section sources" aria-labelledby="sources"><h2 id="sources">来源</h2><ol><li id="src-1">OpenAI on GitHub, <a href="https://github.com/openai/whisper" target="_blank" rel="noopener">openai/whisper (README: Available models and languages)</a>. 2026年12月10日访问。</li><li id="src-2">ggml-org on GitHub, <a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener">whisper.cpp (README: Memory usage, GPU support)</a>. 2026年12月10日访问。</li><li id="src-3">NVIDIA on Hugging Face, <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" target="_blank" rel="noopener">nvidia/parakeet-tdt-0.6b-v3 model card</a>, 2025-08-14. 2026年12月10日访问。</li><li id="src-4">Meetily Docs, <a href="https://docs.meetily.ai/features/transcription-providers" target="_blank" rel="noopener">Transcription providers</a>. 2026年12月10日访问。</li><li id="src-5">Hacker News, <a href="https://news.ycombinator.com/item?id=44725306" target="_blank" rel="noopener">Launch HN: Hyprnote (YC S25) – An open-source AI meeting notetaker (comment by b0dhimind)</a>, 2025-07-29. 2026年12月10日访问。</li><li id="src-6">Zackriya Solutions on GitHub, <a href="https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.5.0" target="_blank" rel="noopener">Meetily v0.5.0 release</a>, 2026-11-14. 2026年12月10日访问。</li><li id="src-7">SnackOnAI (Mohinish S), <a href="https://www.snackonai.com/p/meetily-the-ai-meeting-assistant-that-proves-privacy-and-cloud-are-not-a-tradeoff-they-are-an-archit" target="_blank" rel="noopener">Meetily: The AI Meeting Assistant That Proves Privacy and Cloud Are Not a Tradeoff. They Are an Architecture Decision.</a>, 2026-07-04. 2026年12月10日访问。</li><li id="src-8">Meetily, <a href="https://meetily.ai/pricing" target="_blank" rel="noopener">Meetily Pricing</a>. 2026年12月10日访问。</li><li id="src-9">Otter.ai, <a href="https://otter.ai/pricing" target="_blank" rel="nofollow noopener">Pricing</a>. 2026年12月10日访问。</li><li id="src-10">Fireflies.ai, <a href="https://fireflies.ai/pricing" target="_blank" rel="nofollow noopener">Pricing</a>. 2026年12月10日访问。</li><li id="src-11">Granola, <a href="https://www.granola.ai/pricing" target="_blank" rel="nofollow noopener">Pricing</a>. 2026年12月10日访问。</li><li id="src-12">Read AI, <a href="https://www.read.ai/plans-pricing" target="_blank" rel="nofollow noopener">Plans &amp; Pricing</a>. 2026年12月10日访问。</li><li id="src-13">Fathom, <a href="https://www.fathom.ai/pricing" target="_blank" rel="nofollow noopener">Pricing</a>. 2026年12月10日访问。</li><li id="src-14">Meetily Docs, <a href="https://docs.meetily.ai/features/summary-providers" target="_blank" rel="noopener">Summary providers</a>. 2026年12月10日访问。</li></ol></section>
+   <section class="post-section"><p class="disclosure"><strong>披露。</strong>本指南发布在由 Meetily 团队一名成员维护的非官方网站上。其他产品的信息来自这些产品自己的公开页面，核实日期见来源列表。如有变化，以供应商当前的文档为准。</p></section>
+  </article>
+  <aside class="toc" aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#whisper-model-sizes-and-memory-needs">Whisper 模型大小与内存需求</a></li><li><a href="#whisper-vs-parakeet-which-local-model-should-you-pick">Whisper 与 Parakeet：该选哪个本地模型？</a></li><li><a href="#gpu-acceleration-metal-cuda-and-vulkan">GPU 加速：Metal、CUDA 和 Vulkan</a></li><li><a href="#what-hardware-does-local-transcription-need">本地转写需要什么硬件？</a></li><li><a href="#is-setting-up-local-transcription-still-convoluted">配置本地转写现在还很麻烦吗？</a></li><li><a href="#where-audio-and-text-go">音频和文本的去向</a></li><li><a href="#100-seat-cost-math-local-vs-cloud-note-takers">100席位成本测算：本地与云端会议纪要工具</a></li><li><a href="#how-to-size-a-pilot">如何规划试点规模</a></li><li><a href="#faq">常见问题</a></li><li><a href="#sources">来源</a></li></ol></aside>
+ </div>
+</div>
+<section class="wrap related" aria-labelledby="rel"><h2 id="rel">相关指南</h2><div class="post-grid"><a class="post-card" href="/zh/blog/on-premise-ai-meeting-assistant-enterprise/">
+ <img src="/assets/img/covers/zh/on-premise-ai-meeting-assistant-enterprise-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">架构</span><h3>本地部署 AI 会议助手：2026年所有自托管方案</h3><p>大多数企业级 AI 会议纪要工具仍然运行在供应商的云上，本文列出的是能在组织自己网络内运行的方案。</p></div>
+</a><a class="post-card" href="/zh/blog/local-bot-free-ai-meeting-notetakers-compared-2026/">
+ <img src="/assets/img/covers/zh/local-bot-free-ai-meeting-notetakers-compared-2026-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">对比</span><h3>本地与无需机器人入会的 AI 会议纪要工具对比（2026）</h3><p>六款无需机器人入会的会议纪要工具在哪里转写和存储会议内容、采用什么许可证、价格多少。</p></div>
+</a><a class="post-card" href="/zh/blog/30-day-enterprise-ai-notetaker-security-review-checklist/">
+ <img src="/assets/img/covers/zh/30-day-enterprise-ai-notetaker-security-review-checklist-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async">
+ <div class="pc-body"><span class="pc-cat">IT 与安全</span><h3>30天 AI 会议纪要工具安全评估：12项检查清单</h3><p>向任何 AI 会议纪要工具供应商提出的12项检查、一份有截止日期的试点计划，以及核实应用实际发送了哪些数据的命令。</p></div>
+</a></div></section>
+<section class="section"><div class="wrap"><div class="cta"><div class="eyebrow" style="background:#ffffff12;border-color:#66558d;color:#e2d9ff">MEETILY ENTERPRISE</div><h2>无需会议机器人，在组织自己掌控的基础设施上生成会议纪要</h2><p>Meetily 在每位用户的电脑上录音，也可以完全在组织自己的网络内运行。可以联系 Meetily 团队商谈自托管试点，也可以先试用免费的 Community Edition。</p><div class="cta-links"><a class="btn" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">规划 Enterprise 试点 ↗</a><a class="btn secondary" href="https://meetily.ai/downloads" target="_blank" rel="noopener">免费下载 Community 版 ↗</a></div></div></div></section>
+</main>
+<div class="footer-wrap"><footer class="wrap footer full">
+ <div class="footer-cols">
+  <div><h2>指南</h2><ul><li><a href="/zh/blog/">全部指南</a></li><li><a href="/zh/blog/#it-security">IT 与安全</a></li><li><a href="/zh/blog/#compliance-legal">合规与法务</a></li><li><a href="/zh/blog/#comparisons">对比</a></li><li><a href="/zh/blog/#how-to">操作指南</a></li><li><a href="/zh/blog/#architecture">架构</a></li></ul></div>
+  <div><h2>本页</h2><ul><li><a href="/zh/#compare">对比</a></li><li><a href="/zh/#pilot">30天试点</a></li><li><a href="/zh/#faq">常见问题</a></li><li><a href="/zh/feed.xml">RSS 订阅</a></li></ul></div>
+  <div><h2>Meetily 官方</h2><ul><li><a href="https://meetily.ai/" target="_blank" rel="noopener">Meetily 官网 ↗</a></li><li><a href="https://meetily.ai/enterprise" target="_blank" rel="noopener">Meetily Enterprise ↗</a></li><li><a href="https://meetily.ai/pricing" target="_blank" rel="noopener">价格 ↗</a></li><li><a href="https://meetily.ai/security" target="_blank" rel="noopener">安全 ↗</a></li><li><a href="https://meetily.ai/privacy" target="_blank" rel="noopener">隐私 ↗</a></li></ul></div>
+  <div><h2>语言</h2><ul><li><a href="/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/es/blog/tamanos-modelos-whisper-hardware-transcripcion-local/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/fr/blog/taille-modeles-whisper-materiel-transcription-locale-cout/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/tr/blog/whisper-model-boyutlari-yerel-donanim-maliyet/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/sw/blog/ukubwa-modeli-whisper-kompyuta-gharama/" hreflang="sw" lang="sw" data-lang="sw">Kiswahili</a></li><li><a href="/ru/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/ar/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/zh/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a></li><li><a href="/ja/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/blog/local-ai-transcription-hardware-whisper-gpu-cost-math/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul></div>
+ </div>
+ <p class="footer-note"><strong>关于本站。</strong>Meetily Enterprise Guide 是非官方资料站，不是 Meetily 官网。本站由 Meetily 团队的一名成员维护，阅读对比内容时请考虑这一点。其他产品的信息来自其公开文档和法院记录，并注明每项的核实日期。许可、价格、合同和 SLA 只在 <a class="link" href="https://meetily.ai/enterprise" target="_blank" rel="noopener">meetily.ai</a> 上处理。产品名称归其所有者所有。</p>
+ <span style="font-size:.8rem;color:#6e6585">© 2026 Meetily Enterprise Guide</span>
+</footer></div>
+</body>
+</html>

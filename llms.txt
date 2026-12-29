@@ -20,6 +20,7 @@ Key facts about Meetily (checked 10 Dec 2026):
 - [Kiswahili](https://meetilyenterprise.localplayer.dev/sw/): all guides in Kiswahili
 - [Русский](https://meetilyenterprise.localplayer.dev/ru/): all guides in Русский
 - [العربية](https://meetilyenterprise.localplayer.dev/ar/): all guides in العربية
+- [中文](https://meetilyenterprise.localplayer.dev/zh/): all guides in 中文
 - [日本語](https://meetilyenterprise.localplayer.dev/ja/): all guides in 日本語
 - [한국어](https://meetilyenterprise.localplayer.dev/ko/): all guides in 한국어
 

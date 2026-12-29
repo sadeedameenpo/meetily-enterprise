@@ -798,7 +798,14 @@ MOTIFS = {
 
 
 def cover_html(title, sub, label, motif, font, brand, lang="en", direction="ltr"):
-    cjk = "h1,p,.pill{letter-spacing:0;word-break:auto-phrase;line-break:strict}h1{line-height:1.25;font-size:54px}" if lang in ("ja", "zh-Hans") else ""
+    cjk = "h1,p,.pill{letter-spacing:0;word-break:auto-phrase;line-break:strict}h1{line-height:1.25;font-size:54px}" if lang == "ja" else ""
+    seg = ""
+    if lang == "zh-Hans":
+        # auto-phrase only segments Japanese; mark Chinese word boundaries so lines break between words
+        cjk = "h1,p,.pill{letter-spacing:0;word-break:keep-all;line-break:strict}h1{line-height:1.25;font-size:54px}p{text-wrap:balance}"
+        seg = ("<script>const s=new Intl.Segmenter('zh',{granularity:'word'});"
+               "document.querySelectorAll('h1,p').forEach(e=>{e.innerHTML=[...s.segment(e.textContent)]"
+               ".map(x=>x.segment.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('<wbr>')})</script>")
     if lang == "ko":
         cjk = "h1,p,.pill{letter-spacing:0;word-break:keep-all}h1{line-height:1.3;font-size:56px}"
     if direction == "rtl":
@@ -825,7 +832,7 @@ p{{margin-top:24px;font-weight:400;font-size:26px;line-height:1.4;letter-spacing
 <div class="text"><h1>{esc(title).replace("-", "&#8209;")}</h1><p>{esc(sub)}</p></div>
 <div class="brand">{brand}</div>
 <div class="card"><svg width="300" height="300" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">{MOTIFS[motif]}</svg></div>
-</body></html>'''
+{seg}</body></html>'''
 
 
 def render_cover(L, name, title, sub, label, motif):
